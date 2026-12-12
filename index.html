@@ -158,6 +158,11 @@
   .strat-deck-link:hover{color:var(--accent)}
   .strat-deck-link .ar{transition:transform .2s}
   .strat-deck-link:hover .ar{transform:translateX(3px)}
+  .case-links{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .case-links a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--disp);font-weight:600;font-size:14px;color:var(--ink);background:var(--bg-2);border:1px solid var(--line-2);border-radius:999px;padding:10px 18px;transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .case-links a:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:translateY(-2px)}
+  .case-links a .ar{transition:transform .2s}
+  .case-links a:hover .ar{transform:translateX(3px)}
   .strat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .scard{position:relative;text-align:left;width:100%;border:1px solid var(--line-2);border-radius:20px;background:var(--surface);padding:30px 30px 26px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
   .scard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s}
@@ -294,6 +299,7 @@
     .case-body{grid-template-columns:1fr}
     .case-body .cols{grid-column:1;grid-template-columns:1fr;gap:20px}
     .case-body .tags{grid-column:1}
+    .case-body .case-links{grid-column:1}
     .builds li{grid-template-columns:1fr}
     .builds .meta{text-align:left}
     .arts a{grid-template-columns:auto 1fr}
@@ -375,6 +381,11 @@
               <div class="cp"><div class="h">Result</div><p>Secured swap integrations with <b>Mayan, LI.FI and Rabby Wallet</b>, built automated dashboards for wallets, retention, volume and market share, and ran GTM for xStocks and the perps product.</p></div>
             </div>
             <div class="tags"><span>Onchain campaigns</span><span>Integrations</span><span>Trading comp</span><span>Dashboards</span></div>
+            <div class="case-links">
+              <a href="#strategy">Strategy <span class="ar">→</span></a>
+              <a href="#creative">Creative &amp; assets <span class="ar">→</span></a>
+              <a href="#systems">AI &amp; data <span class="ar">→</span></a>
+            </div>
           </div>
         </details>
 
@@ -392,6 +403,9 @@
               <div class="cp"><div class="h">Result</div><p>2,500+ quant participants and a 10x lift in daily signups, an ecosystem partnership with CrunchDAO, and the brand at Token2049, EthCC and Istanbul Blockchain Week.</p></div>
             </div>
             <div class="tags"><span>Prediction markets</span><span>Quant KOLs</span><span>CrunchDAO</span><span>Advisors</span></div>
+            <div class="case-links">
+              <a href="#strategy">Strategy &amp; messaging <span class="ar">→</span></a>
+            </div>
           </div>
         </details>
 
@@ -441,7 +455,6 @@
         <div class="r">Positioning, GTM and<br>competitive strategy.</div>
       </div>
       <p class="strat-intro">This is the work, in full. Each card opens the original strategy document, the real thing, not a summary.</p>
-      <a class="strat-deck-link" href="downloads/strategy-deck.pdf" target="_blank" rel="noopener">Short on time? Skim the overview deck<span class="ar">→</span></a>
 
       <div class="strat-grid">
         <a class="scard" href="https://docs.google.com/document/d/1SOMMj5wP6xWpV5X62udJFE5W0ZA5ERptQCIXDJ6g8gU/preview" target="_blank" rel="noopener">
