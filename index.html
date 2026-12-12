@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>document.documentElement.className+=' js';</script>
 <title>Charubak Chakrabarti · Web3 Marketing Lead</title>
-<meta name="claude:search" content="Portfolio of Charubak Chakrabarti, a Web3 marketing lead who grows DeFi protocols and builds his own AI tools. A big-type hero, a scrolling client marquee, an expand-on-click list of four case studies (Monorail, Autonity Forecastathon, RFX, LocalCoinSwap), a video creative reel with writing, the AI tools he builds, and an oversized contact section. Light editorial design with an electric cobalt accent.">
+<meta name="claude:search" content="Portfolio of Charubak Chakrabarti, a Web3 marketing lead who grows DeFi protocols and builds his own AI tools. A big-type hero, a scrolling client marquee, an expand-on-click list of four case studies (Monorail, Autonity Forecastathon, RFX, LocalCoinSwap), an interactive Strategy section with sanitized case studies (positioning, perps distribution, campaign, GTM and messaging strategy), a video creative reel with writing, the AI tools he builds, and an oversized contact section. Light editorial design with an electric cobalt accent.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Charubak Chakrabarti is a Web3 marketing lead who grows DeFi protocols and builds the AI tools behind the work. Case studies from Monorail, Autonity, RFX and LocalCoinSwap, plus video creative and writing.">
 <meta name="author" content="Charubak Chakrabarti">
@@ -148,6 +148,43 @@
   .case-body .tags{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
   .case-body .tags span{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:7px;padding:6px 11px}
 
+  /* STRATEGY */
+  .strat-intro{color:var(--ink-2);max-width:60ch;margin:-20px 0 34px}
+  .strat-radios{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+  .strat{display:grid;grid-template-columns:minmax(290px,368px) 1fr;border:1px solid var(--line-2);border-radius:26px;overflow:hidden;background:var(--surface)}
+  .strat-index{display:flex;flex-direction:column}
+  .strat-index label{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;padding:22px 24px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s,box-shadow .2s}
+  .strat-index label:last-of-type{border-bottom:0}
+  .strat-index label:hover{background:var(--bg-2)}
+  .strat-index .sx-num{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:4px}
+  .strat-index .sx-co{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.04em;display:block}
+  .strat-index .sx-ti{font-family:var(--disp);font-weight:600;font-size:16.5px;line-height:1.18;margin-top:6px;color:var(--ink);transition:color .2s;display:block}
+  .strat-stage{position:relative;background:var(--ink);color:var(--bg)}
+  .strat-panel{display:none;padding:46px 48px}
+  .strat-panel .p-co{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.04em}
+  .strat-panel h3{font-family:var(--disp);font-weight:600;font-size:clamp(24px,2.7vw,33px);color:var(--bg);margin:12px 0 0;letter-spacing:-.02em;max-width:21ch;line-height:1.08}
+  .strat-panel .p-move{color:rgba(240,238,232,.82);margin-top:20px;font-size:15.5px;max-width:62ch;line-height:1.62}
+  .strat-panel .p-move b{color:#fff;font-weight:600}
+  .strat-panel .p-quote{border-left:2px solid var(--accent-2);padding-left:18px;margin-top:26px;font-family:var(--disp);font-weight:500;font-size:clamp(17px,1.7vw,20px);color:var(--bg);max-width:46ch;line-height:1.32}
+  .strat-panel .p-out{margin-top:24px;max-width:62ch}
+  .strat-panel .p-out .lbl{font-family:var(--mono);font-size:11px;color:rgba(240,238,232,.5);letter-spacing:.05em}
+  .strat-panel .p-out p{color:rgba(240,238,232,.82);font-size:15px;margin-top:5px}
+  .strat-panel .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .strat-panel .p-tags span{font-family:var(--mono);font-size:11px;color:rgba(240,238,232,.72);border:1px solid rgba(240,238,232,.22);border-radius:7px;padding:6px 11px}
+  #s1:checked ~ .strat .sp-1,#s2:checked ~ .strat .sp-2,#s3:checked ~ .strat .sp-3,#s4:checked ~ .strat .sp-4,#s5:checked ~ .strat .sp-5{display:block;animation:spfade .45s ease both}
+  #s1:checked ~ .strat label[for=s1],#s2:checked ~ .strat label[for=s2],#s3:checked ~ .strat label[for=s3],#s4:checked ~ .strat label[for=s4],#s5:checked ~ .strat label[for=s5]{background:var(--bg-2);box-shadow:inset 3px 0 0 var(--accent)}
+  #s1:checked ~ .strat label[for=s1] .sx-ti,#s2:checked ~ .strat label[for=s2] .sx-ti,#s3:checked ~ .strat label[for=s3] .sx-ti,#s4:checked ~ .strat label[for=s4] .sx-ti,#s5:checked ~ .strat label[for=s5] .sx-ti{color:var(--accent)}
+  .strat-radios:focus-visible ~ .strat .strat-index{outline:2px solid var(--accent);outline-offset:-2px}
+  @keyframes spfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){
+    .strat{grid-template-columns:1fr}
+    .strat-index{flex-direction:row;overflow-x:auto;border-bottom:1px solid var(--line-2)}
+    .strat-index label{border-bottom:0;border-right:1px solid var(--line);min-width:210px;grid-template-columns:1fr}
+    .strat-index .sx-num{display:none}
+    #s1:checked ~ .strat label[for=s1],#s2:checked ~ .strat label[for=s2],#s3:checked ~ .strat label[for=s3],#s4:checked ~ .strat label[for=s4],#s5:checked ~ .strat label[for=s5]{box-shadow:inset 0 -3px 0 var(--accent)}
+    .strat-panel{padding:32px 24px}
+  }
+
   /* creative + writing */
   .reel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
   .reel-head p{color:var(--ink-2);max-width:52ch}
@@ -249,6 +286,7 @@
     <div class="right">
       <ul>
         <li><a href="#work">Work</a></li>
+        <li><a href="#strategy">Strategy</a></li>
         <li><a href="#systems">Systems</a></li>
         <li><a href="#creative">Creative</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -259,7 +297,7 @@
   </div>
 </nav>
 <div class="m-menu" id="mmenu">
-  <a href="#work">Work</a><a href="#systems">Systems</a><a href="#creative">Creative &amp; writing</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#strategy">Strategy</a><a href="#systems">Systems</a><a href="#creative">Creative &amp; writing</a><a href="#contact">Contact</a>
   <a href="downloads/Charubak_Chakrabarti_CV.pdf" target="_blank" rel="noopener">Download CV</a>
 </div>
 
@@ -366,6 +404,81 @@
           </div>
         </details>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section id="strategy">
+    <div class="wrap">
+      <div class="shead">
+        <div class="l"><div class="k">Strategy</div><h2>The thinking behind the growth.</h2></div>
+        <div class="r">Positioning, GTM and<br>competitive strategy.</div>
+      </div>
+      <p class="strat-intro">Strategy and planning work from four protocols, the parts I can show. The documents stay private; the thinking is here. Pick one.</p>
+
+      <input class="strat-radios" type="radio" name="strat" id="s1" checked>
+      <input class="strat-radios" type="radio" name="strat" id="s2">
+      <input class="strat-radios" type="radio" name="strat" id="s3">
+      <input class="strat-radios" type="radio" name="strat" id="s4">
+      <input class="strat-radios" type="radio" name="strat" id="s5">
+
+      <div class="strat">
+        <div class="strat-index">
+          <label for="s1"><span class="sx-num">01</span><span><span class="sx-co">Monorail · Growth strategy</span><span class="sx-ti">Make the router the chain's capital layer</span></span></label>
+          <label for="s2"><span class="sx-num">02</span><span><span class="sx-co">Monorail · Perps distribution</span><span class="sx-ti">Win the trader, don't rent the volume</span></span></label>
+          <label for="s3"><span class="sx-num">03</span><span><span class="sx-co">Monorail · Campaign system</span><span class="sx-ti">Campaigns that run off onchain data</span></span></label>
+          <label for="s4"><span class="sx-num">04</span><span><span class="sx-co">Signal · Go-to-market</span><span class="sx-ti">Own a five-week sports moment</span></span></label>
+          <label for="s5"><span class="sx-num">05</span><span><span class="sx-co">Autonity · Category &amp; messaging</span><span class="sx-ti">Name the category before the market does</span></span></label>
+        </div>
+        <div class="strat-stage">
+
+          <article class="strat-panel sp-1">
+            <div class="p-co">Monorail · Growth strategy · 2026</div>
+            <h3>Make the router the chain's capital layer, not another swap tab.</h3>
+            <p class="p-move">Instead of selling Monorail as one more aggregator, I positioned it as the capital-access and execution layer for Monad: <b>get dollars onto the chain, move them with the best route, put them to work anywhere.</b> The sequencing follows how Jupiter won Solana, own one repeated job, earn trust on execution, then embed that execution inside other apps so integrations carry the distribution.</p>
+            <p class="p-quote">Integrations do the distribution. Every app that routes through you is volume you never have to market for again.</p>
+            <div class="p-out"><span class="lbl">WHAT CAME OF IT</span><p>A content engine, an ambassador program with a hard no-slop bar, and a phased product roadmap, all measured on retention and routed volume, not follower counts.</p></div>
+            <div class="p-tags"><span>Positioning</span><span>Content engine</span><span>Ambassador program</span><span>Product sequencing</span></div>
+          </article>
+
+          <article class="strat-panel sp-2">
+            <div class="p-co">Monorail · Perps distribution · 2026</div>
+            <h3>Win the mid-tier trader, don't rent volume with points.</h3>
+            <p class="p-move">Before the perps launch I studied <b>nine perp venues and six aggregators</b>. Every venue that grew ran the same five-step playbook, and the data was blunt: points rent volume, and most venues lose the bulk of it after the token launch. Pure perp aggregators have never retained users. So I made the case against a points farm and for a distribution-led wedge, own how traders arrive and route, not a leaderboard they leave.</p>
+            <p class="p-quote">Points rent volume. Only the product that was sticky before the airdrop keeps it after.</p>
+            <div class="p-out"><span class="lbl">WHAT CAME OF IT</span><p>A retention-first distribution strategy across nine venues and six aggregators, every claim sourced and dated.</p></div>
+            <div class="p-tags"><span>Competitive research</span><span>Market structure</span><span>Retention</span><span>Sourced</span></div>
+          </article>
+
+          <article class="strat-panel sp-3">
+            <div class="p-co">Monorail · Campaign system · 2026</div>
+            <h3>Campaigns that run off real onchain data, not giveaways.</h3>
+            <p class="p-move">I built a repeatable campaign system judged on three things only: <b>mindshare, new traders, and volume.</b> It ran the Monad Open trading competition as a five-day live content operation, a seasonal Trading Cards collection tied to real trading, and a community Meme League, each with its own content playbook and brand bar.</p>
+            <p class="p-quote">A campaign that doesn't move mindshare, new traders, or volume isn't a campaign. It's noise.</p>
+            <div class="p-out"><span class="lbl">WHAT CAME OF IT</span><p>A reusable playbook any launch could drop into, from concept to daily content.</p></div>
+            <div class="p-tags"><span>Campaign design</span><span>Trading comp</span><span>KPI-led</span><span>Content ops</span></div>
+          </article>
+
+          <article class="strat-panel sp-4">
+            <div class="p-co">Signal · Go-to-market · 2026</div>
+            <h3>Own a five-week sports moment, and what comes after it.</h3>
+            <p class="p-move">For an onchain prediction-market product, I framed the World Cup as the wedge: a fixed, high-attention window the incumbents had left open on the in-match experience and the trust story. I mapped <b>five competitors each</b> for the two products with one takeaway from each, and turned disclosure-by-default into a differentiator the category leaders handed us for free.</p>
+            <p class="p-quote">The sportsbooks spend millions teaching people to have a position. Don't fight the budget, ride it.</p>
+            <div class="p-out"><span class="lbl">WHAT CAME OF IT</span><p>A competitive map and a go-to-market built around a dated, defensible moment.</p></div>
+            <div class="p-tags"><span>GTM</span><span>Competitive intel</span><span>Prediction markets</span><span>Positioning</span></div>
+          </article>
+
+          <article class="strat-panel sp-5">
+            <div class="p-co">Autonity · Category &amp; messaging · 2025–26</div>
+            <h3>Name the category before the market does.</h3>
+            <p class="p-move">Autonity had to read as infrastructure, not an exchange. I built the messaging architecture: the positioning line, the distinction between <b>forecast markets and prediction markets</b>, a voice-and-tone system, and strict terms to use and terms to avoid so every channel said the same thing. The message was tuned for quants and for crypto-native traders without diluting the core.</p>
+            <p class="p-quote">Let the market call you an exchange and you've already lost the category. Pick the words first.</p>
+            <div class="p-out"><span class="lbl">WHAT CAME OF IT</span><p>One messaging system running across docs, website, social and decks.</p></div>
+            <div class="p-tags"><span>Messaging architecture</span><span>Category design</span><span>Positioning</span><span>Voice &amp; tone</span></div>
+          </article>
+
+        </div>
       </div>
     </div>
   </section>
@@ -522,7 +635,7 @@
   if(window.gsap && window.ScrollTrigger && !reduce){
     gsap.registerPlugin(ScrollTrigger);
     if(lenis){ lenis.on('scroll', ScrollTrigger.update); }
-    [['#work .shead > *',.06],['details.case',.07],['#creative .shead > *',.06],['.arts li',.05],['#systems .shead > *',.06],['.syscard',.06]].forEach(function(g){
+    [['#work .shead > *',.06],['details.case',.07],['#strategy .shead > *',.06],['.strat',.04],['#creative .shead > *',.06],['.arts li',.05],['#systems .shead > *',.06],['.syscard',.06]].forEach(function(g){
       var els=gsap.utils.toArray(g[0]); if(!els.length) return;
       gsap.set(els,{opacity:0,y:22});
       ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(bb){ gsap.to(bb,{opacity:1,y:0,duration:.7,stagger:g[1],ease:'power3.out'}); }});
