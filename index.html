@@ -149,7 +149,11 @@
   .case-body .tags span{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:7px;padding:6px 11px}
 
   /* STRATEGY */
-  .strat-intro{color:var(--ink-2);max-width:62ch;margin:-20px 0 36px;font-size:17px}
+  .strat-intro{color:var(--ink-2);max-width:62ch;margin:-20px 0 22px;font-size:17px}
+  .strat-deck-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:16px;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:14px 26px;margin:0 0 34px;transition:transform .2s,background .2s}
+  .strat-deck-btn:hover{background:var(--ink);transform:translateY(-2px)}
+  .strat-deck-btn .ar{transition:transform .25s}
+  .strat-deck-btn:hover .ar{transform:translateX(4px)}
   .strat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .scard{position:relative;text-align:left;width:100%;border:1px solid var(--line-2);border-radius:20px;background:var(--surface);padding:30px 30px 26px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
   .scard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s}
@@ -432,138 +436,43 @@
         <div class="l"><div class="k">Strategy</div><h2>The thinking behind the growth.</h2></div>
         <div class="r">Positioning, GTM and<br>competitive strategy.</div>
       </div>
-      <p class="strat-intro">This is the work. The documents stay private, but the full thinking is here. Open any card to read the whole strategy.</p>
+      <p class="strat-intro">This is the work. Read the full strategy deck, or open the source document behind any card.</p>
+      <a class="strat-deck-btn" href="downloads/strategy-deck.pdf" target="_blank" rel="noopener">View the strategy deck<span class="ar">→</span></a>
 
       <div class="strat-grid">
-        <button class="scard" type="button" data-modal="sm-1">
+        <a class="scard" href="https://docs.google.com/document/d/1SOMMj5wP6xWpV5X62udJFE5W0ZA5ERptQCIXDJ6g8gU/preview" target="_blank" rel="noopener">
           <div class="s-top"><span class="s-co">Monorail · Growth strategy</span><span class="s-num">01</span></div>
           <h3>Make the router the chain's capital layer</h3>
           <p class="s-hook">Not another swap tab. Position the router as the capital layer the whole chain moves through, then let integrations carry the distribution.</p>
           <div class="s-foot"><div class="s-tags"><span>Positioning</span><span>Content engine</span><span>Product sequencing</span></div><span class="s-open">Read the full strategy <span class="ar">→</span></span></div>
-        </button>
-        <button class="scard" type="button" data-modal="sm-2">
+        </a>
+        <a class="scard" href="https://docs.google.com/document/d/1ow2nt6Ks_5VmbpXW9tmKMzu1FdA19Ti4qskEbeQi8Ks/preview" target="_blank" rel="noopener">
           <div class="s-top"><span class="s-co">Monorail · Perps distribution</span><span class="s-num">02</span></div>
           <h3>Win the trader, don't rent the volume</h3>
           <p class="s-hook">The default was a points farm. I read nine venues and six aggregators first, and made the case against it.</p>
           <div class="s-foot"><div class="s-tags"><span>Competitive research</span><span>Market structure</span><span>Retention</span></div><span class="s-open">Read the full strategy <span class="ar">→</span></span></div>
-        </button>
-        <button class="scard" type="button" data-modal="sm-3">
+        </a>
+        <a class="scard" href="downloads/strategy-deck.pdf" target="_blank" rel="noopener">
           <div class="s-top"><span class="s-co">Monorail · Campaign system</span><span class="s-num">03</span></div>
           <h3>Campaigns that run off onchain data</h3>
           <p class="s-hook">A repeatable campaign system, each one judged on whether it actually moved mindshare, new traders, or volume.</p>
           <div class="s-foot"><div class="s-tags"><span>Campaign design</span><span>KPI-led</span><span>Content ops</span></div><span class="s-open">Read the full strategy <span class="ar">→</span></span></div>
-        </button>
-        <button class="scard" type="button" data-modal="sm-4">
+        </a>
+        <a class="scard" href="https://docs.google.com/document/d/19e9h5HnXp1qr-KJAOWe442YSR1DH2al1Afmxhi9NrKA/preview" target="_blank" rel="noopener">
           <div class="s-top"><span class="s-co">Signal · Go-to-market</span><span class="s-num">04</span></div>
           <h3>Own a five-week sports moment</h3>
           <p class="s-hook">Walk into a category owned by giants and win one borrowed moment they left wide open: the World Cup.</p>
           <div class="s-foot"><div class="s-tags"><span>GTM</span><span>Competitive intel</span><span>Positioning</span></div><span class="s-open">Read the full strategy <span class="ar">→</span></span></div>
-        </button>
-        <button class="scard" type="button" data-modal="sm-5">
+        </a>
+        <a class="scard" href="downloads/strategy-deck.pdf" target="_blank" rel="noopener">
           <div class="s-top"><span class="s-co">Autonity · Category &amp; messaging</span><span class="s-num">05</span></div>
           <h3>Name the category before the market does</h3>
           <p class="s-hook">Autonity kept getting called an exchange. I built the messaging that named the category before the market could.</p>
           <div class="s-foot"><div class="s-tags"><span>Messaging architecture</span><span>Category design</span><span>Voice &amp; tone</span></div><span class="s-open">Read the full strategy <span class="ar">→</span></span></div>
-        </button>
+        </a>
       </div>
     </div>
   </section>
-
-  <!-- strategy readers -->
-  <div class="smodal" id="sm-1" role="dialog" aria-modal="true" aria-labelledby="sm-1-t">
-    <div class="smodal-card">
-      <button class="smodal-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="sm-co">Monorail · Growth strategy · 2026</div>
-      <h2 class="sm-title" id="sm-1-t">Make the router the chain's capital layer.</h2>
-      <p class="sm-lead">Monorail launched into a field where every aggregator on Monad claimed to be the fastest and the best. Another "best swap" line would have been noise. So I built the growth strategy around a bigger position: <b>not another swap tab, the capital layer the whole chain routes through.</b></p>
-      <p class="sm-quote">Integrations do the distribution. Every app that routes through you is volume you never market for again.</p>
-      <div class="sm-h">THE STRATEGY</div>
-      <ul class="sm-pillars">
-        <li><span class="pn">01</span><span class="pt"><b>Reposition the category.</b> Frame Monorail as Monad's capital-access and execution layer: get dollars onto the chain, move them on the best route, put them to work anywhere. Stablecoins as the consumer wedge, routing quality as the moat.</span></li>
-        <li><span class="pn">02</span><span class="pt"><b>Run the Jupiter playbook early.</b> Jupiter won Solana by owning swaps, then embedding its routing inside every wallet and app. The same move works on Monad while the ecosystem is still small enough to become the default.</span></li>
-        <li><span class="pn">03</span><span class="pt"><b>Build a content engine, not a calendar.</b> Narrow to X as the editorial channel, a fixed set of post types, weekly long-form, and an ambassador program with a hard no-slop bar and a real claim bank.</span></li>
-        <li><span class="pn">04</span><span class="pt"><b>Measure what compounds.</b> Retention, routed volume, quote win-rate and second-action rate, not follower counts. A monthly review kills the weakest format and doubles the top two.</span></li>
-      </ul>
-      <div class="sm-out"><span class="lbl">WHAT CAME OF IT</span><p>A position the whole team could say the same way, a content and ambassador system that ran every week, and a product roadmap sequenced from the stablecoin wedge to a full liquidity network.</p></div>
-      <div class="sm-tags"><span>Positioning</span><span>Content engine</span><span>Ambassador program</span><span>Product sequencing</span></div>
-    </div>
-  </div>
-
-  <div class="smodal" id="sm-2" role="dialog" aria-modal="true" aria-labelledby="sm-2-t">
-    <div class="smodal-card">
-      <button class="smodal-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="sm-co">Monorail · Perps distribution · 2026</div>
-      <h2 class="sm-title" id="sm-2-t">Win the trader, don't rent the volume.</h2>
-      <p class="sm-lead">Before Monorail's perps launch, the easy move was a points program and an airdrop. I ran the research first, across <b>nine perp venues and six aggregators</b>, and made the case for the opposite.</p>
-      <p class="sm-quote">Points rent volume. Only the product that was sticky before the airdrop keeps it after.</p>
-      <div class="sm-h">THE STRATEGY</div>
-      <ul class="sm-pillars">
-        <li><span class="pn">01</span><span class="pt"><b>Read the pattern.</b> Every venue that grew ran the same five steps: product and liquidity first, gated invite access earned by trading, a points pool with hidden weights, cash referral fee-share, then a large airdrop with a visible reserve.</span></li>
-        <li><span class="pn">02</span><span class="pt"><b>Price the cliff.</b> Points rent volume. Most venues lose the bulk of it after the token launch, some as much as 60 to 99 percent. The one venue that grew after its airdrop was sticky before points ever started.</span></li>
-        <li><span class="pn">03</span><span class="pt"><b>Kill the aggregator fantasy.</b> Pure perp aggregators have never retained users. The whole category trades a fraction of a percent of perp-DEX volume. The ones that survive are wallets and super-apps that already own their users.</span></li>
-        <li><span class="pn">04</span><span class="pt"><b>Choose distribution over farming.</b> Own how traders arrive and route, the mid-tier trader who stays, not a leaderboard they abandon the day the rewards end.</span></li>
-      </ul>
-      <div class="sm-out"><span class="lbl">WHAT CAME OF IT</span><p>A retention-first distribution strategy, every claim sourced and dated, that steered the launch away from renting mercenary volume.</p></div>
-      <div class="sm-tags"><span>Competitive research</span><span>Market structure</span><span>Retention</span><span>Sourced</span></div>
-    </div>
-  </div>
-
-  <div class="smodal" id="sm-3" role="dialog" aria-modal="true" aria-labelledby="sm-3-t">
-    <div class="smodal-card">
-      <button class="smodal-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="sm-co">Monorail · Campaign system · 2026</div>
-      <h2 class="sm-title" id="sm-3-t">Campaigns that run off onchain data.</h2>
-      <p class="sm-lead">Most crypto campaigns are giveaways with a countdown. I built Monorail's as a <b>repeatable system</b>, each one judged on whether it actually moved the business.</p>
-      <p class="sm-quote">A campaign that doesn't move mindshare, new traders, or volume isn't a campaign. It's noise.</p>
-      <div class="sm-h">THE STRATEGY</div>
-      <ul class="sm-pillars">
-        <li><span class="pn">01</span><span class="pt"><b>Three KPIs, every time.</b> Mindshare, new traders, volume. If a concept can't move at least one of them, it doesn't ship.</span></li>
-        <li><span class="pn">02</span><span class="pt"><b>Run on real onchain data.</b> The Monad Open trading competition ran as a five-day live content operation off the actual leaderboard, not a vanity quest.</span></li>
-        <li><span class="pn">03</span><span class="pt"><b>Make collecting a reason to trade.</b> A seasonal Trading Cards collection tied rewards to real trading activity, turning a campaign into retention instead of a one-off claim.</span></li>
-        <li><span class="pn">04</span><span class="pt"><b>Give the community its own game.</b> A Meme League channelled community energy into owned content, with a brand bar that kept it on-voice.</span></li>
-      </ul>
-      <div class="sm-out"><span class="lbl">WHAT CAME OF IT</span><p>A reusable playbook any launch could drop into, concept to daily content, each campaign with its own plan and guardrails.</p></div>
-      <div class="sm-tags"><span>Campaign design</span><span>Trading comp</span><span>KPI-led</span><span>Content ops</span></div>
-    </div>
-  </div>
-
-  <div class="smodal" id="sm-4" role="dialog" aria-modal="true" aria-labelledby="sm-4-t">
-    <div class="smodal-card">
-      <button class="smodal-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="sm-co">Signal · Go-to-market · 2026</div>
-      <h2 class="sm-title" id="sm-4-t">Own a five-week sports moment.</h2>
-      <p class="sm-lead">Signal is an onchain prediction market walking into a category owned by giants. I built the whole go-to-market around one borrowed moment the incumbents had left open: <b>the World Cup.</b></p>
-      <p class="sm-quote">The sportsbooks spend millions teaching people to have a position. Don't fight the budget, ride it.</p>
-      <div class="sm-h">THE STRATEGY</div>
-      <ul class="sm-pillars">
-        <li><span class="pn">01</span><span class="pt"><b>Pick a wedge with a clock.</b> A five-week tournament is long enough to claim a lane before anyone reacts, and short enough to concentrate everything on it.</span></li>
-        <li><span class="pn">02</span><span class="pt"><b>Attack the open flank.</b> The category leaders proved huge demand but left the live in-match experience and the trust story open. That is where a newcomer wins.</span></li>
-        <li><span class="pn">03</span><span class="pt"><b>Turn trust into a weapon.</b> One leader was caught making undisclosed influencer payments. Disclosure-by-default became a differentiator the incumbents handed us for free.</span></li>
-        <li><span class="pn">04</span><span class="pt"><b>Map the field, take one thing from each.</b> Five competitors for each product, one takeaway apiece, from media-as-distribution to pricing-as-marketing, folded into a single plan.</span></li>
-      </ul>
-      <div class="sm-out"><span class="lbl">WHAT CAME OF IT</span><p>A competitive map and a go-to-market built around a dated, defensible moment, with a clear answer to "why us, why now."</p></div>
-      <div class="sm-tags"><span>GTM</span><span>Competitive intel</span><span>Prediction markets</span><span>Positioning</span></div>
-    </div>
-  </div>
-
-  <div class="smodal" id="sm-5" role="dialog" aria-modal="true" aria-labelledby="sm-5-t">
-    <div class="smodal-card">
-      <button class="smodal-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="sm-co">Autonity · Category &amp; messaging · 2025–26</div>
-      <h2 class="sm-title" id="sm-5-t">Name the category before the market does.</h2>
-      <p class="sm-lead">Autonity kept getting called an exchange. It isn't one, and letting the market describe it that way would have cost it the category. So I built the <b>messaging architecture</b> that named it first.</p>
-      <p class="sm-quote">Let the market call you an exchange and you've already lost the category. Pick the words first.</p>
-      <div class="sm-h">THE STRATEGY</div>
-      <ul class="sm-pillars">
-        <li><span class="pn">01</span><span class="pt"><b>Define the category.</b> Draw the line between forecast markets, continuous data across time, and prediction markets, binary outcomes, and own it in every piece of content.</span></li>
-        <li><span class="pn">02</span><span class="pt"><b>Set the positioning line.</b> "L1 infrastructure for trading autonomous forecast markets," repeated until it stuck. Infrastructure, not a venue.</span></li>
-        <li><span class="pn">03</span><span class="pt"><b>Build the guardrails.</b> A voice-and-tone system plus explicit terms to use and terms to avoid, no "exchange," no "platform," no generic superlatives, so every channel said the same thing.</span></li>
-        <li><span class="pn">04</span><span class="pt"><b>Segment without diluting.</b> Tune the message for quants and for crypto-native traders separately, while keeping the core definition intact for general audiences.</span></li>
-      </ul>
-      <div class="sm-out"><span class="lbl">WHAT CAME OF IT</span><p>One messaging system running across docs, website, social and decks, so the brand described itself the same way everywhere.</p></div>
-      <div class="sm-tags"><span>Messaging architecture</span><span>Category design</span><span>Positioning</span><span>Voice &amp; tone</span></div>
-    </div>
-  </div>
 
   <!-- SYSTEMS -->
   <section id="systems" style="background:var(--bg-2)">
@@ -707,17 +616,6 @@
       c.classList.add('on'); cur=c; var p=v.play(); if(p&&p.catch) p.catch(function(){});
     });
   });
-
-  // strategy readers
-  var lastFocus=null;
-  function openModal(id){ var m=d.getElementById(id); if(!m) return; lastFocus=d.activeElement; m.classList.add('open'); d.body.classList.add('noscroll'); var c=m.querySelector('.smodal-close'); if(c) c.focus(); }
-  function closeModal(m){ if(!m) return; m.classList.remove('open'); d.body.classList.remove('noscroll'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
-  d.querySelectorAll('.scard').forEach(function(btn){ btn.addEventListener('click',function(){ openModal(btn.getAttribute('data-modal')); }); });
-  d.querySelectorAll('.smodal').forEach(function(m){
-    m.addEventListener('click',function(e){ if(e.target===m) closeModal(m); });
-    var c=m.querySelector('[data-close]'); if(c) c.addEventListener('click',function(){ closeModal(m); });
-  });
-  d.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(d.querySelector('.smodal.open')); } });
 
   // smooth scroll + motion
   var lenis=null;
