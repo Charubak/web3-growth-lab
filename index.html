@@ -37,6 +37,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:84px}
   body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img,video{max-width:100%;display:block}
@@ -594,7 +595,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 (function(){
   var d=document, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -634,10 +634,9 @@
     });
   });
 
-  // smooth scroll + motion
+  // smooth scroll + motion (native scrolling; Lenis removed to keep the page scrollable)
   var lenis=null;
-  if(window.Lenis && !reduce){ lenis=new Lenis({lerp:.095}); (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(); }
-  function goTo(t){ var el=(typeof t==='string')?d.querySelector(t):t; if(!el) return; if(lenis){ lenis.scrollTo(el,{offset:-70,duration:1.1}); } else { el.scrollIntoView({behavior:reduce?'auto':'smooth'}); } }
+  function goTo(t){ var el=(typeof t==='string')?d.querySelector(t):t; if(!el) return; var yy=el.getBoundingClientRect().top+window.scrollY-74; window.scrollTo({top:yy<0?0:yy,behavior:reduce?'auto':'smooth'}); }
   d.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',function(e){ var h=a.getAttribute('href'); if(h.length>1){ var t=d.querySelector(h); if(t){ e.preventDefault(); goTo(t); } } }); });
 
   if(window.gsap && window.ScrollTrigger && !reduce){
