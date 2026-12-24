@@ -530,10 +530,11 @@
 </style>
 <style>
   /* motion pass 25 Dec */
+  @media(max-width:600px){.live-mkt{white-space:normal;flex-wrap:wrap}}
   .hero h1 .ul{position:relative;display:inline-block;color:var(--bg)}
   .hero h1 .ul::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.075em;border-radius:99px;background:var(--accent-2);transform:scaleX(0);transform-origin:left;animation:ulDraw .9s 1.1s cubic-bezier(.65,0,.25,1) forwards}
   @keyframes ulDraw{to{transform:scaleX(1)}}
-  .live-mkt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;font-family:var(--mono);font-size:12.5px;color:rgba(240,238,232,.78)}
+  .live-mkt{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:8px;margin-top:26px;font-family:var(--mono);font-size:12.5px;color:rgba(240,238,232,.78)}
   .live-mkt[hidden]{display:none}
   .live-mkt b{color:#fff;font-weight:500}
   .lm-dot{width:8px;height:8px;border-radius:50%;background:#2ee08a;box-shadow:0 0 0 0 rgba(46,224,138,.6);animation:lmP 1.8s infinite}
@@ -584,7 +585,7 @@
             <a href="#work" class="btn solid">See the work</a>
             <a href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" class="btn line" target="_blank" rel="noopener">Book a 15-min call</a>
           </div>
-          <div class="live-mkt a-4" id="liveMkt" hidden><span class="lm-dot"></span><span class="lm-t">Live</span><span id="lmTxt"></span></div>
+          <div class="live-mkt a-4" id="liveMkt" hidden><span class="lm-dot"></span><span class="lm-t">Live:</span><span id="lmTxt"></span></div>
           <div class="avail a-4"><i></i>Open to Head of Growth / Marketing roles · Remote · IST, works EST and GMT hours</div>
         </div>
         <div class="hero-photo a-3"><img src="assets/charubak-portrait.jpg" alt="Charubak Chakrabarti"></div>
@@ -967,19 +968,17 @@ t.textContent=b[2];t.style.left=(b[0]/720*r.width)+'px';t.style.top=(b[1]/320*r.
     var a=Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(x,y){return y[1]-x[1]});
     if(!a.length)return;var tot=a.reduce(function(s,x){return s+x[1]},0);
     var usd=function(n){return n>=1e9?'$'+(n/1e9).toFixed(2)+'B':'$'+(n/1e6).toFixed(0)+'M'};
-    document.getElementById('lmTxt').innerHTML='Perp DEX open interest right now: <b>'+usd(tot)+'</b> · '+a[0][0]+' <b>'+Math.round(a[0][1]/tot*100)+'%</b> · <a href="perppulse/" style="text-decoration:underline;text-underline-offset:3px">PerpPulse</a>';
+    document.getElementById('lmTxt').innerHTML='perp DEX open interest <b>'+usd(tot)+'</b> · '+a[0][0]+' <b>'+Math.round(a[0][1]/tot*100)+'%</b> · <a href="perppulse/" style="text-decoration:underline;text-underline-offset:3px">PerpPulse</a>';
     document.getElementById('liveMkt').hidden=false;
   }).catch(function(){});
   if(reduce||!fine)return;
   // 3 tool previews scroll on hover
   [].slice.call(document.querySelectorAll('.dm')).forEach(function(card){
-    var v=card.querySelector('.dm-view');if(!v)return;var raf,y=0,dir=0;
-    function step(){var f=v.querySelector('iframe.ok');if(!f){raf=null;return}
-      try{var w=f.contentWindow,max=w.document.documentElement.scrollHeight-w.innerHeight;
-        y=Math.max(0,Math.min(max,y+dir*(dir>0?2.2:14)));w.scrollTo(0,y);
-        if((dir>0&&y<max)||(dir<0&&y>0)){raf=requestAnimationFrame(step)}else raf=null}catch(e){raf=null}}
-    card.addEventListener('mouseenter',function(){dir=1;if(!raf)raf=requestAnimationFrame(step)});
-    card.addEventListener('mouseleave',function(){dir=-1;if(!raf)raf=requestAnimationFrame(step)});
+    var v=card.querySelector('.dm-view');if(!v)return;
+    function body(){var f=v.querySelector('iframe.ok');try{return f&&f.contentDocument&&f.contentDocument.body}catch(e){return null}}
+    card.addEventListener('mouseenter',function(){var b=body();if(!b)return;var d=Math.min(1700,Math.max(0,b.scrollHeight-800));
+      b.style.transition='transform '+(d/260).toFixed(1)+'s cubic-bezier(.45,0,.55,1)';b.style.transform='translateY(-'+d+'px)'});
+    card.addEventListener('mouseleave',function(){var b=body();if(!b)return;b.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';b.style.transform=''});
   });
   // 5 tilt + glow
   [].slice.call(document.querySelectorAll('.wc,.dm')).forEach(function(c){
