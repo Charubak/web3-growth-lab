@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pyth Sentinel · Spot a bad price feed before it costs you · Web3 Growth Lab</title>
+<meta name="description" content="Watches live Pyth Network price feeds and flags sudden spikes, widening confidence, stale prices and feeds that disagree with each other, in real time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stat .badge{font-size:13px;padding:7px 12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fd{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:18px;transition:border-color .3s,box-shadow .3s;position:relative}
+.fd.al{border-color:var(--bad);box-shadow:0 0 0 4px rgba(194,55,43,.1)}
+.fd.wn{border-color:var(--warn)}
+.fd-h{display:flex;justify-content:space-between;align-items:center}
+.fd-h b{font-family:var(--disp);font-size:17px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(19,138,82,.5);animation:pu 2s infinite}
+.fd.al .dot{background:var(--bad)}.fd.wn .dot{background:var(--warn)}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(19,138,82,0)}100%{box-shadow:0 0 0 0 rgba(19,138,82,0)}}
+.px{font-family:var(--disp);font-size:26px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
+.px.flash-up{color:var(--good)}.px.flash-dn{color:var(--bad)}
+.sub2{font:12px var(--mono);color:var(--ink-3);margin-top:2px}
+.sp{width:100%;height:46px;margin-top:10px;display:block}
+.chk{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.chk span{font:11px var(--mono);padding:3px 7px;border-radius:6px;background:var(--good-soft);color:var(--good)}
+.chk span.w{background:var(--warn-soft);color:var(--warn)}.chk span.a{background:var(--bad-soft);color:var(--bad)}
+.log{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:18px;max-height:340px;overflow:auto}
+.log div{display:grid;grid-template-columns:80px 110px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.log div:last-child{border:0}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rules div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rules h3{font-size:16px;margin-bottom:6px}.rules p{font-size:13.5px;color:var(--ink-2)}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ Pyth Sentinel</span></a>
+  <nav><a href="/#systems">All tools</a><a href="#rules">What it checks</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Streaming live from Pyth Network</div>
+    <h1>Spot a bad price feed <em>before it costs your protocol money.</em></h1>
+    <p class="lead">Lending and perps protocols trust oracle prices to liquidate people. When a feed spikes, freezes or drifts away from the market, someone loses money. This watches live Pyth feeds every second and flags anything that looks wrong, in plain words.</p>
+  </section>
+  <div class="ctrl"><span class="note" id="st">Connecting…</span><button class="btn line sm" id="pause">Pause</button><button class="btn line sm" id="drill">Run a test alert</button></div>
+  <div class="stat" id="sum"></div>
+  <div class="grid" id="grid"></div>
+  <div class="sh"><h2>Alert log</h2><p class="note">Everything the checks caught since you opened this page.</p></div>
+  <div class="log" id="log"><p class="note">No alerts yet. Quiet markets are a good thing.</p></div>
+  <div class="sh" id="rules"><h2>What it checks</h2><p class="note">Five checks run on every price update, right in your browser.</p></div>
+  <div class="rules">
+    <div><h3>Sudden spike</h3><p>The price jumps more than 4 standard deviations away from its recent average.</p></div>
+    <div><h3>Confidence blowout</h3><p>Pyth publishes how sure it is about each price. If that range suddenly widens 3x, the data providers disagree.</p></div>
+    <div><h3>Stale price</h3><p>The feed stops updating for more than 30 seconds. Old prices are how bad liquidations happen.</p></div>
+    <div><h3>Cross-feed mismatch</h3><p>ETH/BTC times BTC/USD should equal ETH/USD. If they drift more than 0.3% apart, something is off.</p></div>
+    <div><h3>Speed spike</h3><p>The price moves much faster than its normal pace over the last minute.</p></div>
+    <div><h3>Why it matters</h3><p>The Mango Markets exploit in 2022 drained over $100M by pushing an oracle price up. Checks like these are the early warning.</p></div>
+  </div>
+</main>
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a> · <a href="https://github.com/Charubak/pyth-sentinel" target="_blank" rel="noopener">Code</a></span><span>Data from Pyth Hermes. A monitoring demo, not a risk system.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const SYM=["BTC/USD","ETH/USD","SOL/USD","HYPE/USD","XRP/USD","BNB/USD","DOGE/USD","SUI/USD","AVAX/USD","LINK/USD","ENA/USD","ETH/BTC"];
+const H="https://hermes.pyth.network";
+let F={},paused=false,alerts=[];
+const fmt=(p,s)=>s.endsWith("/BTC")?p.toFixed(5):p>=1000?p.toLocaleString(undefined,{maximumFractionDigits:0}):p>=1?p.toFixed(p>=100?2:3):p.toPrecision(4);
+async function init(){
+  const list=await fetch(H+"/v2/price_feeds?asset_type=crypto").then(r=>r.json());
+  SYM.forEach(s=>{const f=list.find(x=>x.attributes?.symbol==="Crypto."+s);if(f)F[f.id.replace(/^0x/,"")]={s,id:f.id,hist:[],conf:[],last:null,ts:0,flags:{}}});
+  $("grid").innerHTML=Object.values(F).filter(f=>f.s!=="ETH/BTC").map(f=>`<div class="fd" id="f-${f.s.replace("/","")}"><div class="fd-h"><b>${f.s.replace("/USD","")}</b><span class="dot"></span></div><div class="px">–</div><div class="sub2">± <span class="cf">–</span> · <span class="ag">–</span></div><svg class="sp" viewBox="0 0 200 46" preserveAspectRatio="none"><path fill="none" stroke="#1f3bff" stroke-width="1.6"/></svg><div class="chk"></div></div>`).join("");
+  stream();setInterval(tick,1000);
+}
+function stream(){
+  const q=Object.values(F).map(f=>"ids[]="+f.id).join("&");
+  try{
+    const es=new EventSource(H+"/v2/updates/price/stream?parsed=true&"+q);
+    es.onmessage=e=>{if(paused)return;const d=JSON.parse(e.data);(d.parsed||[]).forEach(upd)};
+    es.onerror=()=>{es.close();$("st").textContent="Stream dropped, switching to polling";poll()};
+    $("st").textContent="Live · streaming "+Object.keys(F).length+" feeds";
+  }catch(e){poll()}
+}
+function poll(){const q=Object.values(F).map(f=>"ids[]="+f.id).join("&");setInterval(async()=>{if(paused)return;try{const d=await fetch(H+"/v2/updates/price/latest?parsed=true&"+q).then(r=>r.json());(d.parsed||[]).forEach(upd);$("st").textContent="Live · polling every 2s"}catch(e){}},2000)}
+function upd(p){
+  const f=F[p.id];if(!f)return;const e=Math.pow(10,p.price.expo);const px=+p.price.price*e,cf=+p.price.conf*e,t=p.price.publish_time;
+  if(f.ts===t)return;
+  const prev=f.last;f.last=px;f.cf=cf;f.ts=t;f.seen=Date.now();
+  f.hist.push([Date.now(),px]);f.conf.push(cf/px);if(f.hist.length>300)f.hist.shift();if(f.conf.length>300)f.conf.shift();
+  checks(f,prev);draw(f,prev);
+}
+function mean(a){return a.reduce((x,y)=>x+y,0)/a.length}
+function sd(a){const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))}
+function checks(f,prev){
+  const fl={};const h=f.hist.map(x=>x[1]);
+  if(h.length>30){const w=h.slice(-61,-1),m=mean(w),s=sd(w);if(s>0&&Math.abs(f.last-m)/s>4)fl.spike=["a",`Price ${((f.last/m-1)*100).toFixed(2)}% away from its 1-minute average`]}
+  if(f.conf.length>30){const c=f.conf.slice(-61,-1),m=mean(c);const r=f.conf[f.conf.length-1]/m;if(r>3)fl.conf=["a",`Confidence range ${r.toFixed(1)}x wider than normal`];else if(r>2)fl.conf=["w",`Confidence range ${r.toFixed(1)}x wider`]}
+  if(h.length>60&&prev){const moves=[];for(let i=1;i<h.length;i++)moves.push(Math.abs(h[i]/h[i-1]-1));const cur=Math.abs(f.last/prev-1),avg=mean(moves.slice(0,-1));if(avg>0&&cur>avg*8&&cur>0.002)fl.vel=["w",`Moved ${(cur*100).toFixed(2)}% in one tick, ${Math.round(cur/avg)}x its normal pace`]}
+  if(f.s==="ETH/USD"){const eb=Object.values(F).find(x=>x.s==="ETH/BTC"),bu=Object.values(F).find(x=>x.s==="BTC/USD");if(eb?.last&&bu?.last){const imp=eb.last*bu.last,dev=Math.abs(imp/f.last-1)*100;f.cross=dev;if(dev>0.3)fl.cross=["a",`ETH/BTC × BTC/USD is ${dev.toFixed(2)}% off ETH/USD`]}}
+  f.flags={...f.flags,...fl};Object.keys(f.flags).forEach(k=>{if(!fl[k]&&k!=="stale")delete f.flags[k]});
+  Object.entries(fl).forEach(([k,v])=>{if(!f.logged?.[k]||Date.now()-f.logged[k]>30000){f.logged={...(f.logged||{}),[k]:Date.now()};log(f.s,v)}});
+}
+function tick(){const now=Date.now()/1000;Object.values(F).forEach(f=>{if(!f.ts)return;const age=now-f.ts;if(age>30){if(!f.flags.stale){f.flags.stale=["a",`No update for ${Math.round(age)}s`];log(f.s,f.flags.stale)}}else delete f.flags.stale;const el=document.querySelector(`#f-${f.s.replace("/","")} .ag`);if(el)el.textContent=Math.max(0,Math.round(age))+"s ago";render(f)});summary()}
+function log(s,[lvl,msg]){alerts.unshift({t:new Date(),s,lvl,msg});if(alerts.length>100)alerts.pop();$("log").innerHTML=alerts.map(a=>`<div><span class="mono note">${a.t.toLocaleTimeString()}</span><b>${a.s}</b><span class="${a.lvl==="a"?"dn":""}">${a.msg}</span></div>`).join("")}
+function render(f){const el=$("f-"+f.s.replace("/",""));if(!el)return;const v=Object.values(f.flags);el.classList.toggle("al",v.some(x=>x[0]==="a"));el.classList.toggle("wn",!v.some(x=>x[0]==="a")&&v.length>0);
+  const names={spike:"Spike",conf:"Confidence",stale:"Fresh",cross:"Cross-feed",vel:"Speed"};
+  el.querySelector(".chk").innerHTML=["spike","conf","stale","vel"].concat(f.s==="ETH/USD"?["cross"]:[]).map(k=>`<span class="${f.flags[k]?f.flags[k][0]:""}" title="${f.flags[k]?f.flags[k][1]:"OK"}">${f.flags[k]?"⚠ ":"✓ "}${names[k]}</span>`).join("")}
+function draw(f,prev){const el=$("f-"+f.s.replace("/",""));if(!el)return;const p=el.querySelector(".px");p.textContent="$"+fmt(f.last,f.s);if(prev){p.className="px "+(f.last>prev?"flash-up":f.last<prev?"flash-dn":"");setTimeout(()=>p.className="px",400)}
+  el.querySelector(".cf").textContent=(f.cf/f.last*100).toFixed(3)+"%";
+  const h=f.hist.slice(-120).map(x=>x[1]);if(h.length>1){const mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1;el.querySelector(".sp path").setAttribute("d",h.map((v,i)=>(i?"L":"M")+(i/(h.length-1)*200).toFixed(1)+","+(42-(v-mn)/r*38).toFixed(1)).join(""))}}
+function summary(){const fs=Object.values(F).filter(f=>f.s!=="ETH/BTC");const a=fs.filter(f=>Object.values(f.flags).some(x=>x[0]==="a")).length,w=fs.filter(f=>Object.values(f.flags).length&&!Object.values(f.flags).some(x=>x[0]==="a")).length;
+  const eth=fs.find(f=>f.s==="ETH/USD");$("sum").innerHTML=`<span class="badge ${a?"bad":"good"}">${a?a+" feed"+(a>1?"s":"")+" alerting":"All feeds healthy"}</span>${w?`<span class="badge warn">${w} worth watching</span>`:""}<span class="badge blue">${fs.length} feeds · ${alerts.length} alerts so far</span>${eth?.cross!=null?`<span class="badge ${eth.cross>0.3?"bad":"good"}">ETH cross-check off by ${eth.cross.toFixed(3)}%</span>`:""}`}
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Resume":"Pause";$("st").textContent=paused?"Paused":"Live"};
+$("drill").onclick=()=>{const f=Object.values(F).find(x=>x.s==="SOL/USD");if(!f?.last)return;const fake=f.last*1.06;f.hist.push([Date.now(),fake]);const prev=f.last;f.last=fake;f.conf.push(f.conf[f.conf.length-1]*5);checks(f,prev);draw(f,prev);render(f);log("SOL/USD",["w","That was a test: a fake 6% jump was injected so you can see the alerts fire"]);setTimeout(()=>{f.hist.pop();f.conf.pop()},5000)};
+init().catch(e=>{$("st").textContent="Couldn't reach Pyth right now. Refresh in a minute."});
+</script>
+</body>
+</html>
