@@ -546,6 +546,55 @@
   .tiltable:hover::after{opacity:1}
   @media (prefers-reduced-motion:reduce){.hero h1 .ul::after{animation:none;transform:scaleX(1)}.lm-dot{animation:none}}
 </style>
+<style>
+/* phone pass 25 Dec: rules only apply at 720px and below, desktop untouched */
+@media (max-width:720px){
+  main > section:not(.proof-wrap):not(.contact){padding-top:56px!important;padding-bottom:28px!important}
+  main > section.contact{padding-top:64px!important;padding-bottom:64px!important}
+  .shead{margin-bottom:22px!important}
+  .tl-head{margin:34px 0 12px!important}
+  .tl-head h3{font-size:21px}
+  .strat-intro{margin-bottom:14px}
+  .swipe{display:flex!important;grid-template-columns:none!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px!important;margin:0 -28px!important;padding:4px 28px 6px!important;scroll-padding:0 28px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 84%!important;width:auto!important;max-width:none!important;scroll-snap-align:start;min-width:0;grid-column:auto!important;justify-self:auto!important;margin:0!important}
+  .swipe>.hide{display:none!important}
+  .swipe.tl-grid>*{flex-basis:76%!important}
+  .swipe .tiltable,.swipe .wc,.swipe .dm{transform:none!important}
+  .sw-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .sw-dots{display:flex;gap:6px;align-items:center}
+  .sw-dots i{display:block;width:6px;height:6px;border-radius:99px;background:var(--line-2);transition:width .25s,background .25s}
+  .sw-dots i.on{width:18px;background:var(--accent)}
+  .sw-hint{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+  .tfs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -28px;padding:0 28px 4px;gap:8px}
+  .tfs::-webkit-scrollbar{display:none}
+  .tfs .tf{flex:0 0 auto;white-space:nowrap}
+  body.has-mbar{padding-bottom:76px}
+  .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;padding:8px;border-radius:16px;background:rgba(247,245,240,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line-2);box-shadow:0 10px 30px rgba(22,21,15,.14);transform:translateY(140%);transition:transform .35s ease}
+  .mbar.show{transform:none}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none}
+  .mbar .mb-call{flex:2.2;background:var(--accent);color:var(--on-accent)}
+  .mbar .mb-cv{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+}
+@media (max-width:720px){
+  .hero .meta{gap:6px 12px!important;margin-bottom:18px!important;font-size:11.5px!important}
+  .hero h1{margin-bottom:0}
+  .hero .sub{font-size:16px!important;line-height:1.5!important}
+  .hero .cta-row{flex-wrap:nowrap!important;gap:8px!important;margin-top:22px!important}
+  .hero .cta-row .btn{flex:1;justify-content:center;padding:12px 10px!important;font-size:14px!important;white-space:nowrap}
+  .live-mkt{white-space:normal!important;flex-wrap:wrap!important;row-gap:2px;margin-top:18px!important;font-size:11.5px!important}
+  .hero-photo{height:240px!important}
+  .proof .it{padding:16px 16px!important}
+  .proof .v{font-size:24px!important}
+  .proof .l{font-size:12.5px!important}
+  .worked{font-size:15px!important;gap:6px 14px!important;margin-top:16px!important}
+  .arts a{padding:14px 2px!important;gap:12px!important}
+  .arts .ti{font-size:16.5px!important}
+}
+@media (max-width:720px){.live-mkt{display:block!important}.live-mkt .lm-dot{display:inline-block;vertical-align:middle;margin-right:6px}.live-mkt .lm-t{margin-right:6px}}
+@media (min-width:721px){.sw-meta,.mbar{display:none!important}}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+</style>
 </head>
 <body>
 <div id="spot"></div>
@@ -615,7 +664,7 @@
         <div class="r">What I walked into,<br>and what came out.</div>
       </div>
 
-      <div class="wc-grid">
+      <div class="wc-grid swipe">
         <article class="wc">
           <div class="wc-top"><span class="wc-n">01</span><span class="wc-role">Growth Lead · DEX &amp; perps aggregator on Monad · Mar–Nov 2026</span></div>
           <h3 class="wc-name">Monorail</h3>
@@ -664,7 +713,7 @@
         <div class="l"><div class="k">From people I worked for</div><h2>What my managers say.</h2></div>
         <div class="r">From LinkedIn<br>recommendations</div>
       </div>
-      <div class="quotes">
+      <div class="quotes swipe">
         <figure class="quote">
           <p>"He really stepped up his use of AI and data in this role to go above and beyond with website redesign, content streams and marketing metrics to ensure we always knew what was working and what needed improving. A real asset to any team."</p>
           <figcaption class="who"><b>Stephanie Hawkes</b>HR and People Operations · managed Charubak directly<div class="src">LinkedIn recommendation · Feb 2026</div></figcaption>
@@ -686,7 +735,7 @@
       </div>
       <p class="strat-intro">This is the work, in full. Each card opens the original strategy document, the real thing, not a summary.</p>
 
-      <div class="strat-grid">
+      <div class="strat-grid swipe">
         <a class="scard" href="https://docs.google.com/document/d/1SOMMj5wP6xWpV5X62udJFE5W0ZA5ERptQCIXDJ6g8gU/preview" target="_blank" rel="noopener">
           <div class="s-top"><span class="s-co">Monorail · Growth strategy</span><span class="s-num">01</span></div>
           <h3>Make the router the chain's capital layer</h3>
@@ -730,7 +779,7 @@
         <div class="r tcount"><span><b>11</b> live demos</span><span><b>10</b> open source</span><span><b>1</b> builder</span></div>
       </div>
       <div class="dm-head"><span class="dm-dot"></span>Try them live. Every preview is the real tool running on real data. The AI ones run on your own key.</div>
-      <div class="dm-grid">
+      <div class="dm-grid swipe">
         <article class="dm rise">
           <a class="dm-frame" href="kol-engine/" target="_blank" rel="noopener" aria-label="Open the KOL Engine live demo">
             <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/kol-engine</span><span class="dm-live">Live</span></div>
@@ -786,7 +835,7 @@
         <h3>Everything in the toolkit</h3>
         <div class="tfs" role="tablist" aria-label="Filter tools"><button type="button" class="tf on" data-f="all">All<b>12</b></button><button type="button" class="tf" data-f="trader">Trader & onchain<b>3</b></button><button type="button" class="tf" data-f="content">Content & narrative<b>2</b></button><button type="button" class="tf" data-f="ads">Ads & creators<b>2</b></button><button type="button" class="tf" data-f="research">Research<b>3</b></button><button type="button" class="tf" data-f="agents">Agents & bots<b>2</b></button></div>
       </div>
-      <div class="tl-grid" id="tl-grid">
+      <div class="tl-grid swipe" id="tl-grid">
         <article class="tl" data-cat="ads"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.9c1.7.7 2.8 2.4 3 5.1"/></svg></span><span class="tl-cat">Ads & creators</span></div><h3>KOL Engine</h3><p>Ranks real crypto KOLs on fit, engagement and shill rate for your project.</p><div class="tl-st"><span>Real X data</span><span>Your AI</span></div><div class="tl-ln"><a href="kol-engine/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/kol-engine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>Wallet & Trader Finder</h3><p>Brief in, matching trader wallets out, with their public names and socials.</p><div class="tl-st"><span>Hyperliquid</span><span>ENS</span></div><div class="tl-ln"><a href="wallet-finder/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a></div></article><article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>PerpPulse</h3><p>Live open interest, volume and share for every perp DEX.</p><div class="tl-st"><span>DefiLlama</span><span>Hyperliquid</span></div><div class="tl-ln"><a href="perppulse/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a></div></article><article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>perpdeck</h3><p>Read-only view of a wallet's open perp positions. Built into the Wallet & Trader Finder.</p><div class="tl-st"><span>TypeScript</span><span>Onchain</span></div><div class="tl-ln"><a href="wallet-finder/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/perpdeck" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="content"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 17 9.5 5 9.5-5"/></svg></span><span class="tl-cat">Content & narrative</span></div><h3>AI Content Machine</h3><p>Posts in your voice, with a free check for AI-sounding writing.</p><div class="tl-st"><span>Your AI</span></div><div class="tl-ln"><a href="content-machine/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/ai-content-machine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="content"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tl-cat">Content & narrative</span></div><h3>Narrative Radar</h3><p>What the market is piling into today, plus a post that rides it. Lives in the Studio.</p><div class="tl-st"><span>CoinGecko</span><span>Telegram bot</span></div><div class="tl-ln"><a href="tool-studio.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/narrative-monitor" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="ads"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><span class="tl-cat">Ads & creators</span></div><h3>Ad Creative Machine</h3><p>Three ad angles with platform copy, visuals and a test plan.</p><div class="tl-st"><span>Your AI</span><span>Images</span></div><div class="tl-ln"><a href="ad-machine/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/ad-creative-machine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12 18.5 5.5"/><path d="M12 7a5 5 0 1 0 5 5"/></svg></span><span class="tl-cat">Research</span></div><h3>Competitor Watch</h3><p>Your protocol against its peers with live numbers, plus what changed. Lives in the Studio.</p><div class="tl-st"><span>DefiLlama</span><span>Telegram bot</span></div><div class="tl-ln"><a href="tool-studio.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/competitor-monitor" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12.5h6M9 16h6"/></svg></span><span class="tl-cat">Research</span></div><h3>Competitive Deep-Dive</h3><p>A one-page brief on any protocol, built on live numbers.</p><div class="tl-st"><span>Your AI</span></div><div class="tl-ln"><a href="tool-studio.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/competitive-deep-dive" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="tl-cat">Research</span></div><h3>Positioning Map</h3><p>Where you fit against your competitors, and what to say.</p><div class="tl-st"><span>Your AI</span></div><div class="tl-ln"><a href="tool-studio.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/protocol-positioning" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="agents"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4.5-2 6 1.5 0 4.5-.5 6-2"/><path d="M9 15l-3-3c1-3.5 4.5-9 12-9 0 7.5-5.5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.6"/></svg></span><span class="tl-cat">Agents & bots</span></div><h3>Growth Engine</h3><p>The first week of a growth job, run by an agent and judged by me.</p><div class="tl-st"><span>Live data</span><span>Your AI</span></div><div class="tl-ln"><a href="growth-engine.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/monorail-growth-engine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="agents"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><span class="tl-cat">Agents & bots</span></div><h3>Web3 Career Bot</h3><p>A free Telegram bot that sends only the Web3 jobs you want.</p><div class="tl-st"><span>Python</span><span>Telegram</span></div><div class="tl-ln"><a href="https://github.com/Charubak/web3-career-bot" target="_blank" rel="noopener">Code ↗</a><span class="tl-note">Open source</span></div></article>
       </div>
       <p class="also-built">Also built: <a href="https://github.com/Charubak/pyth-sentinel" target="_blank" rel="noopener">Pyth Sentinel</a>, a hackathon oracle monitor, plus more experiments on <a href="https://github.com/Charubak" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -834,7 +883,7 @@
         <div class="l"><div class="k">Off the clock</div><h2>The person you'd be working with.</h2></div>
         <div class="r">Not on the CV,<br>but it comes to work with me.</div>
       </div>
-      <div class="me-grid">
+      <div class="me-grid swipe">
         <div class="me-c"><div class="me-e">01 · Gym</div><h3>Currently on a fitness streak</h3><p>I'm in the gym most days right now. Same loop as growth work: show up, track it, adjust, go again. Leg day included, mostly.</p></div>
         <div class="me-c"><div class="me-e">02 · Music</div><h3>Old school, proudly</h3><p>The '60s and '70s come first: the Beatles, John Denver, Elvis. For something newer, anything with a John Mayer feel. It's on while I work.</p></div>
         <div class="me-c"><div class="me-e">03 · Travel</div><h3>Happiest somewhere new</h3><p>I travel whenever I can. New cities, new food, new people to talk to. Remote work and I get along very well.</p></div>
@@ -989,6 +1038,31 @@ t.textContent=b[2];t.style.left=(b[0]/720*r.width)+'px';t.style.top=(b[1]/320*r.
       c.style.transform='perspective(1100px) rotateX('+((.5-y)*3.2).toFixed(2)+'deg) rotateY('+((x-.5)*4).toFixed(2)+'deg) translateY(-3px)'});
     c.addEventListener('pointerleave',function(){c.style.transition='transform .5s ease';c.style.transform=''});
   });
+})();
+</script>
+<div class="mbar" id="mbar" aria-label="Quick actions"><a class="mb-call" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a 15-min call</a><a class="mb-cv" href="downloads/Charubak_Chakrabarti_CV.pdf" target="_blank" rel="noopener">CV</a></div>
+<script>
+(function(){
+  var d=document;
+  [].slice.call(d.querySelectorAll('.swipe')).forEach(function(row){
+    var meta=d.createElement('div');meta.className='sw-meta';
+    var dots=d.createElement('div');dots.className='sw-dots';
+    var hint=d.createElement('span');hint.className='sw-hint';hint.textContent='Swipe →';
+    meta.appendChild(dots);meta.appendChild(hint);row.parentNode.insertBefore(meta,row.nextSibling);
+    function items(){return [].slice.call(row.children).filter(function(c){return !c.classList.contains('hide')})}
+    function build(){var n=items().length;dots.innerHTML='';for(var i=0;i<n;i++)dots.appendChild(d.createElement('i'));hint.textContent=n+' · swipe →';mark()}
+    function mark(){var its=items(),best=0,bd=1e9,l=row.getBoundingClientRect().left+28;its.forEach(function(c,i){var dd=Math.abs(c.getBoundingClientRect().left-l);if(dd<bd){bd=dd;best=i}});[].slice.call(dots.children).forEach(function(x,i){x.classList.toggle('on',i===best)})}
+    var t;row.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,60)},{passive:true});
+    if(row.id==='tl-grid'){[].slice.call(d.querySelectorAll('.tf')).forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){row.scrollLeft=0;build()},0)})})}
+    build();
+  });
+  var bar=d.querySelector('.mbar');
+  if(bar){
+    var mq=matchMedia('(max-width:720px)');
+    var hero=d.querySelector('.hero'),contact=d.getElementById('contact');
+    function upd(){if(!mq.matches){d.body.classList.remove('has-mbar');return}d.body.classList.add('has-mbar');var hb=hero?hero.getBoundingClientRect().bottom:0;var ct=contact?contact.getBoundingClientRect().top:1e9;bar.classList.toggle('show',hb<0&&ct>innerHeight*.6)}
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
 })();
 </script>
 </body>
