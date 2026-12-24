@@ -8,9 +8,10 @@ Update it after each meaningful iteration so the website keeps moving in one dir
 This is not a generic personal site.
 It is Charubak Chakrabarti's portfolio and hiring surface.
 
-Primary goal (updated 2026-09-01):
-- present Charubak as Growth Lead at Monorail (swap aggregator on Monad) and document what he ships there
-- keep him credible for future senior growth roles without reading as job-seeking
+Primary goal (updated 2026-12-24):
+- Charubak left Monorail in Nov 2026 and is openly looking for Head of Growth / Marketing roles (remote, IST, works EST/GMT hours)
+- present his profile as strongly as possible for hiring managers and founders; the site must match his current CV (downloads/Charubak_Chakrabarti_CV.pdf, source: his Google Doc "Charubak_CV")
+- every number on the site must come from the CV; never invent data for charts
 
 Secondary goal:
 - show that he is not just a marketer, but a marketer who builds useful AI systems for marketing work
@@ -101,3 +102,15 @@ Changes made:
 - add more public proof artifacts such as case studies or project walkthroughs
 - keep future copy close to the voice document rules: specific numbers, direct claims, minimal fluff, no generic AI-marketer language
 - keep this file updated after every meaningful site iteration
+
+
+### 2026-12-24
+
+Profile refresh to match the Dec 23 CV:
+- replaced downloads/Charubak_Chakrabarti_CV.pdf with the new CV export
+- new hero headline, availability line, Calendly button, five-number proof strip and a "Now" line
+- case cards: new titles, dates, lead metrics and results from the CV; all open by default; bar charts built only from CV figures
+- testimonials section from his two LinkedIn recommendations (Stephanie Hawkes, Rohit Kashyap)
+- case study pages: case/monorail-perps.html and case/autonity-funnel.html
+- PerpPulse repo is private, so its card no longer links to GitHub; internal skill names replaced with a plain tool stack
+- contact: Calendly link https://calendly.com/charubak-chakrabarti/web3-marketing-consultation, location and timezone
