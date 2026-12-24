@@ -55,7 +55,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 /* AI connect */
 .ai{border:1px dashed var(--line-2);border-radius:18px;padding:20px;background:rgba(255,255,255,.45)}
 .ai h3{font-size:18px;display:flex;align-items:center;gap:10px}
-.ai .on{color:var(--good)}
+.ai h3 .on{color:var(--good)}
 /* section heads */
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:56px 0 20px}
 .sh h2{font-size:clamp(26px,3vw,36px)}

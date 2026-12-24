@@ -62,7 +62,7 @@
   function mount(el){
     const needImg=el.dataset.needsImage==="1";
     const render=()=>{
-      const c=get(), on=!!(c.provider&&c.key), P=PROVIDERS[c.provider||"anthropic"];
+      const c=get(), on=!!(c.provider&&c.key), def=needImg?"openai":"anthropic", P=PROVIDERS[c.provider||def];
       el.className="ai";
       el.innerHTML=on?`
         <h3><span class="on">●</span> Connected to ${PROVIDERS[c.provider].name}</h3>
@@ -71,14 +71,14 @@
       :`
         <h3>Connect your AI to run it on your own project</h3>
         <p class="note" style="margin-top:6px">Pick your AI, paste your API key, and the tool runs on your credits. The key stays in this browser and goes only to the AI company you pick. Nothing passes through this site.</p>
-        <div class="chips" style="margin-top:14px">${Object.entries(PROVIDERS).map(([k,p])=>`<button class="chip ${k===(c.provider||"anthropic")?"on":""}" data-p="${k}">${p.name}${needImg&&!p.img?" (text only)":""}</button>`).join("")}</div>
+        <div class="chips" style="margin-top:14px">${Object.entries(PROVIDERS).map(([k,p])=>`<button class="chip ${k===(c.provider||def)?"on":""}" data-p="${k}">${p.name}${needImg&&!p.img?" (text only)":""}</button>`).join("")}</div>
         <span class="lbl">API key</span>
         <input type="password" placeholder="${P.keyHint}" data-k autocomplete="off">
         <details style="margin-top:10px"><summary class="note" style="cursor:pointer">Model (optional)</summary><input type="text" data-m placeholder="${P.model}" style="margin-top:8px"></details>
         <div class="row" style="margin-top:14px"><button class="btn blue sm" data-x="save">Connect</button><span class="note">Get a key at ${P.where}</span></div>`;
       el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{set({...get(),provider:b.dataset.p,key:""});render()});
       const s=el.querySelector('[data-x="save"]');
-      if(s) s.onclick=()=>{const k=el.querySelector("[data-k]").value.trim(); if(!k) return; const m=el.querySelector("[data-m]").value.trim(); set({provider:get().provider||"anthropic",key:k,model:m||undefined}); render(); document.dispatchEvent(new Event("ai-change"))};
+      if(s) s.onclick=()=>{const k=el.querySelector("[data-k]").value.trim(); if(!k) return; const m=el.querySelector("[data-m]").value.trim(); set({provider:get().provider||(needImg?"openai":"anthropic"),key:k,model:m||undefined}); render(); document.dispatchEvent(new Event("ai-change"))};
       const e=el.querySelector('[data-x="edit"]'); if(e) e.onclick=()=>{set({provider:get().provider});render();document.dispatchEvent(new Event("ai-change"))};
       const o=el.querySelector('[data-x="off"]'); if(o) o.onclick=()=>{localStorage.removeItem(LS);render();document.dispatchEvent(new Event("ai-change"))};
     };
