@@ -1,13 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Content Machine - by Charubak</title>
-    <meta name="description" content="AI-powered content engine with voice calibration and quality gate for Web3 and AI-first brands." />
-    <script type="module" crossorigin src="./assets/index-IBQMJcbn.js"></script>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Content Machine · One idea in, posts that sound like you out · Web3 Growth Lab</title>
+<meta name="description" content="Turn one idea into an X post, a thread and a LinkedIn post in your own voice, with a built-in check that flags anything that reads like AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+.lay{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:80px}
+.out{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:20px 22px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card-h h3{font-size:18px}
+.txt{margin-top:12px;white-space:pre-wrap;font-size:15.5px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;outline:none}
+.txt:focus{border-color:var(--accent)}
+.thread .tw{border-left:2px solid var(--line-2);padding:4px 0 4px 14px;margin-top:10px}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.hs{display:flex;align-items:center;gap:10px}
+.ring{--p:90;width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--c,var(--good)) calc(var(--p)*1%),var(--bg-2) 0);display:grid;place-items:center}
+.ring span{width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:600 12px var(--mono)}
+mark{background:#ffe2b8;border-radius:4px;padding:0 2px}
+.flags{font-size:13px;color:var(--ink-2);margin-top:8px}
+.flags li{margin-left:18px;margin-top:3px}
+.exl{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--mono);color:var(--warn);background:var(--warn-soft);padding:5px 10px;border-radius:999px}
+.chk{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;padding:24px}
+.chk-g{display:grid;grid-template-columns:1fr 280px;gap:18px;margin-top:14px}
+.chk-r{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.chk-r .big{font-family:var(--disp);font-size:42px;font-weight:700}
+@media(max-width:980px){.lay{grid-template-columns:1fr}.side{position:static}.chk-g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ AI Content Machine</span></a>
+  <nav><a href="/#systems">All tools</a><a href="#check">AI-pattern check</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Bring your own AI · free AI-pattern check</div>
+    <h1>One idea in. <em>Posts that sound like you out.</em></h1>
+    <p class="lead">Drop in a rough idea. You get an X post, a thread and a LinkedIn post, written in your voice. Every draft is checked for the words and patterns that make posts read like a robot wrote them, so you can fix them before anyone notices.</p>
+    <div class="steps">
+      <div><b>1. Write the idea</b>A sentence or two is enough. A link or notes work too.</div>
+      <div><b>2. Show your voice</b>Paste a few of your own posts so it writes like you, not like a template.</div>
+      <div><b>3. Check and post</b>Each draft gets a human score. Edit inline, then copy.</div>
+    </div>
+  </section>
+
+  <div class="lay">
+    <aside class="side panel">
+      <h2>Your idea</h2>
+      <span class="lbl">What do you want to say?</span>
+      <textarea id="idea">Most perp DEXs don't have a tech problem. They have a distribution problem.</textarea>
+      <span class="lbl">Formats</span>
+      <div class="chips" id="fm"></div>
+      <span class="lbl">Tone</span>
+      <div class="chips" id="tn"></div>
+      <span class="lbl">Your voice (optional)</span>
+      <textarea id="voice" placeholder="Paste 2 or 3 of your own posts. It copies your rhythm, length and word choice."></textarea>
+      <div data-ai-panel style="margin-top:18px"></div>
+      <button class="btn blue" id="gen" style="width:100%;margin-top:16px">Write my posts</button>
+      <p class="note" id="gs" style="margin-top:10px"></p>
+    </aside>
+    <section>
+      <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:26px">Your drafts</h2><span class="exl" id="exl">Example run, made with Claude</span></div>
+      <div class="out" id="out"></div>
+    </section>
+  </div>
+
+  <div class="sh" id="check"><h2>Check any text for AI patterns</h2><p class="note">Free, no key needed. Paste anything, like a post, an email or a bio, and see what gives it away.</p></div>
+  <div class="chk">
+    <div class="chk-g">
+      <textarea id="ck" style="min-height:180px" placeholder="Paste text here…">In today's fast-paced crypto landscape, liquidity is crucial. Our cutting-edge protocol doesn't just aggregate liquidity — it revolutionizes how traders navigate the complexities of DeFi. Let's dive in! #DeFi #Crypto #Web3</textarea>
+      <div class="chk-r" id="ckr"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a></span><span>Your key stays in your browser. Drafts are never stored.</span></div></footer>
+
+<script src="../assets/ai.js"></script>
+<script src="../assets/humancheck.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const FM={x:"X post",thread:"X thread",li:"LinkedIn post",tg:"Telegram update"};
+const TN={plain:"Plain",punchy:"Punchy",teach:"Teaching",degen:"CT degen"};
+const st={fm:["x","thread","li"],tn:"plain"};
+function chips(el,obj,key,multi){el.innerHTML=Object.entries(obj).map(([k,l])=>`<button class="chip" data-k="${k}">${l}</button>`).join("");const sync=()=>el.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",multi?st[key].includes(b.dataset.k):st[key]===b.dataset.k));el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;if(multi){const i=st[key].indexOf(k);if(i>=0){if(st[key].length>1)st[key].splice(i,1)}else st[key].push(k)}else st[key]=k;sync()};sync()}
+chips($("fm"),FM,"fm",true);chips($("tn"),TN,"tn",false);
+const EXAMPLE={
+x:`Most perp DEXs don't lose on tech. Matching engines are good enough now.
+
+They lose because traders never hear about them, and the few who try leave after one trade.
+
+Fix a trader's first week and the volume follows.`,
+thread:["Most perp DEXs don't have a tech problem. They have a distribution problem.",
+"Fills, fees and UX are close across the top 10 venues. Most traders couldn't tell them apart in a blind test. So the product isn't what picks the winner.",
+"What picks the winner: how fast you get in front of active traders, and whether their first week is good enough to make them stay.",
+"At RFX we got 70K signups. Only 18% placed a trade. The gap wasn't the product. It was the path from signup to first trade.",
+"So before you ship another feature, map the drop-off. Find the step where traders give up. Fixing that one step usually beats a new listing."],
+li:`Most perp DEXs don't have a tech problem. They have a distribution problem.
+
+Spreads, fees and execution are close across the top venues now. A trader picking between them is rarely choosing the better engine. They're choosing the one they heard about first, from someone they trust, with a first trade that felt easy.
+
+When I ran growth at RFX, we got 70K signups in the closed alpha and 18% of them became real traders. The lesson stuck with me: the funnel after the signup matters as much as the signup.
+
+If you're building a perp venue, spend a week on your first-trade path before you spend a dollar on ads. That's usually where the volume is hiding.`,
+tg:`Quick thought for the team: our biggest lever right now isn't a new feature. It's the path from signup to first trade. Let's map where people drop and fix the worst step this week.`
+};
+function ring(s){const c=s>=90?"var(--good)":s>=70?"var(--warn)":"var(--bad)";return `<div class="ring" style="--p:${s};--c:${c}"><span>${s}</span></div>`}
+function card(k,content,isEx){
+  const id="c-"+k;
+  const body=Array.isArray(content)?`<div class="thread">${content.map((t,i)=>`<div class="tw"><div class="txt" contenteditable="true" data-part>${esc(t)}</div><span class="note">${i+1}/${content.length} · ${t.length} chars</span></div>`).join("")}</div>`:`<div class="txt" contenteditable="true" data-part>${esc(content)}</div>`;
+  return `<article class="card fade" id="${id}"><div class="card-h"><h3>${FM[k]}</h3><div class="row"><button class="btn line sm" data-copy="${id}">Copy</button>${isEx?"":`<button class="btn line sm" data-fix="${id}" data-k="${k}">Fix flagged parts</button>`}</div></div>${body}<div class="meta" data-meta></div></article>`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function score(el){const t=[...el.querySelectorAll("[data-part]")].map(p=>p.innerText).join("\n\n");const r=HumanCheck.check(t);el.querySelector("[data-meta]").innerHTML=`<div class="hs">${ring(r.score)}<div><b>${r.label}</b><div class="note">${r.hits.length?r.hits.map(h=>h.name).join(" · "):"No AI patterns found"}</div></div></div>`}
+function show(data,isEx){$("out").innerHTML=Object.keys(data).filter(k=>st.fm.includes(k)||isEx).filter(k=>data[k]).map(k=>card(k,data[k],isEx)).join("");$("out").querySelectorAll(".card").forEach(score);$("exl").style.display=isEx?"":"none"}
+$("out").addEventListener("input",e=>{const c=e.target.closest(".card");if(c)score(c)});
+$("out").addEventListener("click",async e=>{
+  const cp=e.target.closest("[data-copy]");if(cp){const c=$(cp.dataset.copy);navigator.clipboard.writeText([...c.querySelectorAll("[data-part]")].map(p=>p.innerText).join("\n\n"));cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy",1500);return}
+  const fx=e.target.closest("[data-fix]");if(fx){const c=$(fx.dataset.fix);if(!W3AI.connected()){$("gs").textContent="Connect your AI to fix drafts.";return}fx.innerHTML='<span class="spin"></span>';
+    const parts=[...c.querySelectorAll("[data-part]")];
+    try{for(const p of parts){const r=HumanCheck.check(p.innerText);if(!r.hits.length)continue;p.innerText=(await W3AI.text(`Rewrite this so it reads like a real person wrote it. Remove: ${r.hits.map(h=>h.name+" ("+h.examples.join(", ")+")").join("; ")}. Keep the meaning, length and voice. No em dashes. Return only the text.\n\n${p.innerText}`,{maxTokens:600})).trim()}score(c)}catch(err){$("gs").textContent=err.message}fx.textContent="Fix flagged parts"}
+});
+$("gen").onclick=async()=>{
+  if(!W3AI.connected()){$("gs").textContent="Connect your AI above to write your own. The drafts on the right are an example run.";return}
+  const idea=$("idea").value.trim();if(!idea){$("gs").textContent="Write your idea first.";return}
+  $("gen").disabled=true;$("gs").innerHTML='<span class="spin"></span> Writing in your voice…';
+  const tone={plain:"plain and direct",punchy:"short, punchy sentences",teach:"clear and educational",degen:"crypto Twitter native, casual, lowercase is fine"}[st.tn];
+  const want=st.fm.map(k=>({x:'"x": one X post under 280 characters',thread:'"thread": an array of 4 to 6 tweets, each under 270 characters',li:'"li": a LinkedIn post of 120 to 200 words',tg:'"tg": a short Telegram update under 60 words'}[k])).join(", ");
+  const sys=`You write social posts for a Web3 marketer. Tone: ${tone}. Write like a real person: short sentences, concrete specifics, no hype words, no em dashes, no hashtags, no emojis unless the voice samples use them. Never say "delve", "game-changer", "unlock", "seamless", "landscape", "leverage". Only use facts given in the idea.`;
+  const prompt=`Idea: ${idea}\n\n${$("voice").value.trim()?"Match the voice of these posts:\n"+$("voice").value.trim()+"\n\n":""}Return JSON with: ${want}.`;
+  try{const d=W3AI.parseJSON(await W3AI.text(prompt,{system:sys,maxTokens:1800,json:true}));show(d,false);$("gs").textContent="Done. Click any draft to edit it, the score updates as you type."}
+  catch(e){$("gs").textContent="Something went wrong: "+e.message}
+  $("gen").disabled=false;
+};
+function runCheck(){const t=$("ck").value,r=HumanCheck.check(t);$("ckr").innerHTML=`<div class="row">${ring(r.score)}<div><div class="big" style="font-size:22px">${r.label}</div><div class="note">Human score ${r.score}/100</div></div></div>${r.hits.length?`<ul class="flags">${r.hits.map(h=>`<li><b>${h.name}</b>: ${esc(h.examples.join(", "))}. ${h.why}</li>`).join("")}</ul>`:'<p class="note" style="margin-top:10px">Nothing flagged. Nice.</p>'}`}
+$("ck").oninput=runCheck;runCheck();
+show(EXAMPLE,true);
+</script>
+</body>
 </html>
