@@ -56,7 +56,7 @@
     <div class="form" style="margin-top:14px">
       <div><span class="lbl">Project</span><input type="text" id="g-n" value="Monorail"></div>
       <div><span class="lbl">Main chain</span><input type="text" id="g-c" value="Monad"></div>
-      <div><span class="lbl">Type</span><select id="g-t"><option>Dexs</option><option>DEX Aggregator</option><option>Derivatives</option><option>Lending</option><option>Yield</option><option>Liquid Staking</option><option>RWA</option><option>Prediction Market</option><option>Stablecoin Issuer</option><option>Bridge</option></select></div>
+      <div><span class="lbl">Type</span><select id="g-t"><option value="Dexs">DEXs</option><option>DEX Aggregator</option><option>Derivatives</option><option>Lending</option><option>Yield</option><option>Liquid Staking</option><option>RWA</option><option>Prediction Market</option><option>Stablecoin Issuer</option><option>Bridge</option></select></div>
       <div class="wide"><span class="lbl">What it does</span><input type="text" id="g-w" value="A DEX aggregator on Monad that finds the best price across every pool, including tokenized US stocks"></div>
       <div><span class="lbl">Monthly budget for creators and ads</span><select id="g-b"><option>Under $5K</option><option selected>$5K to $20K</option><option>$20K to $50K</option><option>$50K+</option></select></div>
       <div><span class="lbl">Main goal</span><select id="g-g"><option>New traders</option><option>Volume</option><option>Mindshare</option><option>Deposits</option></select></div>
@@ -90,7 +90,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(1)+"M":n>=1e3?"$"+(n/1e3).toFixed(0)+"K":"$"+Math.round(n||0);
-const pct=n=>n==null||isNaN(n)?"–":(n>0?"+":"")+(+n).toFixed(1)+"%";
+const pct=n=>{if(n==null||isNaN(n))return "–";n=+n;if(Math.abs(n)<0.05)return "0.0%";return (n>0?"+":"")+n.toFixed(1)+"%"};
 const STEPS=[["recon","Competitor recon","Live · DefiLlama"],["creators","Creator shortlist","Live · KOL scan"],["narr","Narrative scan","Live · CoinGecko"],["guide","Content guidelines","Your AI"],["funnel","Funnel teardown","Your AI"],["ads","Ads concept","Your AI"],["email","Outreach email","Your AI"]];
 const OUT={};let cur="recon";
 function drawSteps(state={}){$("steps").innerHTML=STEPS.map(([k,l,s],i)=>`<div class="st ${k===cur?"on":""} ${state[k]||""}" data-k="${k}"><span class="ic">${state[k]==="done"?"✓":i+1}</span><div>${l}<small>${s}</small></div></div>`).join("")}
@@ -166,7 +166,7 @@ async function run(){
     const onChain=p.filter(x=>(x.chains||[]).some(c=>c.toLowerCase()===chain.toLowerCase()));
     const same=onChain.filter(x=>x.category===type).sort((a,b)=>(b.chainTvls?.[chain]||b.tvl||0)-(a.chainTvls?.[chain]||a.tvl||0)).slice(0,8);
     const big=onChain.sort((a,b)=>(b.chainTvls?.[chain]||0)-(a.chainTvls?.[chain]||0)).slice(0,6);
-    let m=`## Competitor recon: ${name}\n${onChain.length} protocols are live on ${chain} today. ${same.length?`${same.length} of them are in the same category (${type}).`:`None are tagged as ${type}, so the closest competition is the biggest apps on the chain.`}\n`;
+    let m=`## Competitor recon: ${name}\n${onChain.length} protocols are live on ${chain} today. ${same.length?`${same.length} of them are in the same category (${type==="Dexs"?"DEXs":type}).`:`None are tagged as ${type}, so the closest competition is the biggest apps on the chain.`}\n`;
     if(same.length)m+=`### Same category on ${chain}\n| Protocol | Deposits on ${chain} | 7d | Other chains |\n|---|---|---|---|\n`+same.map(x=>`| ${x.name} | ${usd(x.chainTvls?.[chain]||x.tvl)} | ${pct(x.change_7d)} | ${(x.chains||[]).filter(c=>c!==chain).slice(0,3).join(", ")||"none"} |`).join("\n")+"\n";
     m+=`### Biggest apps on ${chain}, where users already are\n`+big.map(x=>`- **${x.name}** (${x.category}): ${usd(x.chainTvls?.[chain]||0)} deposited on ${chain}. Possible partner or integration.`).join("\n");
     m+=`\n### So what\n- Partner with the biggest apps above before fighting them. Their users are your first customers.\n- Track the same-category list weekly in the Studio's Competitor watch.`;

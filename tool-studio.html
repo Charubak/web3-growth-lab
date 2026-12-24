@@ -75,7 +75,7 @@ tr.me{background:var(--accent-soft)}
   <section class="pane" id="p-nr"><div id="nr-o"><p class="note"><span class="spin"></span> Reading today's trends…</p></div>
     <div class="panel" style="margin-top:18px"><h2>Ride a narrative</h2><p class="sub">Pick a trend above, describe your project, and your AI drafts a post that connects the two without forcing it.</p>
       <div class="form" style="margin-top:12px"><div><span class="lbl">Trend</span><select id="nr-t"></select></div><div><span class="lbl">Your project, in one line</span><input type="text" id="nr-p" placeholder="e.g. a perp DEX on Monad"></div><button class="btn blue" id="nr-go">Draft the post</button></div>
-      <div class="doc" id="nr-d" style="display:none"></div></div>
+      <div data-ai-panel style="margin-top:14px"></div><div class="doc" id="nr-d" style="display:none"></div></div>
   </section>
 
   <section class="pane" id="p-dd">
@@ -87,6 +87,7 @@ tr.me{background:var(--accent-soft)}
 
   <section class="pane" id="p-pp">
     <div class="form"><div><span class="lbl">Your project, in one line</span><input type="text" id="pp-n" value="Lighter, a zero-fee perp DEX for retail traders"></div><div><span class="lbl">Competitors</span><input type="text" id="pp-c" value="Hyperliquid, Aster"></div><button class="btn blue" id="pp-go">Map it</button></div>
+    <div data-ai-panel style="margin-top:16px"></div>
     <div class="row" style="margin-top:16px"><span class="exl" id="pp-x">Example map</span></div>
     <div class="doc" id="pp-d"></div>
   </section>
@@ -97,7 +98,7 @@ tr.me{background:var(--accent-soft)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(1)+"M":n>=1e3?"$"+(n/1e3).toFixed(0)+"K":"$"+Math.round(n||0);
-const pct=n=>n==null||isNaN(n)?"–":(n>0?"+":"")+(+n).toFixed(1)+"%";
+const pct=n=>{if(n==null||isNaN(n))return "–";n=+n;if(Math.abs(n)<0.05)return "0.0%";return (n>0?"+":"")+n.toFixed(1)+"%"};
 const cls=n=>n>0?"up":n<0?"dn":"";
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t.dataset.t));if(t.dataset.t==="nr"&&!NR)loadNR()});
 function md(t){return md0(t).replace(/<p><\/p>/g,"")}
@@ -150,7 +151,7 @@ async function loadNR(){
     $("nr-t").innerHTML=[...up.map(c=>c.name+" (sector)"),...coins.map(c=>c.name+" (coin)")].map(x=>`<option>${esc(x)}</option>`).join("");
   }catch(e){$("nr-o").innerHTML='<p class="note">Couldn\'t load trends right now. Refresh in a minute.</p>'}
 }
-$("nr-go").onclick=async()=>{const d=$("nr-d");d.style.display="block";if(!W3AI.connected()){d.innerHTML='<p>Connect your AI in the Deep dive tab first. It runs on your own credits.</p>';return}
+$("nr-go").onclick=async()=>{const d=$("nr-d");d.style.display="block";if(!W3AI.connected()){d.innerHTML='<p>Connect your AI just above first. It runs on your own credits.</p>';return}
   d.innerHTML='<span class="spin"></span> Drafting…';
   try{d.innerHTML=md(await W3AI.text(`Today's trending crypto narrative: ${$("nr-t").value}. My project: ${$("nr-p").value||"(not given)"}.\n\nIn plain words: 1) one sentence on why this trend is moving today (say if unsure), 2) whether my project should ride it at all, honestly, 3) one X post under 260 characters that connects them without forcing it, 4) one reply I could leave on a big account's post about it. No hype, no em dashes, no hashtags.`,{maxTokens:800}))}catch(e){d.textContent=e.message}};
 
@@ -205,7 +206,7 @@ async function liveFacts(name){
 $("dd-go").onclick=async()=>{const d=$("dd-d");if(!W3AI.connected()){d.innerHTML="<p>Connect your AI above to write a brief on any protocol. The one below is an example.</p>"+doc(DD_EX);return}
   $("dd-x").style.display="none";d.innerHTML='<span class="spin"></span> Researching and writing…';
   try{const facts=await liveFacts($("dd-n").value);d.innerHTML=doc(await W3AI.text(`Write a one-page brief on ${$("dd-n").value} for a crypto growth marketer. ${$("dd-f").value?"Focus: "+$("dd-f").value+".":""}\nLive data you can rely on: ${facts}\n\nSections (markdown ## and ###): The short version, Why it's winning or losing, What's happening now, What a competitor can take from this. Use only the live numbers above for figures, and say when something is your opinion. Plain words, short bullets, no em dashes.`,{maxTokens:1400}))}catch(e){d.textContent=e.message}};
-$("pp-go").onclick=async()=>{const d=$("pp-d");if(!W3AI.connected()){d.innerHTML="<p>Connect your AI in the Deep dive tab to map your own project. The one below is an example.</p>"+doc(PP_EX);return}
+$("pp-go").onclick=async()=>{const d=$("pp-d");if(!W3AI.connected()){d.innerHTML="<p>Connect your AI above to map your own project. The one below is an example.</p>"+doc(PP_EX);return}
   $("pp-x").style.display="none";d.innerHTML='<span class="spin"></span> Mapping…';
   try{const comps=$("pp-c").value.split(",").map(s=>s.trim()).filter(Boolean);const facts=(await Promise.all(comps.map(liveFacts))).join("\n");
     d.innerHTML=doc(await W3AI.text(`My project: ${$("pp-n").value}. Competitors: ${comps.join(", ")}.\nLive data: ${facts}\n\nWrite a positioning map in markdown: a table (rows: Who it's for, What it leads with, Where it's weaker; one column per project), then ### The open space, ### What we should say (main line, proof to show, who to target first), ### What to avoid. Plain words, no em dashes, flag anything you're unsure of.`,{maxTokens:1400}))}catch(e){d.textContent=e.message}};
