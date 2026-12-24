@@ -11,7 +11,7 @@
 <style>
 .form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .form .wide{grid-column:span 3}
-.runner{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:22px;align-items:start}
+.runner{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
 .steps2{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:16px;position:sticky;top:80px}
 .st{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;font-size:14.5px;transition:background .15s}
 .st:hover{background:#fff}
@@ -35,7 +35,7 @@
 .tiers div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
 .tiers h3{font-size:16px}.tiers p{font-size:13.5px;color:var(--ink-2);margin-top:6px}
 .exl{display:inline-flex;font:500 12px var(--mono);color:var(--warn);background:var(--warn-soft);padding:5px 10px;border-radius:999px;margin-bottom:10px}
-@media(max-width:900px){.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.runner{grid-template-columns:1fr}.steps2{position:static}.case{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
+@media(max-width:900px){.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.runner{grid-template-columns:minmax(0,1fr)}.steps2{position:static}.case{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
