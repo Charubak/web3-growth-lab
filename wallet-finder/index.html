@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wallet & Trader Finder · Describe the traders you want, get their wallets and socials · Web3 Growth Lab</title>
+<meta name="description" content="Type the kind of trader you want to reach. Get matching wallets from live onchain data, with their ENS, Farcaster and X profiles where the owner made them public.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+.ask{background:var(--surface);border:1px solid var(--line-2);border-radius:24px;padding:24px}
+.ask textarea{min-height:76px;font-size:17px}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ex button{font:13px var(--body);background:none;border:1px dashed var(--line-2);border-radius:999px;padding:6px 12px;color:var(--ink-2);cursor:pointer}
+.ex button:hover{border-color:var(--ink);color:var(--ink)}
+.flt{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+.flt label{font-size:12px;color:var(--ink-3);font-family:var(--mono);display:block;margin-bottom:6px}
+.flt input,.flt select{padding:10px 12px;font-size:14px}
+.chosen{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.chosen b{color:var(--ink)}
+.res{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.bar h2{font-size:26px}
+.tbl{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11.5px var(--mono);color:var(--ink-3);text-align:left;padding:11px 12px;border-bottom:1px solid var(--line-2);text-transform:uppercase;white-space:nowrap}
+th.r,td.r{text-align:right}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.7)}
+tbody tr.sel{background:var(--accent-soft)}
+.w{font-family:var(--mono);font-size:13px}
+.w small{display:block;font-family:var(--body);color:var(--ink-3);font-size:12px}
+.mono{font-family:var(--mono)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.soc{display:flex;gap:6px;flex-wrap:wrap}
+.soc a{font-size:12px;text-decoration:none;background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.soc a:hover{border-color:var(--ink)}
+.soc .x{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nopub{font-size:12px;color:var(--ink-3)}
+.drawer{position:fixed;top:0;right:0;width:min(520px,100%);height:100%;background:var(--bg);border-left:1px solid var(--line-2);box-shadow:-20px 0 60px -30px rgba(0,0,0,.4);transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:50;overflow:auto;padding:26px}
+.drawer.on{transform:none}
+.drawer h3{font-size:22px;word-break:break-all}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dg div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.dg span{font-size:12px;color:var(--ink-3)}
+.dg b{display:block;font-family:var(--disp);font-size:20px;margin-top:2px}
+.pos{margin-top:12px;display:grid;gap:8px}
+.pos div{display:grid;grid-template-columns:1fr auto;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.x-close{position:absolute;top:18px;right:18px}
+.load{padding:50px;text-align:center;color:var(--ink-2)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how h3{font-size:16px;margin-bottom:6px}.how p{font-size:13.5px;color:var(--ink-2)}
+@media(max-width:900px){.flt{grid-template-columns:1fr 1fr 1fr}.how{grid-template-columns:1fr}}
+@media(max-width:560px){.flt{grid-template-columns:1fr 1fr}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ Wallet & Trader Finder</span></a>
+  <nav><a href="/#systems">All tools</a><a href="#how">How it works</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Live onchain data · <span id="cnt">loading traders…</span></div>
+    <h1>Describe the traders you want. <em>Get their wallets, names and socials.</em></h1>
+    <p class="lead">Type who you're looking for, like "Hyperliquid traders with over $1M volume this month who are in profit". It finds the matching wallets, then checks whether each owner has a public name like an ENS and linked their X, Farcaster or website. That's who you can actually reach.</p>
+  </section>
+
+  <section class="ask">
+    <span class="lbl" style="margin-top:0">Who are you looking for?</span>
+    <textarea id="q" placeholder="e.g. Profitable Hyperliquid traders with $1M+ volume this month and at least $100K in their account"></textarea>
+    <div class="ex" id="ex"></div>
+    <div class="row" style="margin-top:14px"><button class="btn blue" id="go">Find traders</button><span class="note" id="aimode">Your words are turned into the filters below. Adjust them any time.</span></div>
+    <div class="flt">
+      <div><label>Exchange</label><select id="f-ex"><option value="hl">Hyperliquid (perps)</option></select></div>
+      <div><label>Time window</label><select id="f-win"><option value="day">Last 24h</option><option value="week">Last 7 days</option><option value="month" selected>Last 30 days</option><option value="allTime">All time</option></select></div>
+      <div><label>Min volume ($)</label><input id="f-vol" type="number" value="1000000" step="100000"></div>
+      <div><label>Min PnL ($)</label><input id="f-pnl" type="number" value="0" step="10000"></div>
+      <div><label>Min account ($)</label><input id="f-acct" type="number" value="0" step="10000"></div>
+      <div><label>Show</label><select id="f-n"><option>25</option><option selected>50</option><option>100</option><option>250</option></select></div>
+    </div>
+    <div class="flt" style="grid-template-columns:repeat(3,1fr)">
+      <div><label>Sort by</label><select id="f-sort"><option value="vlm">Volume</option><option value="pnl">PnL</option><option value="roi">ROI</option><option value="acct">Account size</option></select></div>
+      <div><label>Max account ($, optional)</label><input id="f-max" type="number" placeholder="no limit"></div>
+      <div><label>Only wallets with a public name</label><select id="f-named"><option value="0">No, show all</option><option value="1">Yes</option></select></div>
+    </div>
+    <p class="chosen" id="chosen"></p>
+  </section>
+
+  <section class="res">
+    <div class="bar"><h2 id="rh">Matching traders</h2><div class="row"><span class="note" id="rc"></span><button class="btn line sm" id="ids">Look up names & socials</button><button class="btn line sm" id="csv">Download CSV</button></div></div>
+    <div class="tbl"><table><thead><tr><th>#</th><th>Wallet</th><th class="r">Volume</th><th class="r">PnL</th><th class="r hide-s">ROI</th><th class="r hide-s">Account</th><th>Public profiles</th></tr></thead><tbody id="tb"><tr><td colspan="7" class="load"><span class="spin"></span> Loading every trader on the Hyperliquid leaderboard…</td></tr></tbody></table></div>
+    <p class="note">Click any wallet to see its open positions right now.</p>
+  </section>
+
+  <div class="panel" style="margin-top:36px">
+    <h2>Let your AI read the brief</h2>
+    <p class="sub">Without a key, simple briefs are turned into filters automatically. Connect your AI for messy, real-world briefs, and for a DM written for any wallet you pick.</p>
+    <div data-ai-panel style="margin-top:16px"></div>
+  </div>
+
+  <div class="sh" id="how"><h2>How it works</h2><p class="note">Everything here is public data. Wallets only show a name or social if the owner published it themselves.</p></div>
+  <div class="how">
+    <div><h3>1. Find the wallets</h3><p>It reads Hyperliquid's public leaderboard of every trader live, with their volume, profit and account size for each time window, and applies your filters.</p></div>
+    <div><h3>2. Find the people</h3><p>For each wallet it checks public identity records: ENS and Basenames, Farcaster and Lens, plus the X, GitHub and website links owners attached to them.</p></div>
+    <div><h3>3. Reach out</h3><p>Download a CSV with stats and socials, ready for DMs. Need spot DEX swappers on another chain? That comes from a custom Dune scan. <a href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Ask for one</a>.</p></div>
+  </div>
+</main>
+
+<aside class="drawer" id="dr"><button class="btn line sm x-close" id="dx">Close</button><div id="dc"></div></aside>
+
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a></span><span>Public onchain data. Reach out respectfully, and only where people invite it.</span></div></footer>
+
+<script src="../assets/ai.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const usd=n=>{const a=Math.abs(n),s=n<0?"-":"";return a>=1e9?s+"$"+(a/1e9).toFixed(2)+"B":a>=1e6?s+"$"+(a/1e6).toFixed(1)+"M":a>=1e3?s+"$"+(a/1e3).toFixed(0)+"K":s+"$"+Math.round(a)};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short=a=>a.slice(0,6)+"…"+a.slice(-4);
+const EX=["Profitable traders with $1M+ volume this month","Whales: $1M+ accounts trading this week","Small accounts under $50K with 50%+ ROI this month","Top 100 by profit all time","Most active traders in the last 24h"];
+$("ex").innerHTML=EX.map(e=>`<button>${e}</button>`).join("");
+$("ex").onclick=e=>{if(e.target.tagName==="BUTTON"){$("q").value=e.target.textContent;go()}};
+let ROWS=[],CUR=[],IDS={};
+const WINL={day:"last 24h",week:"last 7 days",month:"last 30 days",allTime:"all time"};
+
+async function load(){
+  const d=await fetch("https://stats-data.hyperliquid.xyz/Mainnet/leaderboard").then(r=>r.json());
+  ROWS=d.leaderboardRows.map(r=>{const p={};r.windowPerformances.forEach(([k,v])=>p[k]={pnl:+v.pnl,roi:+v.roi*100,vlm:+v.vlm});return {a:r.ethAddress,name:r.displayName||"",acct:+r.accountValue,p}});
+  $("cnt").textContent=ROWS.length.toLocaleString()+" Hyperliquid traders loaded";
+  go();
+}
+function num(s){const m=String(s).match(/\$?\s*([\d.,]+)\s*(k|m|b|mn|million|billion|thousand)?/i);if(!m)return null;let n=parseFloat(m[1].replace(/,/g,""));const u=(m[2]||"").toLowerCase();if(u.startsWith("k")||u==="thousand")n*=1e3;else if(u.startsWith("m"))n*=1e6;else if(u.startsWith("b"))n*=1e9;return n}
+function parseLocal(t){
+  t=t.toLowerCase();const f={win:"month",vol:0,pnl:null,acct:0,max:null,sort:"vlm",n:50,named:0};
+  if(/24h|today|day\b|daily/.test(t))f.win="day";else if(/week|7 ?d/.test(t))f.win="week";else if(/all[- ]?time|ever|lifetime/.test(t))f.win="allTime";else if(/month|30 ?d/.test(t))f.win="month";
+  const vm=t.match(/(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)\s*\+?\s*(?:in\s+)?(?:of\s+)?(?:trading\s+)?vol/);if(vm)f.vol=num(vm[1]);
+  const vm2=t.match(/vol\w*\s*(?:of|over|above|>|more than|at least)?\s*(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)/);if(!vm&&vm2)f.vol=num(vm2[1]);
+  const am=t.match(/(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)\s*\+?\s*(?:in\s+(?:their|the)\s+)?account/)||t.match(/account\w*\s*(?:over|above|of|>|at least)\s*(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)/);if(am)f.acct=num(am[1]);
+  const um=t.match(/(?:under|below|less than|<)\s*(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)/);if(um)f.max=num(um[1]);
+  if(/whale/.test(t)&&!f.acct)f.acct=1e6;
+  const pm=t.match(/(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)\s*\+?\s*(?:in\s+)?(?:profit|pnl)/)||t.match(/(?:profit|pnl)\w*\s*(?:of|over|above|>|at least)\s*(\$?[\d.,]+\s*(?:k|m|b|mn|million|billion|thousand)?)/);
+  if(pm)f.pnl=num(pm[1]);else if(/profit|in the green|winning|positive/.test(t))f.pnl=0;
+  const rm=t.match(/([\d.]+)\s*%\+?\s*roi/);if(rm){f.roi=parseFloat(rm[1]);f.sort="roi";if(f.vol<50000)f.vol=50000}
+  if(/by profit|most profit|top.*profit|pnl/.test(t))f.sort="pnl";if(/roi/.test(t))f.sort="roi";if(/active|volume|most traded/.test(t)&&!/profit/.test(t))f.sort="vlm";
+  const nm=t.match(/top\s+(\d+)/);if(nm)f.n=Math.min(250,+nm[1]);
+  if(/ens|named|with (a )?name|socials|twitter|x account/.test(t))f.named=1;
+  return f;
+}
+function setF(f){$("f-win").value=f.win;$("f-vol").value=f.vol||0;$("f-pnl").value=f.pnl??"";$("f-acct").value=f.acct||0;$("f-max").value=f.max??"";$("f-sort").value=f.sort;const opts=[25,50,100,250];$("f-n").value=String(opts.find(o=>o>=f.n)||250);$("f-named").value=String(f.named||0);ROI=f.roi||null}
+let ROI=null;
+async function go(){
+  const q=$("q").value.trim();
+  if(q){
+    if(W3AI.connected()){
+      $("aimode").innerHTML='<span class="spin"></span> Your AI is reading the brief…';
+      try{const t=await W3AI.text(`Convert this request for finding Hyperliquid perp traders into JSON filters. Request: "${q}". Return only JSON with keys: win ("day"|"week"|"month"|"allTime"), vol (min USD volume, number), pnl (min USD profit or null), acct (min account value USD), max (max account value or null), roi (min ROI percent or null), sort ("vlm"|"pnl"|"roi"|"acct"), n (results, max 250), named (1 if they want only wallets with a public name/socials else 0).`,{maxTokens:300,json:true});setF({...parseLocal(q),...W3AI.parseJSON(t)});$("aimode").textContent="Your AI turned the brief into the filters below."}
+      catch(e){setF(parseLocal(q));$("aimode").textContent="AI didn't respond ("+e.message+"), so the brief was read the simple way."}
+    }else{setF(parseLocal(q));$("aimode").textContent="Your words are turned into the filters below. Adjust them any time."}
+  }
+  apply();
+}
+function apply(){
+  if(!ROWS.length)return;
+  const win=$("f-win").value,vol=+$("f-vol").value||0,pnl=$("f-pnl").value===""?null:+$("f-pnl").value,acct=+$("f-acct").value||0,max=$("f-max").value===""?null:+$("f-max").value,sort=$("f-sort").value,n=+$("f-n").value,named=$("f-named").value==="1";
+  let r=ROWS.filter(x=>{const p=x.p[win];if(!p)return false;return p.vlm>=vol&&(pnl==null||p.pnl>=pnl)&&x.acct>=acct&&(max==null||x.acct<=max)&&(ROI==null||p.roi>=ROI)&&(!named||x.name||IDS[x.a]?.has)});
+  const key=sort==="acct"?(x=>x.acct):(x=>x.p[win][sort]);
+  r.sort((a,b)=>key(b)-key(a));
+  const total=r.length;CUR=r.slice(0,n);
+  $("chosen").innerHTML=`Showing traders with <b>${usd(vol)}+ volume</b>${pnl!=null?`, <b>${usd(pnl)}+ profit</b>`:""}${ROI!=null?`, <b>${ROI}%+ ROI</b>`:""}${acct?`, <b>${usd(acct)}+ account</b>`:""}${max!=null?`, <b>account under ${usd(max)}</b>`:""} over the <b>${WINL[win]}</b>, sorted by ${$("f-sort").selectedOptions[0].text.toLowerCase()}.`;
+  $("rc").textContent=`${total.toLocaleString()} match · showing ${CUR.length}`;
+  draw();
+}
+function draw(){
+  const win=$("f-win").value;
+  if(!CUR.length){$("tb").innerHTML=`<tr><td colspan="7" class="load">No traders match. Try a lower volume or a longer time window.</td></tr>`;return}
+  $("tb").innerHTML=CUR.map((x,i)=>{const p=x.p[win],id=IDS[x.a];return `<tr data-a="${x.a}"><td class="mono note">${i+1}</td><td class="w">${short(x.a)}<small>${esc(id?.name||x.name||"")}</small></td><td class="r mono">${usd(p.vlm)}</td><td class="r mono ${p.pnl>=0?"up":"dn"}">${usd(p.pnl)}</td><td class="r mono hide-s ${p.roi>=0?"up":"dn"}">${p.roi.toFixed(1)}%</td><td class="r mono hide-s">${usd(x.acct)}</td><td>${socials(x)}</td></tr>`}).join("");
+}
+function socials(x){
+  const id=IDS[x.a];
+  if(!id)return `<span class="nopub">${x.name?"Leaderboard name: "+esc(x.name):"Not checked yet"}</span>`;
+  if(id.loading)return '<span class="spin"></span>';
+  const l=id.links||[];
+  if(!l.length&&!id.name)return `<span class="nopub">No public profile</span>`;
+  return `<div class="soc">${id.name?`<a href="https://app.ens.domains/${encodeURIComponent(id.name)}" target="_blank" rel="noopener">${esc(id.name)}</a>`:""}${l.map(k=>`<a class="${k.t==="twitter"?"x":""}" href="${esc(k.u)}" target="_blank" rel="noopener">${esc(k.label)}</a>`).join("")}</div>`;
+}
+const SAFE=/^https:\/\/[\w.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i;
+async function lookup(a){
+  IDS[a]={loading:true};draw();
+  try{
+    const r=await fetch("https://api.web3.bio/profile/"+a);
+    if(r.status===404){IDS[a]={has:false,links:[]};return}
+    const d=await r.json();const arr=Array.isArray(d)?d:[];
+    const name=(arr.find(p=>p.platform==="ens")||arr.find(p=>p.platform==="basenames")||arr[0]||{}).identity||"";
+    const seen=new Set(),links=[];
+    arr.forEach(p=>{
+      Object.entries(p.links||{}).forEach(([t,v])=>{if(!v||!v.link||!SAFE.test(v.link)||seen.has(t))return;seen.add(t);links.push({t,u:v.link,label:t==="twitter"?"X @"+(v.handle||""):t==="farcaster"?"Farcaster "+(v.handle||""):t==="website"?"Website":t.charAt(0).toUpperCase()+t.slice(1)})});
+      if(p.platform==="farcaster"&&!seen.has("farcaster")){seen.add("farcaster");links.push({t:"farcaster",u:"https://farcaster.xyz/"+encodeURIComponent(p.identity),label:"Farcaster "+p.identity})}
+    });
+    IDS[a]={has:!!(name||links.length),name:/\.(eth|base\.eth|lens|nad|sol)$/i.test(name)?name:"",links:links.slice(0,4)};
+  }catch(e){IDS[a]={has:false,links:[],err:true}}
+}
+$("ids").onclick=async()=>{
+  const b=$("ids");b.disabled=true;
+  const todo=CUR.filter(x=>!IDS[x.a]||IDS[x.a].err);let done=0;
+  for(let i=0;i<todo.length;i+=4){await Promise.all(todo.slice(i,i+4).map(x=>lookup(x.a)));done+=Math.min(4,todo.length-i);b.textContent=`Checking ${done}/${todo.length}…`;draw();await new Promise(r=>setTimeout(r,250))}
+  const found=CUR.filter(x=>IDS[x.a]?.has).length;b.textContent=`${found} of ${CUR.length} have a public profile`;b.disabled=false;
+};
+$("tb").onclick=async e=>{
+  const tr=e.target.closest("tr[data-a]");if(!tr||e.target.closest("a"))return;
+  document.querySelectorAll("tr.sel").forEach(t=>t.classList.remove("sel"));tr.classList.add("sel");
+  const a=tr.dataset.a,x=ROWS.find(r=>r.a===a),win=$("f-win").value;
+  $("dr").classList.add("on");$("dc").innerHTML=`<h3>${esc(IDS[a]?.name||x.name||short(a))}</h3><p class="note mono" style="margin-top:6px">${a}</p><div class="load"><span class="spin"></span> Reading open positions…</div>`;
+  if(!IDS[a])lookup(a).then(()=>{draw();open(a,x,win)});
+  open(a,x,win);
+};
+async function open(a,x,win){
+  let st=null;try{st=await fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type:"clearinghouseState",user:a})}).then(r=>r.json())}catch(e){}
+  const pos=(st?.assetPositions||[]).map(p=>p.position).filter(p=>+p.szi!==0);
+  const P=w=>x.p[w]||{pnl:0,vlm:0,roi:0};
+  $("dc").innerHTML=`<h3>${esc(IDS[a]?.name||x.name||short(a))}</h3><p class="note mono" style="margin-top:6px;word-break:break-all">${a}</p>
+  <div style="margin-top:12px">${socials(x)}</div>
+  <div class="dg"><div><span>Account value</span><b>${usd(st?+st.marginSummary.accountValue:x.acct)}</b></div><div><span>Open positions</span><b>${pos.length}</b></div><div><span>PnL, 30 days</span><b class="${P("month").pnl>=0?"up":"dn"}">${usd(P("month").pnl)}</b></div><div><span>Volume, 30 days</span><b>${usd(P("month").vlm)}</b></div><div><span>PnL, all time</span><b class="${P("allTime").pnl>=0?"up":"dn"}">${usd(P("allTime").pnl)}</b></div><div><span>Volume, all time</span><b>${usd(P("allTime").vlm)}</b></div></div>
+  <h3 style="font-size:17px;margin-top:22px">Open right now</h3>
+  <div class="pos">${pos.length?pos.sort((p,q)=>+q.positionValue-+p.positionValue).slice(0,12).map(p=>`<div><b>${esc(p.coin)} · ${+p.szi>0?'<span class="up">Long</span>':'<span class="dn">Short</span>'} ${p.leverage?.value||""}x</b><span class="mono ${+p.unrealizedPnl>=0?"up":"dn"}">${usd(+p.unrealizedPnl)}</span><span class="note">Size ${usd(+p.positionValue)} · entry ${(+p.entryPx).toPrecision(5)}</span><span class="note mono">${p.liquidationPx?"liq "+(+p.liquidationPx).toPrecision(5):""}</span></div>`).join(""):'<p class="note">No open positions right now.</p>'}</div>
+  <div class="row" style="margin-top:18px"><a class="btn line sm" href="https://app.hyperliquid.xyz/explorer/address/${a}" target="_blank" rel="noopener">Open in explorer</a><button class="btn blue sm" id="dmb">Write a DM with my AI</button></div>
+  <div id="dmo" class="note" style="margin-top:12px;white-space:pre-wrap"></div>`;
+  $("dmb").onclick=async()=>{const o=$("dmo");if(!W3AI.connected()){o.textContent="Connect your AI further down the page first.";return}o.innerHTML='<span class="spin"></span> Writing…';
+    try{o.textContent=await W3AI.text(`Write a short, respectful X DM (under 60 words) to a Hyperliquid trader. Their public stats: 30d volume ${usd(P("month").vlm)}, 30d PnL ${usd(P("month").pnl)}, open positions in ${pos.map(p=>p.coin).slice(0,4).join(", ")||"none"}. I'm inviting them to try a new trading venue and give feedback. Mention one real stat. No hype, no emojis, no em dashes.`,{maxTokens:300})}catch(e){o.textContent=e.message}};
+}
+$("dx").onclick=()=>$("dr").classList.remove("on");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("dr").classList.remove("on")});
+$("go").onclick=go;$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go()}};
+["f-win","f-vol","f-pnl","f-acct","f-max","f-sort","f-n","f-named"].forEach(i=>$(i).onchange=()=>{ROI=null;apply()});
+$("csv").onclick=()=>{const win=$("f-win").value,q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
+  const h=["rank","wallet","leaderboard_name","public_name","x","farcaster","website","volume","pnl","roi_pct","account_value","window"];
+  const L=[h.join(",")].concat(CUR.map((x,i)=>{const id=IDS[x.a]||{},l=id.links||[],g=t=>(l.find(k=>k.t===t)||{}).u||"";const p=x.p[win];return [i+1,x.a,x.name,id.name||"",g("twitter"),g("farcaster"),g("website"),Math.round(p.vlm),Math.round(p.pnl),p.roi.toFixed(2),Math.round(x.acct),win].map(q).join(",")}));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/csv"}));a.download="hyperliquid-traders.csv";a.click()};
+$("q").value="Profitable traders with $1M+ volume this month";
+const PREVIEW=window.top!==window.self;
+if(PREVIEW){const S=[["85ecf584f25db6f146718b86d493e33c5af72052","",53279323,39418312129,2936999,4.3],["7839e2f2c375dd2935193f2736167514efff9916","",14741756,31041875828,3787989,18.9],["399965e15d4e61ec3529cc98b7f7ebb93b733336","",21282101,23615734991,2815277,10.1],["87f9cd15f5050a9283b8896300f7c8cf69ece2cf","",98158125,23033738818,23561770,14.1],["ff4cd3826ecee12acd4329aada4a2d3419fc463c","",46303745,19787292034,7256666,15.8],["c926ddba8b7617dbc65712f20cf8e1b58b8598d3","",28798590,19556241106,3045344,9.8],["ecb63caa47c7c4e77f60f1ce858cf28dc2b82b00","",79493391,17299129612,10812412,12.4],["8c625ff57d8a4374784c7eff585dfdc42ccec974","",5683090,16633582250,913839,6.8],["df9ea6ec3b7109935ccb4fb267e15ac1fb077ab1","",2763533,15540552022,276547,3.2],["f84d8d3863043d578b17c1f76dded6655d1f05fc","",1131092,7266154368,169334,16.9],["5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01","Oven Knight",15168845,6123086779,997066,7]];ROWS=S.map(r=>({a:"0x"+r[0],name:r[1],acct:r[2],p:{month:{vlm:r[3],pnl:r[4],roi:r[5]}}}));$("cnt").textContent="48,000+ Hyperliquid traders";$("f-n").value="25";apply();}
+else load().catch(e=>{$("tb").innerHTML=`<tr><td colspan="7" class="load">Couldn't reach Hyperliquid right now (${esc(e.message)}). Refresh in a minute.</td></tr>`});
+</script>
+</body>
+</html>
