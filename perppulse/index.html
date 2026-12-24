@@ -83,7 +83,7 @@ tbody tr:hover{background:rgba(255,255,255,.6)}
 <script>
 const $=id=>document.getElementById(id);
 const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(n>=1e8?0:1)+"M":n>=1e3?"$"+(n/1e3).toFixed(0)+"K":"$"+Math.round(n);
-const pct=n=>n==null||isNaN(n)?"–":(n>0?"+":"")+n.toFixed(1)+"%";
+const pct=n=>{if(n==null||isNaN(n))return "–";n=+n;if(Math.abs(n)<0.05)return "0.0%";return (n>0?"+":"")+n.toFixed(1)+"%"};
 const cls=n=>n>0?"up":n<0?"dn":"";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CG_MAP={"Hyperliquid":"Hyperliquid","Aster":"Aster","Variational":"Variational","Lighter":"Lighter","edgeX":"edgeX","Grvt":"GRVT","Paradex":"Paradex","dYdX":"dYdX","ApeX":"ApeX","Orderly":"Orderly","Drift":"Drift","Jupiter":"Jupiter","GMX":"GMX","Avantis":"Avantis","Vertex":"Vertex","Bluefin":"Bluefin","Extended":"Extended","Ostium":"Ostium","EVEDEX":"EVEDEX","Pacifica":"Pacifica","Hibachi":"Hibachi","Phoenix":"Phoenix"};
@@ -165,7 +165,7 @@ function render(){
   </div>
   <div class="story fade"><h2>Today in one minute</h2><ul>${story.map(s=>`<li>${s}</li>`).join("")}</ul></div>
 
-  <div class="sh"><h2>Open interest trend</h2><p class="note">Total value of open positions across onchain derivatives, last ${hist.length} days. Hover to see any day.</p></div>
+  <div class="sh"><h2>Open interest trend</h2><p class="note">Open positions across all onchain derivatives, last ${hist.length} days. This wider total also counts options and prediction markets, so it runs higher than the perp DEX total above. Hover to see any day.</p></div>
   <div class="chartbox"><div class="ct-h"><h3>${usd(hist.length?hist[hist.length-1][1]:total)}</h3><span class="note">${hist.length?new Date(hist[0][0]*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" to today":""}</span></div>${lineChart(hist)}<div class="tip" id="tip"></div></div>
 
   <div class="sh" id="venues"><h2>Every perp DEX, ranked</h2><p class="note">Click a column to sort. Volume ÷ OI shows how actively the money trades: a high number usually means lots of short-term or incentivised trading.</p></div>
