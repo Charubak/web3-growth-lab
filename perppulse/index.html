@@ -2,317 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PerpPulse · Daily Perp DEX Intelligence Dashboard</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="PerpPulse monitors the top 20 perpetuals DEXs, Hyperliquid, GMX, dYdX, Jupiter, and more, and delivers a ranked daily intelligence brief. Built by Charubak Chakrabarti.">
-<meta name="author" content="Charubak Chakrabarti">
-<link rel="canonical" href="https://web3growthlab.com/perppulse/">
-<meta property="og:title" content="PerpPulse · Daily Perp DEX Intel">
-<meta property="og:description" content="Monitors 20 perp DEX protocols across blogs, governance, X, and GitHub releases. Ranks signals daily so nothing slips through.">
-<meta property="og:url" content="https://web3growthlab.com/perppulse/">
-<meta property="og:image" content="https://web3growthlab.com/assets/charubak-portrait.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:creator" content="@thedeludedbull">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>PerpPulse · The perp DEX market on one screen · Web3 Growth Lab</title>
+<meta name="description" content="Live open interest, volume and market share for every perp DEX, plus the hottest markets on Hyperliquid. Updates every time you open it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tools.css">
 <style>
-:root{
---bg:#0a0c0a;--bg-2:#11140f;--bg-3:#171a14;
---rule:#23281d;--rule-2:#2f3525;
---ink:#e4e8d5;--ink-2:#b7bda2;--ink-3:#7d8468;
---accent:#c4f542;--accent-2:#ff6a3d;--accent-3:#7ee8c8;
---mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
---sans:"IBM Plex Sans",-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.55;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.06;background-image:repeating-linear-gradient(0deg,rgba(196,245,66,.5) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 0%,rgba(196,245,66,.06),transparent 60%),radial-gradient(ellipse at 90% 90%,rgba(126,232,200,.04),transparent 60%)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 32px;position:relative;z-index:4}
-nav{border-bottom:1px solid var(--rule);background:rgba(10,12,10,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:50}
-nav .row{display:flex;align-items:center;justify-content:space-between;height:56px;font-size:12px;letter-spacing:.06em}
-.brand{color:var(--accent);font-weight:600;display:flex;align-items:center;gap:10px}
-.brand::before{content:"❯";color:var(--accent);animation:blink 1.3s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-nav ul{display:flex;gap:20px;list-style:none;text-transform:uppercase;font-size:11px;letter-spacing:.14em}
-nav ul a{color:var(--ink-2);padding:4px 0;position:relative}
-nav ul a:hover{color:var(--accent)}
-nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-nav ul a:hover::after{transform:scaleX(1)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule-2);color:var(--ink);transition:all .2s;background:transparent;cursor:pointer;font-family:var(--mono)}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.hero{padding:72px 0 56px;border-bottom:1px solid var(--rule)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-@media(max-width:768px){.hero-grid{grid-template-columns:1fr}}
-.tag{display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-.hero h1{font-size:clamp(36px,4.5vw,64px);font-weight:500;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
-.hero h1 .hl{color:var(--accent)}
-.hero p{color:var(--ink-2);font-family:var(--sans);font-size:15px;line-height:1.75;max-width:520px;margin-bottom:28px}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap}
-.live-dot{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.live-dot i{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--accent)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(196,245,66,0)}}
-.terminal{background:var(--bg-2);border:1px solid var(--rule-2);font-size:12px;line-height:1.85}
-.chrome{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule);background:var(--bg-3)}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--rule-2);display:block}
-.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-.chrome span{color:var(--ink-3);font-size:11px;letter-spacing:.06em}
-.term-body{padding:18px 20px}
-.line{margin-bottom:2px}
-.p{color:var(--accent)}
-.muted{color:var(--ink-3)}
-.ok{color:var(--accent)}
-.warn{color:var(--accent-2)}
-.section-h{color:var(--accent);font-weight:600;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:12px 0 8px;display:block;letter-spacing:.06em}
-.rank-1{color:var(--accent-2)}
-.rank-2{color:var(--ink)}
-.rank-3{color:var(--ink-2)}
-.features{padding:64px 0;border-bottom:1px solid var(--rule)}
-.block-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:end;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
-.block-head h2{font-size:clamp(24px,2.5vw,36px);font-weight:500;letter-spacing:-.015em;line-height:1.15}
-.block-head .meta{font-size:11px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;text-align:right}
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule)}
-@media(max-width:768px){.feat-grid{grid-template-columns:1fr}}
-.feat{background:var(--bg);padding:28px 24px}
-.feat .num{color:var(--accent);font-size:11px;letter-spacing:.18em;margin-bottom:10px}
-.feat h4{font-size:15px;font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
-.feat p{font-size:12px;color:var(--ink-2);font-family:var(--sans);line-height:1.7}
-.feat ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:5px}
-.feat ul li{font-size:11px;color:var(--ink-3);letter-spacing:.06em}
-.feat ul li::before{content:"▸ ";color:var(--accent)}
-.protocols{padding:56px 0;border-bottom:1px solid var(--rule)}
-.proto-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.proto{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--rule-2);color:var(--ink-3);transition:all .2s}
-.proto.active{border-color:var(--accent);color:var(--accent);background:rgba(196,245,66,.06)}
-.proto:hover{border-color:var(--ink-3);color:var(--ink-2)}
-.stack{padding:56px 0;border-bottom:1px solid var(--rule)}
-.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);margin-top:32px}
-@media(max-width:768px){.stack-grid{grid-template-columns:repeat(2,1fr)}}
-.stack-item{background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:4px}
-.stack-item .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-3)}
-.stack-item .v{font-size:13px;color:var(--ink-2)}
-footer{padding:40px 0;border-top:1px solid var(--rule)}
-.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-footer .note{font-size:11px;color:var(--ink-3);letter-spacing:.08em}
-footer a{color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:20px}
+.kpi .l{font-size:13px;color:var(--ink-2)}
+.kpi .v{font-family:var(--disp);font-size:34px;font-weight:700;margin-top:6px;line-height:1}
+.kpi .s{font-size:13px;margin-top:8px;color:var(--ink-3)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.story{background:var(--ink);color:var(--bg);border-radius:22px;padding:26px 28px;margin-top:16px}
+.story h2{font-size:22px;margin-bottom:10px}
+.story ul{list-style:none;display:grid;gap:8px}
+.story li{font-size:15.5px;color:#d9d6cc;padding-left:18px;position:relative}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#7d8cff}
+.story b{color:#fff}
+.chartbox{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;padding:22px;position:relative}
+.chartbox svg{width:100%;height:auto;display:block}
+.ct-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.ct-h h3{font-size:19px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 10px;border-radius:9px;opacity:0;transition:opacity .15s;white-space:nowrap;font-family:var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:500 12px var(--mono);color:var(--ink-3);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;white-space:nowrap;user-select:none}
+th.r,td.r{text-align:right}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.6)}
+.vn{display:flex;align-items:center;gap:10px;font-weight:600}
+.vn img{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.vn small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
+.share{display:flex;align-items:center;gap:8px;min-width:120px}
+.share .meter{flex:1}
+.tbl{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;overflow:auto}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mvc{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:20px}
+.mvc h3{font-size:17px;margin-bottom:10px}
+.mvr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mvr:last-child{border:0}
+.mono{font-family:var(--mono)}
+.load{padding:60px;text-align:center;color:var(--ink-2)}
+.err{padding:20px;background:var(--bad-soft);color:var(--bad);border-radius:14px}
+.aiout{margin-top:14px;white-space:pre-wrap;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:none}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.mv{grid-template-columns:1fr}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}.hide-s{display:none}}
 </style>
 </head>
 <body>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ PerpPulse</span></a>
+  <nav><a href="/#systems">All tools</a><a href="#venues">Venues</a><a href="#markets">Markets</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
 
-<nav>
-<div class="wrap row">
-<a class="brand" href="https://web3growthlab.com/">web3growthlab</a>
-<ul>
-<li><a href="https://web3growthlab.com/#tools">/tools</a></li>
-<li><a href="https://web3growthlab.com/tool-studio.html">/studio</a></li>
-<li><a href="https://web3growthlab.com/resume.html">/cv</a></li>
-</ul>
-<div style="display:flex;gap:10px">
-<a class="btn primary" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">./book-a-demo ↗</a>
-</div>
-</div>
-</nav>
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Live data · <span id="upd">loading…</span></div>
+    <h1>Where the perp DEX market moved today. <em>On one screen.</em></h1>
+    <p class="lead">Every onchain perps exchange, ranked by how much money is in open positions, with who's gaining and losing share. Plus the hottest markets on Hyperliquid right now. It pulls fresh numbers each time you open it.</p>
+  </section>
 
-<!-- hero -->
-<section class="hero">
-<div class="wrap hero-grid">
-<div>
-<div class="tag">08/ perp-pulse</div>
-<h1>Daily intel on<br>every perp DEX<br><span class="hl">that matters.</span></h1>
-<p>Monitors the top 20 perpetuals protocols across native blogs, governance forums, X, and GitHub releases. Classifies signals with Claude Haiku, ranks by impact, and surfaces a clean brief every morning so nothing slips through.</p>
-<div class="cta-row">
-<a class="btn primary" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">./book-a-demo ↗</a>
-<a class="btn" href="https://web3growthlab.com/tool-studio.html#perppulse">/studio</a>
-</div>
-</div>
+  <div id="app"><div class="load"><span class="spin"></span> Pulling live market data…</div></div>
 
-<div class="terminal">
-<div class="chrome">
-<div class="dots"><i></i><i></i><i></i></div>
-<span>perppulse · daily-run</span>
-<span style="color:var(--accent)">● live</span>
-</div>
-<div class="term-body">
-<div class="line"><span class="p">$</span> perppulse daily-run <span class="muted">--project-root /app</span></div>
-<div class="line muted"> collecting from 20 protocols…</div>
-<div class="line"><span class="ok">✓</span> hyperliquid · 3 new items</div>
-<div class="line"><span class="ok">✓</span> gmx · 1 new item</div>
-<div class="line"><span class="ok">✓</span> dydx · 2 new items</div>
-<div class="line"><span class="ok">✓</span> jupiter · 1 new item</div>
-<div class="line muted"> classifying + ranking via claude…</div>
-<div class="line"><span class="ok">✓</span> 47 items ranked · 6 HIGH impact</div>
-<br>
-<div class="line"><span class="section-h">── TODAY'S TOP SIGNALS ──────────</span></div>
-<div class="line"><span class="rank-1">[9.2] PRODUCT LAUNCH</span> · hyperliquid</div>
-<div class="line muted"> HIP-3 vault mechanics now live on mainnet</div>
-<div class="line"><span class="rank-1">[8.7] GOVERNANCE</span> · dydx</div>
-<div class="line muted"> DIP-22 fee restructure passed, 73% yes</div>
-<div class="line"><span class="rank-2">[7.1] PARTNERSHIP</span> · gmx</div>
-<div class="line muted"> GMX × LayerZero cross-chain liquidity announced</div>
-<div class="line"><span class="rank-3">[5.4] CONTENT</span> · jupiter</div>
-<div class="line muted"> JLP pool composition updated</div>
-<br>
-<div class="line"><span class="p">$</span> <span class="muted">// full dashboard: demo on request</span><span style="display:inline-block;width:8px;height:12px;background:var(--accent);vertical-align:middle;margin-left:4px;animation:blink 1s steps(1) infinite"></span></div>
-</div>
-</div>
-</div>
-</section>
+  <div class="panel" style="margin-top:40px">
+    <h2>Turn today's numbers into a post</h2>
+    <p class="sub">Connect your AI and it writes a short market update for X from the live data on this page, ready to edit and post.</p>
+    <div data-ai-panel style="margin-top:16px"></div>
+    <div class="row" style="margin-top:16px"><button class="btn blue" id="aipost">Write today's update</button></div>
+    <div class="aiout" id="aio"></div>
+  </div>
 
-<!-- features -->
-<section class="features">
-<div class="wrap">
-<div class="block-head">
-<div>
-<div class="tag">§ 01 · What it does</div>
-<h2>// intelligence.<br>not noise.</h2>
-</div>
-<div></div>
-<div class="meta">python · fastapi · claude · sqlite</div>
-</div>
-<div class="feat-grid">
-<div class="feat">
-<div class="num">01/</div>
-<h4>Multi-source collection</h4>
-<p>Pulls from protocol-native blogs, governance forums, docs changelogs, X feeds, GitHub releases, and RSS every day.</p>
-<ul>
-<li>20 protocols, 60+ source URLs</li>
-<li>Medium, Substack, native blogs</li>
-<li>GitHub release notes</li>
-<li>DefiLlama volume data</li>
-</ul>
-</div>
-<div class="feat">
-<div class="num">02/</div>
-<h4>LLM classification + ranking</h4>
-<p>Claude Haiku classifies each item by category and scores it 1–10 on impact. Falls back to heuristic scoring without an API key.</p>
-<ul>
-<li>Categories: product, governance, partnership, content</li>
-<li>Impact score 1–10 per item</li>
-<li>Deduplication across sources</li>
-<li>Age labels (today / 2d / 1w)</li>
-</ul>
-</div>
-<div class="feat">
-<div class="num">03/</div>
-<h4>Dashboard + daily brief</h4>
-<p>FastAPI + Jinja2 dashboard with five tabs. Open manually after the scheduled morning run.</p>
-<ul>
-<li>Today, ranked feed</li>
-<li>Campaigns &amp; Launches</li>
-<li>Threat Board</li>
-<li>30-Day Calendar</li>
-<li>Coverage, source health</li>
-</ul>
-</div>
-<div class="feat">
-<div class="num">04/</div>
-<h4>Scheduled daily run</h4>
-<p>Runs at 08:00 IST via macOS launchd (or on server via APScheduler). One command to trigger manually.</p>
-<ul>
-<li>launchd plist included</li>
-<li>APScheduler for server deploys</li>
-<li>Logs to data/run_logs/</li>
-</ul>
-</div>
-<div class="feat">
-<div class="num">05/</div>
-<h4>Open source</h4>
-<p>Full source on GitHub. MIT license. Self-host locally or deploy to Fly.io with the included Dockerfile and fly.toml.</p>
-<ul>
-<li>Python 3.12+, editable install</li>
-<li>SQLite, zero config DB</li>
-<li>Docker + Fly.io ready</li>
-<li>15 tests, fully green</li>
-</ul>
-</div>
-<div class="feat">
-<div class="num">06/</div>
-<h4>Why I built it</h4>
-<p>Working in perp DEX marketing means knowing every move every competitor makes. Manual tab-checking is how signals get missed. This replaces that.</p>
-<ul>
-<li>Built for perp-DEX marketing leads</li>
-<li>No SaaS subscriptions</li>
-<li>Runs overnight, read in the morning</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
+  <p class="note" style="margin-top:24px">Sources: open interest by venue from DefiLlama, 24h volume from CoinGecko, market data from Hyperliquid's public API. Open interest is the value of all open positions. Volume is what traded in the last 24 hours.</p>
+</main>
 
-<!-- protocols -->
-<section class="protocols">
-<div class="wrap">
-<div class="block-head" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
-<div>
-<div class="tag">§ 02 · Coverage</div>
-<h2>// 20 protocols<br>tracked daily</h2>
-</div>
-<div></div>
-<div class="meta">top 20 by 30d volume</div>
-</div>
-<div class="proto-grid">
-<span class="proto active">Hyperliquid</span>
-<span class="proto active">GMX</span>
-<span class="proto active">dYdX</span>
-<span class="proto active">Jupiter</span>
-<span class="proto active">Lighter</span>
-<span class="proto active">Grvt</span>
-<span class="proto active">ApeX</span>
-<span class="proto active">Aster</span>
-<span class="proto active">Evedex</span>
-<span class="proto active">StandX</span>
-<span class="proto active">Extended</span>
-<span class="proto active">MYX Finance</span>
-<span class="proto active">PriveX</span>
-<span class="proto active">Nado</span>
-<span class="proto active">Antarctic</span>
-<span class="proto active">Rho Markets</span>
-<span class="proto">+ events / campaigns</span>
-<span class="proto">+ GitHub releases</span>
-<span class="proto">+ governance forums</span>
-<span class="proto">+ X / social feeds</span>
-</div>
-</div>
-</section>
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a></span><span>Market data, not financial advice.</span></div></footer>
 
-<!-- stack -->
-<section class="stack">
-<div class="wrap">
-<div class="block-head" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
-<div>
-<div class="tag">§ 03 · Stack</div>
-<h2>// how it's built</h2>
-</div>
-</div>
-<div class="stack-grid">
-<div class="stack-item"><span class="k">language</span><span class="v">Python 3.12</span></div>
-<div class="stack-item"><span class="k">web</span><span class="v">FastAPI + Jinja2</span></div>
-<div class="stack-item"><span class="k">database</span><span class="v">SQLAlchemy + SQLite</span></div>
-<div class="stack-item"><span class="k">ai</span><span class="v">Claude Haiku 4.5</span></div>
-<div class="stack-item"><span class="k">scheduler</span><span class="v">APScheduler + launchd</span></div>
-<div class="stack-item"><span class="k">http</span><span class="v">httpx + feedparser</span></div>
-<div class="stack-item"><span class="k">deploy</span><span class="v">Oracle Cloud (Mumbai)</span></div>
-<div class="stack-item"><span class="k">license</span><span class="v">MIT</span></div>
-</div>
-</div>
-</section>
+<script src="../assets/ai.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(n>=1e8?0:1)+"M":n>=1e3?"$"+(n/1e3).toFixed(0)+"K":"$"+Math.round(n);
+const pct=n=>n==null||isNaN(n)?"–":(n>0?"+":"")+n.toFixed(1)+"%";
+const cls=n=>n>0?"up":n<0?"dn":"";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CG_MAP={"Hyperliquid":"Hyperliquid","Aster":"Aster","Variational":"Variational","Lighter":"Lighter","edgeX":"edgeX","Grvt":"GRVT","Paradex":"Paradex","dYdX":"dYdX","ApeX":"ApeX","Orderly":"Orderly","Drift":"Drift","Jupiter":"Jupiter","GMX":"GMX","Avantis":"Avantis","Vertex":"Vertex","Bluefin":"Bluefin","Extended":"Extended","Ostium":"Ostium","EVEDEX":"EVEDEX","Pacifica":"Pacifica","Hibachi":"Hibachi","Phoenix":"Phoenix"};
+let STATE={};
 
-<!-- footer -->
-<footer>
-<div class="wrap">
-<div class="foot-row">
-<span class="note">perppulse · built by <a href="https://web3growthlab.com/">charubak</a> · MIT license</span>
-<div style="display:flex;gap:10px">
-<a class="btn primary" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">./book-a-demo ↗</a>
-</div>
-</div>
-</div>
-</footer>
+async function load(){
+  const [oi,cg,hl,btc]=await Promise.all([
+    fetch("https://api.llama.fi/overview/open-interest").then(r=>r.json()),
+    fetch("https://api.coingecko.com/api/v3/derivatives/exchanges?per_page=150").then(r=>r.json()).catch(()=>[]),
+    fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type:"metaAndAssetCtxs"})}).then(r=>r.json()).catch(()=>null),
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd").then(r=>r.json()).catch(()=>null)
+  ]);
+  const btcUsd=btc?.bitcoin?.usd||null;
+  // venues: perps only
+  let v=oi.protocols.filter(p=>p.category==="Derivatives"&&(p.total24h||0)>5e6).map(p=>{
+    const nm=(p.displayName||p.name).replace(/ (Perps|Perp|V\d+|Perpetuals)$/i,"").replace(/ V\d+$/,"");
+    const key=Object.keys(CG_MAP).find(k=>nm.toLowerCase().startsWith(k.toLowerCase()));
+    let vol=null;
+    if(key&&btcUsd&&Array.isArray(cg)){const e=cg.find(x=>x.name.toLowerCase().startsWith(CG_MAP[key].toLowerCase()));if(e)vol=+e.trade_volume_24h_btc*btcUsd}
+    return {name:nm,chain:(p.chains||[])[0]||"",logo:p.logo,oi:p.total24h,d1:p.change_1d,d7:p.change_7d,d30:p.change_1m,vol};
+  });
+  // merge duplicates by name
+  const m={};v.forEach(x=>{if(!m[x.name]||m[x.name].oi<x.oi)m[x.name]=x});v=Object.values(m).sort((a,b)=>b.oi-a.oi);
+  const total=v.reduce((a,x)=>a+x.oi,0);
+  v.forEach(x=>{x.share=x.oi/total*100;x.ratio=x.vol?x.vol/x.oi:null});
+  // total OI history from per-protocol breakdown is heavy; use the aggregate chart (all derivatives incl. options) as trend
+  const hist=(oi.totalDataChart||[]).slice(-120);
+  // hyperliquid markets
+  let mk=[];
+  if(hl&&hl[0]){mk=hl[0].universe.map((u,i)=>{const c=hl[1][i];const px=+c.markPx,prev=+c.prevDayPx;return {coin:u.name,px,chg:prev?(px/prev-1)*100:0,vol:+c.dayNtlVlm,oi:+c.openInterest*px,fund:+c.funding*24*365*100,dead:u.isDelisted}}).filter(x=>!x.dead&&x.vol>0).sort((a,b)=>b.vol-a.vol)}
+  STATE={v,total,hist,mk,when:new Date()};
+  render();
+}
 
+function lineChart(data){
+  if(data.length<2) return "";
+  const W=1000,H=300,L=56,R=16,T=18,B=34;
+  const xs=data.map(d=>d[0]),ys=data.map(d=>d[1]);
+  const x0=xs[0],x1=xs[xs.length-1],y0=Math.min(...ys)*.92,y1=Math.max(...ys)*1.04;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(1-(y-y0)/(y1-y0))*(H-T-B);
+  const pts=data.map(d=>[X(d[0]),Y(d[1])]);
+  let path="M"+pts[0].join(",");for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,d]=pts[i],mx=(a+c)/2;path+=` C${mx},${b} ${mx},${d} ${c},${d}`}
+  const grid=[0,1,2,3].map(i=>{const y=y0+(y1-y0)*i/3;return `<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="JetBrains Mono">${usd(y).replace(".00","")}</text>`}).join("");
+  const months=[];let lm=-1;data.forEach(d=>{const dt=new Date(d[0]*1000);if(dt.getUTCDate()<=1||dt.getUTCMonth()!==lm){if(dt.getUTCMonth()!==lm){months.push(d[0]);lm=dt.getUTCMonth()}}});
+  const xl=months.slice(1).map(t=>`<text x="${X(t)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="JetBrains Mono">${new Date(t*1000).toLocaleDateString("en-GB",{month:"short"})}</text>`).join("");
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" id="oisvg"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3bff" stop-opacity=".22"/><stop offset="1" stop-color="#1f3bff" stop-opacity="0"/></linearGradient></defs>${grid}${xl}
+  <path d="${path} L${last[0]},${H-B} L${pts[0][0]},${H-B}Z" fill="url(#g1)"/><path d="${path}" fill="none" stroke="#1f3bff" stroke-width="2.6" stroke-linecap="round" style="stroke-dasharray:3000;stroke-dashoffset:3000;animation:dr 1.6s ease forwards"/>
+  <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#1f3bff"/><circle cx="${last[0]}" cy="${last[1]}" r="10" fill="#1f3bff" opacity=".2"><animate attributeName="r" values="6;14;6" dur="2s" repeatCount="indefinite"/></circle>
+  <line id="hx" y1="${T}" y2="${H-B}" stroke="var(--ink-3)" stroke-dasharray="3 3" opacity="0"/><circle id="hd" r="5" fill="#fff" stroke="#1f3bff" stroke-width="2" opacity="0"/>
+  <rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hz"/></svg><style>@keyframes dr{to{stroke-dashoffset:0}}</style>`;
+}
+
+function render(){
+  const {v,total,hist,mk,when}=STATE;
+  $("upd").textContent="updated "+when.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  const top=v[0], big=v.filter(x=>x.oi>2e7);
+  const gain=[...big].sort((a,b)=>(b.d7||0)-(a.d7||0)), lose=[...big].sort((a,b)=>(a.d7||0)-(b.d7||0));
+  const totPrev=v.reduce((a,x)=>a+x.oi/(1+(x.d7||0)/100),0), tot7=(total/totPrev-1)*100;
+  const top3=v.slice(0,3).reduce((a,x)=>a+x.share,0);
+  const hot=mk.slice(0,12);
+  const crowd=[...mk.filter(x=>x.oi>5e6)].sort((a,b)=>b.fund-a.fund)[0];
+  const neg=[...mk.filter(x=>x.oi>5e6)].sort((a,b)=>a.fund-b.fund)[0];
+  const story=[
+    `<b>${usd(total)}</b> is sitting in open perp positions across ${v.length} onchain exchanges, <span>${pct(tot7)}</span> over the last 7 days.`,
+    `<b>${esc(top.name)}</b> holds <b>${top.share.toFixed(0)}%</b> of it. The top 3 venues together hold ${top3.toFixed(0)}%.`,
+    gain[0]?`Fastest growing this week: <b>${esc(gain[0].name)}</b>, open interest ${pct(gain[0].d7)}. Biggest drop: <b>${esc(lose[0].name)}</b> at ${pct(lose[0].d7)}.`:"",
+    hot[0]?`Most traded market on Hyperliquid today: <b>${esc(hot[0].coin)}</b>, ${usd(hot[0].vol)} in 24h volume, price ${pct(hot[0].chg)}.`:"",
+    crowd&&crowd.fund>20?`Longs are paying the most on <b>${esc(crowd.coin)}</b>: funding is about ${crowd.fund.toFixed(0)}% a year, a sign the trade is crowded.`:"",
+    neg&&neg.fund<-10?`Shorts are paying on <b>${esc(neg.coin)}</b> (about ${neg.fund.toFixed(0)}% a year), so a squeeze is possible.`:""
+  ].filter(Boolean);
+  STATE.story=story.map(s=>s.replace(/<[^>]+>/g,""));
+  $("app").innerHTML=`
+  <div class="kpis fade">
+    <div class="kpi"><div class="l">Open interest, all perp DEXs</div><div class="v">${usd(total)}</div><div class="s"><span class="${cls(tot7)}">${pct(tot7)}</span> in 7 days</div></div>
+    <div class="kpi"><div class="l">Market leader</div><div class="v">${esc(top.name)}</div><div class="s">${top.share.toFixed(0)}% of all open interest</div></div>
+    <div class="kpi"><div class="l">Fastest growing (7d)</div><div class="v">${gain[0]?esc(gain[0].name):"–"}</div><div class="s"><span class="up">${gain[0]?pct(gain[0].d7):""}</span> open interest</div></div>
+    <div class="kpi"><div class="l">Venues tracked</div><div class="v">${v.length}</div><div class="s">with over $5M in open positions</div></div>
+  </div>
+  <div class="story fade"><h2>Today in one minute</h2><ul>${story.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+
+  <div class="sh"><h2>Open interest trend</h2><p class="note">Total value of open positions across onchain derivatives, last ${hist.length} days. Hover to see any day.</p></div>
+  <div class="chartbox"><div class="ct-h"><h3>${usd(hist.length?hist[hist.length-1][1]:total)}</h3><span class="note">${hist.length?new Date(hist[0][0]*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" to today":""}</span></div>${lineChart(hist)}<div class="tip" id="tip"></div></div>
+
+  <div class="sh" id="venues"><h2>Every perp DEX, ranked</h2><p class="note">Click a column to sort. Volume ÷ OI shows how actively the money trades: a high number usually means lots of short-term or incentivised trading.</p></div>
+  <div class="tbl"><table><thead><tr>
+    <th data-s="rank">#</th><th data-s="name">Venue</th><th class="r" data-s="oi">Open interest</th><th class="r" data-s="d1">24h</th><th class="r" data-s="d7">7d</th><th class="hide-s" data-s="share">Share</th><th class="r hide-s" data-s="vol">24h volume</th><th class="r hide-s" data-s="ratio">Vol ÷ OI</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+
+  <div class="sh"><h2>Movers this week</h2><p class="note">Venues with over $20M in open interest.</p></div>
+  <div class="mv">
+    <div class="mvc"><h3>Gaining</h3>${gain.slice(0,5).map(x=>`<div class="mvr"><span>${esc(x.name)}</span><span class="mono up">${pct(x.d7)}</span></div>`).join("")}</div>
+    <div class="mvc"><h3>Losing</h3>${lose.slice(0,5).map(x=>`<div class="mvr"><span>${esc(x.name)}</span><span class="mono ${cls(x.d7)}">${pct(x.d7)}</span></div>`).join("")}</div>
+  </div>
+
+  <div class="sh" id="markets"><h2>Hottest markets on Hyperliquid</h2><p class="note">Top 12 by 24h volume. Funding is shown per year: high positive means longs are paying a lot to stay in.</p></div>
+  <div class="tbl"><table><thead><tr><th>Market</th><th class="r">Price</th><th class="r">24h</th><th class="r">Volume 24h</th><th class="r hide-s">Open interest</th><th class="r">Funding / yr</th></tr></thead>
+  <tbody>${hot.map(x=>`<tr><td class="vn">${esc(x.coin)}</td><td class="r mono">${x.px>=100?x.px.toLocaleString(undefined,{maximumFractionDigits:0}):x.px>=1?x.px.toFixed(2):x.px.toPrecision(3)}</td><td class="r mono ${cls(x.chg)}">${pct(x.chg)}</td><td class="r mono">${usd(x.vol)}</td><td class="r mono hide-s">${usd(x.oi)}</td><td class="r mono ${x.fund>20?"dn":x.fund<-10?"up":""}">${x.fund.toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>`;
+  sortBy("oi");
+  document.querySelectorAll("th[data-s]").forEach(th=>th.onclick=()=>sortBy(th.dataset.s));
+  hover();
+}
+let dir={};
+function sortBy(k){
+  const v=[...STATE.v];dir[k]=!dir[k];
+  const f=k==="rank"?(x=>-x.oi):k==="name"?null:(x=>x[k]??-1e18);
+  if(k==="name")v.sort((a,b)=>a.name.localeCompare(b.name)*(dir[k]?1:-1));else v.sort((a,b)=>(f(b)-f(a))*(dir[k]?1:-1));
+  const rankOf=Object.fromEntries([...STATE.v].sort((a,b)=>b.oi-a.oi).map((x,i)=>[x.name,i+1]));
+  $("tb").innerHTML=v.map(x=>`<tr><td class="mono">${rankOf[x.name]}</td><td><div class="vn">${x.logo?`<img src="${x.logo}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:""}<div>${esc(x.name)}<small>${esc(x.chain)}</small></div></div></td><td class="r mono">${usd(x.oi)}</td><td class="r mono ${cls(x.d1)}">${pct(x.d1)}</td><td class="r mono ${cls(x.d7)}">${pct(x.d7)}</td><td class="hide-s"><div class="share"><div class="meter"><i style="width:${Math.max(2,x.share/STATE.v[0].share*100)}%"></i></div><span class="mono note">${x.share.toFixed(1)}%</span></div></td><td class="r mono hide-s">${x.vol?usd(x.vol):"–"}</td><td class="r mono hide-s">${x.ratio?x.ratio.toFixed(1)+"x":"–"}</td></tr>`).join("");
+}
+function hover(){
+  const s=$("oisvg"),z=$("hz"),tip=$("tip");if(!s)return;const h=STATE.hist;
+  const W=1000,L=56,R=16,T=18,B=34,H=300;
+  const ys=h.map(d=>d[1]),y0=Math.min(...ys)*.92,y1=Math.max(...ys)*1.04;
+  z.onmousemove=e=>{const r=s.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(h.length-1,Math.round((sx-L)/(W-L-R)*(h.length-1))));
+    const x=L+i/(h.length-1)*(W-L-R),y=T+(1-(h[i][1]-y0)/(y1-y0))*(H-T-B);
+    $("hx").setAttribute("x1",x);$("hx").setAttribute("x2",x);$("hx").setAttribute("opacity",1);$("hd").setAttribute("cx",x);$("hd").setAttribute("cy",y);$("hd").setAttribute("opacity",1);
+    tip.textContent=new Date(h[i][0]*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+usd(h[i][1]);
+    const box=tip.parentElement.getBoundingClientRect();tip.style.left=Math.min(e.clientX-box.left+12,box.width-180)+"px";tip.style.top=(y/H*r.height+r.top-box.top-36)+"px";tip.style.opacity=1};
+  z.onmouseleave=()=>{tip.style.opacity=0;$("hx").setAttribute("opacity",0);$("hd").setAttribute("opacity",0)};
+}
+$("aipost").onclick=async()=>{
+  const out=$("aio");out.style.display="block";
+  if(!W3AI.connected()){out.textContent="Connect your AI above first. It runs on your own credits.";return}
+  if(!STATE.story){out.textContent="Data is still loading.";return}
+  out.innerHTML='<span class="spin"></span> Writing…';
+  const table=STATE.v.slice(0,10).map(x=>`${x.name}: OI ${usd(x.oi)}, 7d ${pct(x.d7)}, share ${x.share.toFixed(1)}%`).join("\n");
+  try{out.textContent=await W3AI.text(`Live perp DEX data as of today:\n${STATE.story.join("\n")}\n\nTop venues:\n${table}\n\nWrite a short X post (under 260 characters) and a 4-tweet thread summarising what moved and why it matters for traders. Plain, confident, no hype, no emojis, no em dashes, no hashtags. Use only these numbers.`,{maxTokens:900})}
+  catch(e){out.textContent="Something went wrong: "+e.message}
+};
+load().catch(e=>{$("app").innerHTML=`<div class="err">Couldn't load live data right now (${esc(e.message)}). Refresh in a minute.</div>`});
+</script>
 </body>
 </html>
