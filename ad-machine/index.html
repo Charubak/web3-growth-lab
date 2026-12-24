@@ -1,17 +1,157 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ad Creative Machine - Web3 Growth Lab</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/ad-machine/assets/index-dTVo5vjR.js"></script>
-    <link rel="stylesheet" crossorigin href="/ad-machine/assets/index-jWisf6pe.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Creative Machine · A week of ad tests from one brief · Web3 Growth Lab</title>
+<meta name="description" content="Describe your product once. Get three ad angles with copy for X, Meta and Google, visuals made with your own AI, and a plan for which to test first.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+.lay{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:80px}
+.ang{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;overflow:hidden;margin-bottom:18px}
+.ang-g{display:grid;grid-template-columns:300px 1fr}
+.vis{background:var(--bg-2);aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.vis .ph{padding:24px;text-align:center;color:var(--ink-2);font-size:13.5px}
+.vis .gen{position:absolute;bottom:12px;left:12px;right:12px}
+.ab{padding:22px 24px}
+.ab .n{font:500 12px var(--mono);color:var(--accent)}
+.ab h3{font-size:22px;margin-top:4px}
+.ab .why{color:var(--ink-2);font-size:14.5px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.tabs button{font:500 13px var(--body);border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.copy{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;position:relative}
+.copy .f{font:500 11.5px var(--mono);color:var(--ink-3);text-transform:uppercase;display:block;margin:8px 0 3px}
+.copy .f:first-child{margin-top:0}
+.copy .cl{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:6px}
+.prompt{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+.plan{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:500 11.5px var(--mono);color:var(--ink-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-2);text-transform:uppercase}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.exl{display:inline-flex;font:500 12px var(--mono);color:var(--warn);background:var(--warn-soft);padding:5px 10px;border-radius:999px}
+@media(max-width:1080px){.lay{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:700px){.ang-g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ Ad Creative Machine</span></a>
+  <nav><a href="/#systems">All tools</a><a href="#plan">Test plan</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Bring your own AI · images with ChatGPT or Gemini</div>
+    <h1>A week of ad tests <em>from one product brief.</em></h1>
+    <p class="lead">Describe what you're selling and who it's for. You get three different angles to test, each with ready copy for X, Meta and Google, a visual made by your own image AI, and a plan for which one to run first and when to kill it.</p>
+    <div class="steps">
+      <div><b>1. Write the brief</b>What it is, who it's for, and what you want people to do.</div>
+      <div><b>2. Get three angles</b>Each one sells the product a different way, so the test teaches you something.</div>
+      <div><b>3. Make the visuals</b>One click per angle, on your own ChatGPT or Gemini credits.</div>
+    </div>
+  </section>
+
+  <div class="lay">
+    <aside class="side panel">
+      <h2>Your brief</h2>
+      <span class="lbl">Product</span><input type="text" id="b-p" value="Monorail">
+      <span class="lbl">What it is</span><textarea id="b-w" style="min-height:80px">A DEX aggregator on Monad where you can buy tokenized US stocks like NVDA and TSLA with USDC, onchain, at the best price across every pool.</textarea>
+      <span class="lbl">Who it's for</span><input type="text" id="b-a" value="Crypto traders who already hold stablecoins and want stock exposure without a broker">
+      <span class="lbl">What you want them to do</span>
+      <div class="chips" id="gl"></div>
+      <span class="lbl">Where the ads run</span>
+      <div class="chips" id="pl"></div>
+      <span class="lbl">Rules to follow (optional)</span><input type="text" id="b-r" placeholder="e.g. no return promises, not for US users">
+      <div data-ai-panel data-needs-image="1" style="margin-top:18px"></div>
+      <button class="btn blue" id="gen" style="width:100%;margin-top:16px">Make my ads</button>
+      <p class="note" id="gs" style="margin-top:10px"></p>
+    </aside>
+    <section>
+      <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:26px">Your three angles</h2><span class="exl" id="exl">Example run · visuals from the real Monorail stocks launch</span></div>
+      <div id="out"></div>
+      <div class="sh" id="plan" style="margin-top:30px"><h2>What to test first</h2><p class="note">Run all three for a few days with the same budget, then move money to the winner.</p></div>
+      <div class="plan"><table><thead><tr><th>Angle</th><th>Budget</th><th>Watch this number</th><th>Kill it if</th></tr></thead><tbody id="plan-b"></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a></span><span>Your key stays in your browser. Check each platform's crypto ad rules before you launch.</span></div></footer>
+
+<script src="../assets/ai.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const GL={first:"Make a first trade",signup:"Sign up",aware:"Know we exist"};
+const PL={x:"X",meta:"Meta",google:"Google search",tg:"Telegram"};
+const st={gl:"first",pl:["x","meta","google"]};
+function chips(el,obj,key,multi){el.innerHTML=Object.entries(obj).map(([k,l])=>`<button class="chip" data-k="${k}">${l}</button>`).join("");const sync=()=>el.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",multi?st[key].includes(b.dataset.k):st[key]===b.dataset.k));el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;if(multi){const i=st[key].indexOf(k);if(i>=0){if(st[key].length>1)st[key].splice(i,1)}else st[key].push(k)}else st[key]=k;sync()};sync()}
+chips($("gl"),GL,"gl",false);chips($("pl"),PL,"pl",true);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EX={angles:[
+ {name:"Show, don't tell",why:"Traders trust what they can see. A real swap on screen answers 'how hard is this?' in two seconds.",img:"../assets/posters/best-route.jpg",
+  x:"Swapping 10,000 USDC for NVDAx on Monad.\n\nOne screen, one click, best price across every pool. No broker, no forms.",
+  meta:{text:"Buy NVIDIA, Tesla and more with the USDC you already hold. Monorail finds the best price across every pool on Monad, so you just pick the stock and swap.",headline:"Swap USDC for stocks in one click"},
+  google:["Swap USDC for NVDA Onchain","Tokenized Stocks on Monad","Best Price Across Every Pool"],cta:"Make your first swap",
+  prompt:"Clean dark UI mockup of a crypto swap screen swapping 10,000 USDC for a tokenized NVIDIA stock, green swap button, minimal, product shot style"},
+ {name:"Themes, not tickers",why:"Most traders don't want to research 40 stocks. A bundle like 'Space' gives them a story to buy into.",img:"../assets/posters/stock-bundles.jpg",
+  x:"Bullish on space?\n\nOne theme, four stocks, all onchain on Monad. Pick a story, not a ticker.",
+  meta:{text:"Pick a theme you believe in, like space, and buy the stocks behind it with USDC. All onchain on Monad, at the best price Monorail can find.",headline:"Invest in a theme, not a ticker"},
+  google:["Buy Space Stocks With USDC","Themed Stock Bundles Onchain","Pick a Theme, Not a Ticker"],cta:"Browse themes",
+  prompt:"Bold minimal poster with the word SPACE in large teal type over a dark gradient, four small round company logos above it, premium fintech style"},
+ {name:"Everyone's already doing it",why:"Social proof works on traders. A weekly recap of what people bought shows momentum without making price promises.",img:"../assets/posters/stocks-on-monad.jpg",
+  x:"Last week on Monad: traders swapped into META, AAPL, COIN and CRCL, onchain.\n\nSee what moved, then make your own.",
+  meta:{text:"Every week we share which tokenized stocks Monad traders bought most. See last week's list, then trade your own picks with USDC on Monorail.",headline:"See what traders bought last week"},
+  google:["Top Tokenized Stocks This Week","What Monad Traders Bought","Trade Stocks Onchain Today"],cta:"See last week's list",
+  prompt:"Dark purple poster saying 'Last week on Monad' in large white and lilac text, two diagonal ticker tape bands listing METAx AAPLx COINx CRCLx, editorial style"}
+],plan:[
+ ["Show, don't tell","40%","Cost per first swap","It costs more than 2x the others after 3 days"],
+ ["Themes, not tickers","30%","Click-through rate","CTR is under half of the best angle after 2,000 views"],
+ ["Everyone's already doing it","30%","Cost per signup","No signups after a day's worth of budget"]
+]};
+let DATA=EX,IS_EX=true;
+function render(){
+  $("exl").style.display=IS_EX?"":"none";
+  $("out").innerHTML=DATA.angles.map((a,i)=>`<article class="ang fade" style="animation-delay:${i*80}ms"><div class="ang-g">
+   <div class="vis" id="v${i}">${a.img?`<img src="${esc(a.img)}" alt="${esc(a.name)} visual">`:`<div class="ph">No visual yet.<br>Connect ChatGPT or Gemini, then make one.</div>`}<div class="gen"><button class="btn ${a.img?"line":"blue"} sm" style="width:100%;${a.img?"background:rgba(247,245,240,.92)":""}" data-img="${i}">${a.img?"Make a new visual":"Make the visual"}</button></div></div>
+   <div class="ab"><span class="n">Angle ${i+1}</span><h3>${esc(a.name)}</h3><p class="why">${esc(a.why)}</p>
+    <div class="tabs" data-tabs="${i}">${st.pl.filter(p=>p!=="tg"||a.tg).concat(IS_EX?["x","meta","google"]:[]).filter((v,j,s)=>s.indexOf(v)===j).filter(p=>a[p]).map((p,j)=>`<button class="${j?"":"on"}" data-p="${p}">${PL[p]}</button>`).join("")}</div>
+    <div class="copy" id="cp${i}"></div>
+    <p class="prompt">Visual idea: ${esc(a.prompt)}</p></div></div></article>`).join("");
+  DATA.angles.forEach((a,i)=>{const t=document.querySelector(`[data-tabs="${i}"] button`);if(t)showCopy(i,t.dataset.p)});
+  $("plan-b").innerHTML=DATA.plan.map(r=>`<tr>${r.map((c,j)=>`<td>${j===0?"<b>"+esc(c)+"</b>":esc(c)}</td>`).join("")}</tr>`).join("");
+}
+function showCopy(i,p){
+  const a=DATA.angles[i];document.querySelectorAll(`[data-tabs="${i}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  let h="";
+  if(p==="x")h=`<span class="f">Post <span class="cl">${a.x.length}/280</span></span>${esc(a.x).replace(/\n/g,"<br>")}<span class="f">Button</span>${esc(a.cta)}`;
+  if(p==="meta")h=`<span class="f">Primary text</span>${esc(a.meta.text)}<span class="f">Headline <span class="cl">${a.meta.headline.length}/40</span></span>${esc(a.meta.headline)}<span class="f">Button</span>${esc(a.cta)}`;
+  if(p==="google")h=a.google.map((g,j)=>`<span class="f">Headline ${j+1} <span class="cl">${g.length}/30</span></span>${esc(g)}`).join("");
+  if(p==="tg")h=`<span class="f">Message</span>${esc(a.tg)}`;
+  $("cp"+i).innerHTML=h+`<button class="btn line sm" style="position:absolute;top:10px;right:10px" onclick="navigator.clipboard.writeText(this.parentElement.innerText.replace(/Copy$/,'').trim());this.textContent='Copied'">Copy</button>`;
+}
+$("out").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-tabs] button");if(t){showCopy(+t.closest("[data-tabs]").dataset.tabs,t.dataset.p);return}
+  const g=e.target.closest("[data-img]");if(g){const i=+g.dataset.img;
+    if(!W3AI.connected()){$("gs").textContent="Connect ChatGPT or Gemini in the brief panel to make visuals.";return}
+    if(!W3AI.canImage()){$("gs").textContent="Claude can't make images. Connect ChatGPT or Gemini for visuals.";return}
+    g.innerHTML='<span class="spin"></span> Making it…';g.disabled=true;
+    try{const src=await W3AI.image(DATA.angles[i].prompt+". Square social ad, no text errors, high contrast.");DATA.angles[i].img=src;render()}
+    catch(err){$("gs").textContent="Image failed: "+err.message;g.textContent="Try again";g.disabled=false}}
+});
+$("gen").onclick=async()=>{
+  if(!W3AI.connected()){$("gs").textContent="Connect your AI above to make ads for your product. What you see now is an example run.";return}
+  $("gen").disabled=true;$("gs").innerHTML='<span class="spin"></span> Writing three angles…';
+  const plats=st.pl.map(p=>PL[p]).join(", ");
+  const prompt=`Product: ${$("b-p").value}\nWhat it is: ${$("b-w").value}\nAudience: ${$("b-a").value}\nGoal: ${GL[st.gl]}\nPlatforms: ${plats}\nRules: ${$("b-r").value||"none given"}\n\nCreate 3 genuinely different ad angles. Return JSON: {"angles":[{"name":short angle name,"why":one sentence on why it works,"x":X ad post under 240 chars,"meta":{"text":primary text under 200 chars,"headline":under 40 chars},"google":[3 headlines each under 30 chars],"tg":Telegram message under 200 chars,"cta":button text,"prompt":an image prompt for a square ad visual}],"plan":[[angle name,"budget % share","metric to watch","kill rule"] x3]}. Plain words, no hype, no em dashes, no price or return promises.`;
+  try{const d=W3AI.parseJSON(await W3AI.text(prompt,{maxTokens:2500,json:true}));if(!d.angles)throw new Error("Unexpected answer, try again");DATA=d;IS_EX=false;render();$("gs").textContent=W3AI.canImage()?"Done. Make a visual for each angle with one click.":"Done. Connect ChatGPT or Gemini to make the visuals."}
+  catch(e){$("gs").textContent="Something went wrong: "+e.message}
+  $("gen").disabled=false;
+};
+render();
+</script>
+</body>
 </html>
