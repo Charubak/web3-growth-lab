@@ -425,6 +425,65 @@
   .chart.gc{transition:box-shadow .3s ease,transform .3s ease}
   .chart.gc:hover{box-shadow:0 18px 40px -24px rgba(31,59,255,.35);transform:translateY(-2px)}
   @media (prefers-reduced-motion:reduce){.ax .ln,.ax .ar,.ax .em,.ax .bar,.ax .bar+text{transition:none}.ax .pulse{animation:none}}
+
+  #systems{position:relative}
+  #systems .anchor{position:absolute;top:-80px}
+  .tcount{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+  .tcount b{font-family:var(--disp);font-size:22px;color:var(--ink);margin-right:4px;letter-spacing:-.01em}
+  .dm-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);margin:6px 0 18px}
+  .dm-dot{width:8px;height:8px;border-radius:50%;background:#18b56b;box-shadow:0 0 0 0 rgba(24,181,107,.5);animation:dmp 2s infinite}
+  @keyframes dmp{70%{box-shadow:0 0 0 9px rgba(24,181,107,0)}100%{box-shadow:0 0 0 0 rgba(24,181,107,0)}}
+  .dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .dm{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+  .dm:hover{transform:translateY(-5px);box-shadow:0 26px 50px -30px rgba(22,21,15,.45);border-color:var(--accent)}
+  .dm-frame{display:block;margin:12px 12px 0;border-radius:14px;overflow:hidden;background:#0d0d0f;border:1px solid #23232a;text-decoration:none}
+  .dm-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#17171c;border-bottom:1px solid #23232a}
+  .dm-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a44}
+  .dm-bar i:nth-child(1){background:#ff5f57}.dm-bar i:nth-child(2){background:#febc2e}.dm-bar i:nth-child(3){background:#28c840}
+  .dm-url{margin-left:8px;flex:1;font-family:var(--mono);font-size:10.5px;color:#9a9aa6;background:#0f0f13;border-radius:6px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dm-live{font-family:var(--mono);font-size:10px;color:#18b56b;border:1px solid rgba(24,181,107,.45);border-radius:999px;padding:1px 7px}
+  .dm-view{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(120% 90% at 30% 10%,#23263a,#0d0d0f)}
+  .dm-view iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+  .dm-view iframe.ok{opacity:1}
+  .dm-ph{position:absolute;inset:0;display:grid;place-items:center}
+  .dm-ph svg{width:44px;height:44px;fill:none;stroke:#4a62ff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .dm-go{position:absolute;inset:auto 12px 12px auto;background:var(--accent);color:#fff;font:600 13px var(--disp);padding:9px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.3s}
+  .dm-go span{display:inline-block;transition:transform .3s}
+  .dm:hover .dm-go{opacity:1;transform:none}.dm:hover .dm-go span{transform:translateX(3px)}
+  .dm-meta{padding:18px 22px 20px;display:flex;flex-direction:column;flex:1}
+  .dm-h{display:flex;align-items:center;gap:10px}
+  .dm-ic,.tl-ic{width:34px;height:34px;border-radius:10px;background:#e6e9ff;display:grid;place-items:center;flex:none}
+  .dm-ic svg,.tl-ic svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dm-h h3{font-size:20px}
+  .dm-meta p{font-size:14.5px;color:var(--ink-2);line-height:1.55;margin-top:10px;flex:1}
+  .dm-ft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .dm-tags,.tl-st{display:flex;gap:6px;flex-wrap:wrap}
+  .dm-tags span,.tl-st span{font-family:var(--mono);font-size:11px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .dm-ln{display:flex;gap:14px;align-items:center}
+  .dm-try{font:600 14px var(--disp);color:var(--accent);text-decoration:none}
+  .dm-code,.tl-ln a{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .dm-code:hover,.tl-ln a:hover{color:var(--accent);border-color:var(--accent)}
+  .tl-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:64px 0 20px}
+  .tl-head h3{font-size:26px;letter-spacing:-.02em}
+  .tfs{display:flex;gap:8px;flex-wrap:wrap}
+  .tf{font:500 13px var(--body);color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.2s;min-height:38px}
+  .tf b{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--ink-3);margin-left:6px}
+  .tf:hover{border-color:var(--ink-3)}
+  .tf.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.tf.on b{color:#bdb9ad}
+  .tl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tl{background:var(--surface);border:1px solid var(--line-2);border-radius:18px;padding:22px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,opacity .3s}
+  .tl:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .tl.hide{display:none}
+  .tl-top{display:flex;justify-content:space-between;align-items:center}
+  .tl-cat{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .tl h3{font-size:18.5px;margin-top:14px}
+  .tl p{font-size:14px;color:var(--ink-2);line-height:1.55;margin-top:8px;flex:1}
+  .tl-st{margin-top:14px}
+  .tl-ln{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .tl-ln .tl-demo{font:600 13.5px var(--disp);color:var(--accent);border:0}
+  .tl-note{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+  @media(max-width:1100px){.dm-grid,.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){.dm-grid,.tl-grid{grid-template-columns:1fr}.tcount{justify-content:flex-start}.dm-go{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -653,50 +712,66 @@
 
   <!-- SYSTEMS -->
   <section id="systems" style="background:var(--bg-2)">
+    <span id="tools" class="anchor"></span>
     <div class="wrap">
       <div class="shead">
-        <div class="l"><div class="k">The leverage</div><h2>The AI tools behind the growth.</h2></div>
-        <div class="r">Python · Anthropic API<br>Claude · ChatGPT · Apify</div>
+        <div class="l"><div class="k">The leverage</div><h2>15 tools I built to grow faster.</h2></div>
+        <div class="r tcount"><span><b>6</b> live demos</span><span><b>11</b> open source</span><span><b>1</b> builder</span></div>
       </div>
-      <div class="sys-grid">
-        <article class="syscard">
-          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></div>
-          <h3>Wallet &amp; trader finder</h3>
-          <p>Dune and onchain DEX data to ranked whale and trader lists, mapped to ENS, X and Telegram, bot-flagged, packaged into DM-ready outreach. No API keys.</p>
-          <span class="lk">Onchain intel</span>
-        </article>
-        <article class="syscard">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12h4l2.5-7 4 14 2.5-7H22"/></svg></div>
-          <h3>PerpPulse</h3>
-          <p>A daily intelligence system for the perps market. Tracks what moves and surfaces it in one read.</p>
-          <span class="lk">Private build · demo on request</span>
-        </article>
-        <article class="syscard">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
-          <h3>AI Content Machine</h3>
-          <p>FastAPI backend, React front end, Buffer integration. Drafts, schedules and tracks content end to end.</p>
-          <a class="lk" href="https://github.com/Charubak/ai-content-machine" target="_blank" rel="noopener">ai-content-machine ↗</a>
-        </article>
-        <article class="syscard">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-          <h3>Narrative &amp; competitor monitors</h3>
-          <p>Agents that watch for narrative-hijacking openings and competitor moves, so content reacts in hours.</p>
-          <a class="lk" href="https://github.com/Charubak/narrative-monitor" target="_blank" rel="noopener">narrative-monitor ↗</a>
-        </article>
-        <article class="syscard">
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></svg></div>
-          <h3>Web3 Career Bot</h3>
-          <p>A free Telegram bot that surfaces Web3 jobs automatically. Built as a tool, written up so anyone can run it.</p>
-          <a class="lk" href="https://github.com/Charubak/web3-career-bot" target="_blank" rel="noopener">web3-career-bot ↗</a>
-        </article>
-        <article class="syscard">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 16l4-5 3.5 3L15 6l6 10"/><path d="M3 20h18"/></svg></div>
-          <h3>Pyth anomaly detector</h3>
-          <p>A price-feed anomaly detector built at the Pyth Network hackathon. Reads live feeds, flags the moments that matter.</p>
-          <span class="lk">Hackathon</span>
+      <div class="dm-head"><span class="dm-dot"></span>Try them live. Every preview below is the real tool, running.</div>
+      <div class="dm-grid">
+        <article class="dm">
+          <a class="dm-frame" href="perppulse/" target="_blank" rel="noopener" aria-label="Open the PerpPulse live demo">
+            <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/perppulse</span><span class="dm-live">Live</span></div>
+            <div class="dm-view"><iframe data-src="perppulse/" title="PerpPulse live preview" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><div class="dm-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="dm-go">Open live demo <span>→</span></div></div>
+          </a>
+          <div class="dm-meta"><div class="dm-h"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>PerpPulse</h3></div><p>Daily intelligence on the top 20 perp DEXs. Pulls blogs, governance, X and GitHub, ranks every update by impact with Claude, and sends one clean brief.</p>
+          <div class="dm-ft"><div class="dm-tags"><span>Python</span><span>Claude</span><span>Dashboard</span></div><div class="dm-ln"><a class="dm-try" href="perppulse/" target="_blank" rel="noopener">Try it →</a></div></div></div>
+        </article><article class="dm">
+          <a class="dm-frame" href="kol-engine/" target="_blank" rel="noopener" aria-label="Open the KOL Engine live demo">
+            <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/kol-engine</span><span class="dm-live">Live</span></div>
+            <div class="dm-view"><iframe data-src="kol-engine/" title="KOL Engine live preview" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><div class="dm-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.9c1.7.7 2.8 2.4 3 5.1"/></svg></div><div class="dm-go">Open live demo <span>→</span></div></div>
+          </a>
+          <div class="dm-meta"><div class="dm-h"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.9c1.7.7 2.8 2.4 3 5.1"/></svg></span><h3>KOL Engine</h3></div><p>Vets X influencers before you pay them, then tracks real CAC per KOL through ref-link attribution. Covers every Web3 vertical.</p>
+          <div class="dm-ft"><div class="dm-tags"><span>Python</span><span>X data</span><span>Attribution</span></div><div class="dm-ln"><a class="dm-try" href="kol-engine/" target="_blank" rel="noopener">Try it →</a><a class="dm-code" href="https://github.com/Charubak/kol-engine" target="_blank" rel="noopener">Code ↗</a></div></div></div>
+        </article><article class="dm">
+          <a class="dm-frame" href="content-machine/" target="_blank" rel="noopener" aria-label="Open the AI Content Machine live demo">
+            <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/content-machine</span><span class="dm-live">Live</span></div>
+            <div class="dm-view"><iframe data-src="content-machine/" title="AI Content Machine live preview" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><div class="dm-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 17 9.5 5 9.5-5"/></svg></div><div class="dm-go">Open live demo <span>→</span></div></div>
+          </a>
+          <div class="dm-meta"><div class="dm-h"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 17 9.5 5 9.5-5"/></svg></span><h3>AI Content Machine</h3></div><p>Turns one idea into LinkedIn and X posts in a calibrated voice, then runs a 25-pattern quality gate so nothing reads like AI.</p>
+          <div class="dm-ft"><div class="dm-tags"><span>FastAPI</span><span>React</span><span>Claude</span></div><div class="dm-ln"><a class="dm-try" href="content-machine/" target="_blank" rel="noopener">Try it →</a><a class="dm-code" href="https://github.com/Charubak/ai-content-machine" target="_blank" rel="noopener">Code ↗</a></div></div></div>
+        </article><article class="dm">
+          <a class="dm-frame" href="ad-machine/" target="_blank" rel="noopener" aria-label="Open the Ad Creative Machine live demo">
+            <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/ad-machine</span><span class="dm-live">Live</span></div>
+            <div class="dm-view"><iframe data-src="ad-machine/" title="Ad Creative Machine live preview" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><div class="dm-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div><div class="dm-go">Open live demo <span>→</span></div></div>
+          </a>
+          <div class="dm-meta"><div class="dm-h"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><h3>Ad Creative Machine</h3></div><p>A multi-model pipeline that writes the brief, the copy and the visuals for platform-ready Web3 ads.</p>
+          <div class="dm-ft"><div class="dm-tags"><span>Claude</span><span>Gemini</span><span>FastAPI</span></div><div class="dm-ln"><a class="dm-try" href="ad-machine/" target="_blank" rel="noopener">Try it →</a><a class="dm-code" href="https://github.com/Charubak/ad-creative-machine" target="_blank" rel="noopener">Code ↗</a></div></div></div>
+        </article><article class="dm">
+          <a class="dm-frame" href="growth-engine.html" target="_blank" rel="noopener" aria-label="Open the Growth Engine live demo">
+            <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/growth-engine</span><span class="dm-live">Live</span></div>
+            <div class="dm-view"><iframe data-src="growth-engine.html" title="Growth Engine live preview" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><div class="dm-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4.5-2 6 1.5 0 4.5-.5 6-2"/><path d="M9 15l-3-3c1-3.5 4.5-9 12-9 0 7.5-5.5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.6"/></svg></div><div class="dm-go">Open live demo <span>→</span></div></div>
+          </a>
+          <div class="dm-meta"><div class="dm-h"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4.5-2 6 1.5 0 4.5-.5 6-2"/><path d="M9 15l-3-3c1-3.5 4.5-9 12-9 0 7.5-5.5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.6"/></svg></span><h3>Growth Engine</h3></div><p>An agent that runs the first week of a growth engagement: competitor recon, creator plan, narrative digest, funnel teardown and an ads concept.</p>
+          <div class="dm-ft"><div class="dm-tags"><span>Claude skills</span><span>Agents</span></div><div class="dm-ln"><a class="dm-try" href="growth-engine.html" target="_blank" rel="noopener">Try it →</a><a class="dm-code" href="https://github.com/Charubak/monorail-growth-engine" target="_blank" rel="noopener">Code ↗</a></div></div></div>
+        </article><article class="dm">
+          <a class="dm-frame" href="tool-studio.html" target="_blank" rel="noopener" aria-label="Open the Operator Studio live demo">
+            <div class="dm-bar"><i></i><i></i><i></i><span class="dm-url">web3growthlab.com/tool-studio</span><span class="dm-live">Live</span></div>
+            <div class="dm-view"><iframe data-src="tool-studio.html" title="Operator Studio live preview" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><div class="dm-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></div><div class="dm-go">Open live demo <span>→</span></div></div>
+          </a>
+          <div class="dm-meta"><div class="dm-h"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></span><h3>Operator Studio</h3></div><p>A live showcase of the research tools: competitive deep-dives, protocol positioning, narrative response and content pipelines.</p>
+          <div class="dm-ft"><div class="dm-tags"><span>Showcase</span><span>Claude</span></div><div class="dm-ln"><a class="dm-try" href="tool-studio.html" target="_blank" rel="noopener">Try it →</a></div></div></div>
         </article>
       </div>
-      <div class="stack"><span>Python</span><span>Anthropic API</span><span>Claude Code</span><span>SQL</span><span>Dune</span><span>Nansen</span><span>PostHog</span><span>Grafana</span><span>Plausible</span><span>HeyReach</span><span>Apify</span><span>n8n</span><span>Remotion</span><span>Figma</span></div>
+      <div class="tl-head">
+        <h3>Everything in the toolkit</h3>
+        <div class="tfs" role="tablist" aria-label="Filter tools"><button type="button" class="tf on" data-f="all">All<b>15</b></button><button type="button" class="tf" data-f="trader">Trader & onchain<b>4</b></button><button type="button" class="tf" data-f="content">Content & narrative<b>2</b></button><button type="button" class="tf" data-f="ads">Ads & creators<b>2</b></button><button type="button" class="tf" data-f="research">Research<b>4</b></button><button type="button" class="tf" data-f="agents">Agents & bots<b>3</b></button></div>
+      </div>
+      <div class="tl-grid" id="tl-grid">
+        <article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>PerpPulse</h3><p>Daily ranked intelligence brief on the top 20 perp DEXs.</p><div class="tl-st"><span>Python</span><span>Claude Haiku</span></div><div class="tl-ln"><a href="perppulse/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><span class="tl-note">Private repo</span></div></article><article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>perpdeck</h3><p>One read-only view of every open perp position across Hyperliquid, dYdX, GMX, Drift and Jupiter.</p><div class="tl-st"><span>TypeScript</span><span>Onchain</span></div><div class="tl-ln"><a href="https://github.com/Charubak/perpdeck" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>Wallet & trader finder</h3><p>Dune and DEX data to ranked whale lists, mapped to ENS, X and Telegram, bot-flagged and DM-ready.</p><div class="tl-st"><span>Dune</span><span>Python</span></div><div class="tl-ln"><span class="tl-note">Private build</span></div></article><article class="tl" data-cat="trader"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span class="tl-cat">Trader & onchain</span></div><h3>Pyth Sentinel</h3><p>Real-time oracle anomaly detection on Pyth price feeds, with six detection heuristics.</p><div class="tl-st"><span>Python</span><span>Pyth</span></div><div class="tl-ln"><a href="https://github.com/Charubak/pyth-sentinel" target="_blank" rel="noopener">Code ↗</a><span class="tl-note">Hackathon</span></div></article><article class="tl" data-cat="content"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 17 9.5 5 9.5-5"/></svg></span><span class="tl-cat">Content & narrative</span></div><h3>AI Content Machine</h3><p>Voice-calibrated posts for LinkedIn and X behind a 25-pattern quality gate.</p><div class="tl-st"><span>FastAPI</span><span>React</span></div><div class="tl-ln"><a href="content-machine/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/ai-content-machine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="content"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tl-cat">Content & narrative</span></div><h3>Narrative Hijacking Monitor</h3><p>Scans 11 crypto and macro sources every 15 minutes, scores each story, and sends ready-to-post drafts to Telegram.</p><div class="tl-st"><span>Python</span><span>Telegram</span></div><div class="tl-ln"><a href="https://github.com/Charubak/narrative-monitor" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="ads"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><span class="tl-cat">Ads & creators</span></div><h3>Ad Creative Machine</h3><p>Brief, copy and visuals for platform-ready Web3 ads, from three models in one pipeline.</p><div class="tl-st"><span>Claude</span><span>Gemini</span></div><div class="tl-ln"><a href="ad-machine/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/ad-creative-machine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="ads"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.9c1.7.7 2.8 2.4 3 5.1"/></svg></span><span class="tl-cat">Ads & creators</span></div><h3>KOL Engine</h3><p>Vets X influencers and tracks CAC per KOL with ref-link attribution.</p><div class="tl-st"><span>Python</span><span>Attribution</span></div><div class="tl-ln"><a href="kol-engine/" target="_blank" rel="noopener" class="tl-demo">Live demo →</a><a href="https://github.com/Charubak/kol-engine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12 18.5 5.5"/><path d="M12 7a5 5 0 1 0 5 5"/></svg></span><span class="tl-cat">Research</span></div><h3>Competitor Move Monitor</h3><p>A Telegram alert whenever a competitor ships, partners, raises or launches a token, with a short take on what it means for you.</p><div class="tl-st"><span>Claude Haiku</span><span>Telegram</span></div><div class="tl-ln"><a href="https://github.com/Charubak/competitor-monitor" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12.5h6M9 16h6"/></svg></span><span class="tl-cat">Research</span></div><h3>Competitive Deep-Dive</h3><p>Pulls every data source on a competitor and writes a 12-section intelligence report through a five-step Claude chain.</p><div class="tl-st"><span>CLI</span><span>Claude Haiku</span></div><div class="tl-ln"><a href="https://github.com/Charubak/competitive-deep-dive" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="tl-cat">Research</span></div><h3>Protocol Positioning Matrix</h3><p>Maps your protocol against up to five competitors and finds the narrative gap to own.</p><div class="tl-st"><span>CLI</span><span>Groq</span></div><div class="tl-ln"><a href="https://github.com/Charubak/protocol-positioning" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="research"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></span><span class="tl-cat">Research</span></div><h3>Operator Studio</h3><p>A live showcase of the research and content tools working together.</p><div class="tl-st"><span>Showcase</span></div><div class="tl-ln"><a href="tool-studio.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a></div></article><article class="tl" data-cat="agents"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4.5-2 6 1.5 0 4.5-.5 6-2"/><path d="M9 15l-3-3c1-3.5 4.5-9 12-9 0 7.5-5.5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.6"/></svg></span><span class="tl-cat">Agents & bots</span></div><h3>Growth Engine</h3><p>The first week of a growth engagement, run by an agent and judged by me.</p><div class="tl-st"><span>Claude skills</span></div><div class="tl-ln"><a href="growth-engine.html" target="_blank" rel="noopener" class="tl-demo">Live demo →</a></div></article><article class="tl" data-cat="agents"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></span><span class="tl-cat">Agents & bots</span></div><h3>Monorail Growth Engine</h3><p>The Claude agent skills that ran Monorail's growth as a one-person function, each with its own iteration log.</p><div class="tl-st"><span>Claude skills</span></div><div class="tl-ln"><a href="https://github.com/Charubak/monorail-growth-engine" target="_blank" rel="noopener">Code ↗</a></div></article><article class="tl" data-cat="agents"><div class="tl-top"><span class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><span class="tl-cat">Agents & bots</span></div><h3>Web3 Career Bot</h3><p>A free Telegram bot that scrapes 15 Web3 job sources every six hours and sends only the roles you want.</p><div class="tl-st"><span>Python</span><span>Telegram</span></div><div class="tl-ln"><a href="https://github.com/Charubak/web3-career-bot" target="_blank" rel="noopener">Code ↗</a><span class="tl-note">Open source</span></div></article>
+      </div>
+      <div class="stack"><span>Python</span><span>Anthropic API</span><span>Claude Code</span><span>FastAPI</span><span>React</span><span>SQL</span><span>Dune</span><span>Nansen</span><span>PostHog</span><span>Grafana</span><span>Plausible</span><span>HeyReach</span><span>Apify</span><span>n8n</span><span>Remotion</span><span>Figma</span></div>
     </div>
   </section>
 
@@ -821,7 +896,7 @@
   if(window.gsap && window.ScrollTrigger && !reduce){
     gsap.registerPlugin(ScrollTrigger);
     if(lenis){ lenis.on('scroll', ScrollTrigger.update); }
-    [['#work .shead > *',.06],['details.case',.07],['#strategy .shead > *',.06],['.scard',.06],['#creative .shead > *',.06],['.arts li',.05],['#systems .shead > *',.06],['.syscard',.06]].forEach(function(g){
+    [['#work .shead > *',.06],['details.case',.07],['#strategy .shead > *',.06],['.scard',.06],['#creative .shead > *',.06],['.arts li',.05],['#systems .shead > *',.06],['.dm',.07],['.tl-head > *',.05],['.tl',.03]].forEach(function(g){
       var els=gsap.utils.toArray(g[0]); if(!els.length) return;
       gsap.set(els,{opacity:0,y:22});
       ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(bb){ gsap.to(bb,{opacity:1,y:0,duration:.7,stagger:g[1],ease:'power3.out'}); }});
@@ -841,6 +916,17 @@ document.querySelectorAll('svg.ax').forEach(function(s){io.observe(s);var p=s.pa
 var pts=JSON.parse(s.getAttribute('data-pts')||'[]');if(!pts.length)return;
 p.addEventListener('mousemove',function(ev){var r=s.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*720,b=pts[0];pts.forEach(function(q){if(Math.abs(q[0]-x)<Math.abs(b[0]-x))b=q});
 t.textContent=b[2];t.style.left=(b[0]/720*r.width)+'px';t.style.top=(b[1]/320*r.height)+'px'})})})();
+</script>
+<script>
+(function(){
+  var fit=function(v){var f=v.querySelector('iframe');if(f)f.style.transform='scale('+(v.clientWidth/1280)+')'};
+  var views=[].slice.call(document.querySelectorAll('.dm-view'));
+  views.forEach(fit);window.addEventListener('resize',function(){views.forEach(fit)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var f=e.target.querySelector('iframe');if(f&&!f.src){f.addEventListener('load',function(){setTimeout(function(){f.classList.add('ok')},500)});f.src=f.getAttribute('data-src')}io.unobserve(e.target)})},{rootMargin:'200px'});
+  views.forEach(function(v){io.observe(v)});
+  var bs=[].slice.call(document.querySelectorAll('.tf')),cs=[].slice.call(document.querySelectorAll('.tl'));
+  bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');cs.forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.getAttribute('data-cat')!==f)})})});
+})();
 </script>
 </body>
 </html>
