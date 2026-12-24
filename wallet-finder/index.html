@@ -194,13 +194,15 @@ async function lookup(a){
     const r=await fetch("https://api.web3.bio/profile/"+a);
     if(r.status===404){IDS[a]={has:false,links:[]};return}
     const d=await r.json();const arr=Array.isArray(d)?d:[];
-    const name=(arr.find(p=>p.platform==="ens")||arr.find(p=>p.platform==="basenames")||arr[0]||{}).identity||"";
+    const good=arr.filter(p=>["ens","basenames","farcaster","solana","sns"].includes(p.platform));
+    const raw=(good.find(p=>p.platform==="ens")||good.find(p=>p.platform==="basenames")||{}).identity||"";
+    const name=/\.(eth|base\.eth|nad|sol)$/i.test(raw)?raw:"";
     const seen=new Set(),links=[];
-    arr.forEach(p=>{
+    good.forEach(p=>{
       Object.entries(p.links||{}).forEach(([t,v])=>{if(!v||!v.link||!SAFE.test(v.link)||seen.has(t))return;seen.add(t);links.push({t,u:v.link,label:t==="twitter"?"X @"+(v.handle||""):t==="farcaster"?"Farcaster "+(v.handle||""):t==="website"?"Website":t.charAt(0).toUpperCase()+t.slice(1)})});
       if(p.platform==="farcaster"&&!seen.has("farcaster")){seen.add("farcaster");links.push({t:"farcaster",u:"https://farcaster.xyz/"+encodeURIComponent(p.identity),label:"Farcaster "+p.identity})}
     });
-    IDS[a]={has:!!(name||links.length),name:/\.(eth|base\.eth|lens|nad|sol)$/i.test(name)?name:"",links:links.slice(0,4)};
+    IDS[a]={has:!!(name||links.length),name,links:links.slice(0,4)};
   }catch(e){IDS[a]={has:false,links:[],err:true}}
 }
 $("ids").onclick=async()=>{
@@ -223,7 +225,7 @@ async function open(a,x,win){
   const P=w=>x.p[w]||{pnl:0,vlm:0,roi:0};
   $("dc").innerHTML=`<h3>${esc(IDS[a]?.name||x.name||short(a))}</h3><p class="note mono" style="margin-top:6px;word-break:break-all">${a}</p>
   <div style="margin-top:12px">${socials(x)}</div>
-  <div class="dg"><div><span>Account value</span><b>${usd(st?+st.marginSummary.accountValue:x.acct)}</b></div><div><span>Open positions</span><b>${pos.length}</b></div><div><span>PnL, 30 days</span><b class="${P("month").pnl>=0?"up":"dn"}">${usd(P("month").pnl)}</b></div><div><span>Volume, 30 days</span><b>${usd(P("month").vlm)}</b></div><div><span>PnL, all time</span><b class="${P("allTime").pnl>=0?"up":"dn"}">${usd(P("allTime").pnl)}</b></div><div><span>Volume, all time</span><b>${usd(P("allTime").vlm)}</b></div></div>
+  <div class="dg"><div><span>Account value</span><b>${usd(x.acct)}</b></div><div><span>Open perp positions</span><b>${pos.length}${st?` <span class="note" style="font-size:12px;font-family:var(--body)">· ${usd(+st.marginSummary.accountValue)} margin</span>`:""}</b></div><div><span>PnL, 30 days</span><b class="${P("month").pnl>=0?"up":"dn"}">${usd(P("month").pnl)}</b></div><div><span>Volume, 30 days</span><b>${usd(P("month").vlm)}</b></div><div><span>PnL, all time</span><b class="${P("allTime").pnl>=0?"up":"dn"}">${usd(P("allTime").pnl)}</b></div><div><span>Volume, all time</span><b>${usd(P("allTime").vlm)}</b></div></div>
   <h3 style="font-size:17px;margin-top:22px">Open right now</h3>
   <div class="pos">${pos.length?pos.sort((p,q)=>+q.positionValue-+p.positionValue).slice(0,12).map(p=>`<div><b>${esc(p.coin)} · ${+p.szi>0?'<span class="up">Long</span>':'<span class="dn">Short</span>'} ${p.leverage?.value||""}x</b><span class="mono ${+p.unrealizedPnl>=0?"up":"dn"}">${usd(+p.unrealizedPnl)}</span><span class="note">Size ${usd(+p.positionValue)} · entry ${(+p.entryPx).toPrecision(5)}</span><span class="note mono">${p.liquidationPx?"liq "+(+p.liquidationPx).toPrecision(5):""}</span></div>`).join(""):'<p class="note">No open positions right now.</p>'}</div>
   <div class="row" style="margin-top:18px"><a class="btn line sm" href="https://app.hyperliquid.xyz/explorer/address/${a}" target="_blank" rel="noopener">Open in explorer</a><button class="btn blue sm" id="dmb">Write a DM with my AI</button></div>
