@@ -2,345 +2,213 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Operator Studio · Marketing Intelligence Tools by Charubak Chakrabarti</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Live showcase of the AI systems behind Charubak's Web3 marketing work. Competitive deep-dives, protocol positioning, narrative response, and content pipelines.">
-<link rel="canonical" href="https://web3growthlab.com/tool-studio.html">
-<meta property="og:title" content="Operator Studio · Marketing Intelligence Tools by Charubak Chakrabarti">
-<meta property="og:description" content="Live demos of the systems behind Charubak's Web3 marketing process.">
-<meta property="og:url" content="https://web3growthlab.com/tool-studio.html">
-<meta property="og:image" content="https://web3growthlab.com/assets/charubak-portrait.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:creator" content="@thedeludedbull">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Operator Studio · Competitive intel on demand · Web3 Growth Lab</title>
+<meta name="description" content="Watch your competitors live, see what crypto is talking about today, and get a strategist-grade brief on any protocol or a positioning map for your own.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
 <style>
-  :root{--bg:#0a0c0a;--bg-2:#11140f;--bg-3:#171a14;--rule:#23281d;--rule-2:#2f3525;--ink:#e4e8d5;--ink-2:#b7bda2;--ink-3:#7d8468;--accent:#c4f542;--accent-2:#ff6a3d;--mono:"JetBrains Mono",monospace;--sans:"IBM Plex Sans",sans-serif}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.06;background-image:repeating-linear-gradient(0deg,rgba(196,245,66,.5) 0 1px,transparent 1px 3px)}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1280px;margin:0 auto;padding:0 32px;position:relative;z-index:4}
-  .top{border-bottom:1px solid var(--rule);padding:14px 0;background:var(--bg-2);position:sticky;top:0;z-index:10;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-  .top .row{display:flex;justify-content:space-between;align-items:center}
-  .top a:hover{color:var(--accent)}
-  .head{padding:40px 0 24px}
-  .head h1{font-family:var(--mono);font-size:clamp(40px,5.5vw,80px);line-height:1;color:var(--ink);font-weight:500;letter-spacing:-.02em;margin-bottom:12px}
-  .head h1 .hl{color:var(--accent)}
-  .head .lead{color:var(--ink-2);font-size:14px;font-family:var(--sans);max-width:720px;line-height:1.7}
-  .head .pre{color:var(--accent);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
-
-  /* API key bar */
-  .key-bar{background:var(--bg-2);border:1px solid var(--rule-2);padding:14px 20px;margin-bottom:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .key-bar label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
-  .key-bar input{flex:1;min-width:240px;padding:10px 14px;border:1px solid var(--rule-2);background:var(--bg-3);color:var(--ink);font-family:var(--mono);font-size:12px;outline:none;transition:border .2s}
-  .key-bar input:focus{border-color:var(--accent)}
-  .key-bar .hint{font-size:10px;color:var(--ink-3);line-height:1.5}
-  .key-bar .hint a{color:var(--accent);border-bottom:1px dotted var(--accent)}
-  .key-bar .status{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
-  .key-bar .status.ok{color:var(--accent)}
-  .key-bar .status.err{color:var(--accent-2)}
-
-  .studio{display:grid;grid-template-columns:280px 1fr;border:1px solid var(--rule-2);background:var(--bg-2);min-height:640px}
-  .sidebar{border-right:1px solid var(--rule);background:var(--bg-3)}
-  .sidebar h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);padding:18px 20px 8px}
-  .tool-btn{width:100%;text-align:left;padding:14px 20px;border:0;background:transparent;border-bottom:1px solid var(--rule);cursor:pointer;display:flex;gap:12px;font-family:var(--mono);color:var(--ink-2);transition:all .2s}
-  .tool-btn:hover{background:var(--bg-2);color:var(--ink)}
-  .tool-btn.active{background:var(--accent);color:var(--bg)}
-  .tool-btn.active .num{color:var(--bg)}
-  .tool-btn .num{color:var(--accent);font-size:11px;letter-spacing:.12em;padding-top:2px}
-  .tool-btn .t{font-size:14px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
-  .tool-btn .t span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:5px;font-weight:400}
-  .tool-btn.active .t span{color:rgba(10,12,10,.7)}
-  .sidebar .readme{padding:18px 20px;font-size:11px;color:var(--ink-3);line-height:1.7;border-top:1px solid var(--rule)}
-  .sidebar .readme .rt{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
-  .sidebar .readme a{color:var(--accent);border-bottom:1px dotted var(--accent)}
-  .stage{padding:24px 28px}
-  .stage .bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:20px;flex-wrap:wrap;gap:10px}
-  .stage .title{font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-.015em}
-  .stage .title::before{content:"$ ";color:var(--accent)}
-  .stage .meta{font-size:11px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
-  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .preset{font-size:10px;letter-spacing:.06em;padding:5px 9px;border:1px dotted var(--rule-2);background:transparent;color:var(--ink-2);cursor:pointer}
-  .preset:hover{border-color:var(--accent);color:var(--accent);border-style:solid}
-  .controls{display:grid;grid-template-columns:1fr auto;gap:14px}
-  .field{display:flex;flex-direction:column;gap:5px}
-  .field label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
-  .field input{padding:12px 14px;border:1px solid var(--rule-2);background:var(--bg-3);color:var(--ink);font-family:var(--mono);font-size:13px;outline:none;transition:border .2s}
-  .field input:focus{border-color:var(--accent)}
-  .run{padding:12px 22px;background:var(--accent);color:var(--bg);border:1px solid var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;align-self:end;transition:all .2s}
-  .run:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  .run[disabled]{opacity:.5;cursor:wait}
-  .output{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.75;padding:22px 26px;margin-top:18px;min-height:360px;max-height:540px;overflow-y:auto;border:1px solid var(--rule)}
-  .output .p{color:var(--accent)}
-  .output .h{color:var(--accent);font-weight:600;border-bottom:1px solid var(--rule);padding-bottom:5px;margin:16px 0 8px;display:block}
-  .output .muted{color:var(--ink-3)}
-  .output .warn{color:var(--accent-2)}
-  .output .ok{color:var(--accent)}
-  .cursor{display:inline-block;width:8px;height:13px;background:var(--accent);vertical-align:middle;margin-left:2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .foot{padding:28px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;margin-top:32px;border-top:1px solid var(--rule)}
-  .foot a:hover{color:var(--accent)}
-  @media (max-width:900px){.studio{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--rule)}.controls{grid-template-columns:1fr}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tab{background:var(--surface);border:1px solid var(--line-2);border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:.2s}
+.tab:hover{border-color:var(--ink-3)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab b{font-family:var(--disp);font-size:17px;display:block}
+.tab span{font-size:13px;opacity:.75}
+.tab i{font:normal 11px var(--mono);display:inline-block;margin-top:8px;padding:2px 8px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.tab i.k{background:var(--accent-soft);color:var(--accent)}
+.pane{display:none;margin-top:22px}.pane.on{display:block}
+.srch{position:relative;max-width:520px}
+.sug{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line-2);border-radius:12px;margin-top:6px;z-index:5;max-height:300px;overflow:auto;display:none}
+.sug button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 12px;font:inherit;cursor:pointer;border-bottom:1px solid var(--line)}
+.sug button:hover{background:var(--bg)}
+.sug img,.cw img{width:22px;height:22px;border-radius:50%}
+.tbl{background:var(--surface);border:1px solid var(--line-2);border-radius:22px;overflow:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:500 11.5px var(--mono);color:var(--ink-3);text-align:left;padding:11px 12px;border-bottom:1px solid var(--line-2);text-transform:uppercase}
+th.r,td.r{text-align:right}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+tr.me{background:var(--accent-soft)}
+.cw{display:flex;align-items:center;gap:10px;font-weight:600}
+.mono{font-family:var(--mono)}.up{color:var(--good)}.dn{color:var(--bad)}
+.notes{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px 24px;margin-top:16px}
+.notes h3{font-size:18px;margin-bottom:10px}
+.notes li{margin-left:18px;color:#d9d6cc;margin-top:6px}.notes b{color:#fff}
+.trend{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tc{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:20px}
+.tc h3{font-size:18px;margin-bottom:10px}
+.tr{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tr:last-child{border:0}
+.tr img{width:24px;height:24px;border-radius:50%}
+.doc{background:#fff;border:1px solid var(--line-2);border-radius:20px;padding:28px 32px;margin-top:16px;font-size:15.5px;line-height:1.65}
+.doc h2{font-size:26px}.doc h3{font-size:18px;margin-top:22px}.doc p{margin-top:8px;color:var(--ink-2)}.doc ul{margin:8px 0 0 20px;color:var(--ink-2)}.doc li{margin-top:4px}
+.doc table{margin-top:10px;font-size:14px}.doc td,.doc th{border:1px solid var(--line);padding:8px 10px}
+.exl{display:inline-flex;font:500 12px var(--mono);color:var(--warn);background:var(--warn-soft);padding:5px 10px;border-radius:999px}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+@media(max-width:900px){.tabs{grid-template-columns:1fr 1fr}.trend{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
 </style>
 </head>
-<body data-screen-label="04 Studio - Terminal">
+<body>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ Operator Studio</span></a>
+  <nav><a href="/#systems">All tools</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Four research tools · two run live, two with your AI</div>
+    <h1>Competitive intel, <em>on demand.</em></h1>
+    <p class="lead">The research a growth lead does every week, in one place. Watch how your competitors are moving, see what crypto is talking about today, get a brief on any protocol, or map where your project fits against the others.</p>
+  </section>
 
-<div class="top">
-  <div class="wrap row">
-    <a href="index.html">← /home</a>
-    <span>~/studio · live sandbox</span>
-    <a href="resume.html">/cv</a>
-  </div>
-</div>
-
-<header class="head wrap">
-  <div class="pre">▰ operator-studio · live demos</div>
-  <h1>// the live <span class="hl">studio</span>.</h1>
-  <p class="lead">These are working versions of the systems behind how I do Web3 marketing. The two pipeline tools open as standalone apps. The four intelligence tools run here in-browser. If you want to test them, drop in an input, hit run, and paste your Claude API key below.</p>
-</header>
-
-<section class="wrap" style="padding-bottom:40px">
-
-  <!-- API Key bar -->
-  <div class="key-bar">
-    <label>claude api key</label>
-    <input type="password" id="apiKey" placeholder="sk-ant-api03-..." autocomplete="off" spellcheck="false">
-    <div class="hint">Get a free key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> · Key is never sent anywhere except Anthropic's API · Not stored</div>
-    <span class="status" id="keyStatus">● no key</span>
+  <div class="tabs">
+    <button class="tab on" data-t="cw"><b>Competitor watch</b><span>Your protocol vs its peers, with live numbers</span><br><i>Live · no key</i></button>
+    <button class="tab" data-t="nr"><b>Narrative radar</b><span>What the market is piling into today</span><br><i>Live · no key</i></button>
+    <button class="tab" data-t="dd"><b>Deep dive</b><span>A one-page brief on any protocol</span><br><i class="k">Your AI</i></button>
+    <button class="tab" data-t="pp"><b>Positioning map</b><span>Where you fit, and what to say</span><br><i class="k">Your AI</i></button>
   </div>
 
-  <div class="studio">
-    <aside class="sidebar">
-      <h4>select.tool</h4>
-      <button class="tool-btn active" data-tool="content-machine"><span class="num">01/</span><span class="t">ai-content-machine<span>voice-calibrated content system</span></span></button>
-      <button class="tool-btn" data-tool="ad-machine"><span class="num">02/</span><span class="t">ad-creative-machine<span>operator-grade paid media pipeline</span></span></button>
-      <button class="tool-btn" data-tool="monitor"><span class="num">03/</span><span class="t">competitor-monitor<span>alerts with what to do next</span></span></button>
-      <button class="tool-btn" data-tool="hijack"><span class="num">04/</span><span class="t">narrative-hijack<span>timing + response drafts</span></span></button>
-      <button class="tool-btn" data-tool="deep-dive"><span class="num">05/</span><span class="t">competitive-deep-dive<span>strategist-grade market brief</span></span></button>
-      <button class="tool-btn" data-tool="positioning"><span class="num">06/</span><span class="t">protocol-positioning<span>category angle + messaging</span></span></button>
-      <button class="tool-btn" data-tool="perppulse"><span class="num">07/</span><span class="t">perp-pulse<span>daily perp DEX intel dashboard</span></span></button>
-      <div class="readme">
-        <div class="rt">README</div>
-        <div>This page is a working showcase of the systems behind my day-to-day marketing process. Demos call Claude Haiku in the browser. The full tools run locally or on hosted backends. Source on <a href="https://github.com/Charubak" target="_blank" rel="noopener">github/Charubak</a>.</div>
-      </div>
-    </aside>
-    <div class="stage">
-      <div class="bar">
-        <div class="title" id="stageTitle">ai-content-machine</div>
-        <div class="meta" id="stageMeta">claude sonnet · voice calibration · quality gate · react</div>
-      </div>
-      <div id="toolUI"></div>
-    </div>
-  </div>
-</section>
+  <section class="pane on" id="p-cw">
+    <div class="srch"><span class="lbl">Pick your protocol</span><input type="text" id="cw-q" placeholder="Type a name, like Aave, Lighter or Ethena" autocomplete="off"><div class="sug" id="cw-s"></div></div>
+    <div id="cw-o"><p class="note" style="margin-top:16px"><span class="spin"></span> Loading every protocol on DefiLlama…</p></div>
+  </section>
 
-<div class="foot wrap">
-  <div>© 2026 web3growthlab.com</div>
-  <div style="display:flex;gap:20px">
-    <a href="index.html">/home</a>
-    <a href="resume.html">/cv</a>
-    <a href="cover-letter.html">/cover</a>
-  </div>
-</div>
+  <section class="pane" id="p-nr"><div id="nr-o"><p class="note"><span class="spin"></span> Reading today's trends…</p></div>
+    <div class="panel" style="margin-top:18px"><h2>Ride a narrative</h2><p class="sub">Pick a trend above, describe your project, and your AI drafts a post that connects the two without forcing it.</p>
+      <div class="form" style="margin-top:12px"><div><span class="lbl">Trend</span><select id="nr-t"></select></div><div><span class="lbl">Your project, in one line</span><input type="text" id="nr-p" placeholder="e.g. a perp DEX on Monad"></div><button class="btn blue" id="nr-go">Draft the post</button></div>
+      <div class="doc" id="nr-d" style="display:none"></div></div>
+  </section>
 
+  <section class="pane" id="p-dd">
+    <div class="form"><div><span class="lbl">Protocol</span><input type="text" id="dd-n" value="Hyperliquid"></div><div><span class="lbl">What you want to know (optional)</span><input type="text" id="dd-f" placeholder="e.g. how they grew, what to copy"></div><button class="btn blue" id="dd-go">Write the brief</button></div>
+    <div data-ai-panel style="margin-top:16px"></div>
+    <div class="row" style="margin-top:16px"><span class="exl" id="dd-x">Example brief, live numbers from DefiLlama on the day it was written</span></div>
+    <div class="doc" id="dd-d"></div>
+  </section>
+
+  <section class="pane" id="p-pp">
+    <div class="form"><div><span class="lbl">Your project, in one line</span><input type="text" id="pp-n" value="Lighter, a zero-fee perp DEX for retail traders"></div><div><span class="lbl">Competitors</span><input type="text" id="pp-c" value="Hyperliquid, Aster"></div><button class="btn blue" id="pp-go">Map it</button></div>
+    <div class="row" style="margin-top:16px"><span class="exl" id="pp-x">Example map</span></div>
+    <div class="doc" id="pp-d"></div>
+  </section>
+</main>
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a></span><span>Data from DefiLlama and CoinGecko. Briefs are written by your own AI.</span></div></footer>
+<script src="assets/ai.js"></script>
 <script>
-// ---- API key handling ----
-const apiKeyInput = document.getElementById('apiKey');
-const keyStatus = document.getElementById('keyStatus');
-let claudeKey = '';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(1)+"M":n>=1e3?"$"+(n/1e3).toFixed(0)+"K":"$"+Math.round(n||0);
+const pct=n=>n==null||isNaN(n)?"–":(n>0?"+":"")+(+n).toFixed(1)+"%";
+const cls=n=>n>0?"up":n<0?"dn":"";
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t.dataset.t));if(t.dataset.t==="nr"&&!NR)loadNR()});
+function md(t){return md0(t).replace(/<p><\/p>/g,"")}
+function md0(t){return esc(t).replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^(?:- |\* )(.*)$/gm,"<li>$1</li>").replace(/(<li>.*<\/li>\n?)+/g,m=>"<ul>"+m+"</ul>").replace(/\n{2,}/g,"</p><p>").replace(/^(?!<)(.+)$/gm,"<p>$1</p>")}
 
-apiKeyInput.addEventListener('input', () => {
-  claudeKey = apiKeyInput.value.trim();
-  if (claudeKey.startsWith('sk-ant-')) {
-    keyStatus.textContent = '● key set';
-    keyStatus.className = 'status ok';
-  } else if (claudeKey.length > 0) {
-    keyStatus.textContent = '● invalid format';
-    keyStatus.className = 'status err';
-  } else {
-    keyStatus.textContent = '● no key';
-    keyStatus.className = 'status';
-  }
+/* Competitor watch */
+let P=[],OI={};
+const PREVIEW=window.top!==window.self;
+if(PREVIEW){document.querySelector('[data-t="dd"]').click()}else Promise.all([fetch("https://api.llama.fi/protocols").then(r=>r.json()),fetch("https://api.llama.fi/overview/open-interest").then(r=>r.json()).catch(()=>null)]).then(([p,oi])=>{
+  P=p.filter(x=>x.tvl>1e5||x.category==="Derivatives");
+  if(oi)oi.protocols.forEach(x=>{OI[(x.parentProtocol||"").replace("parent#","")]=x;OI[x.name.toLowerCase()]=x;OI[(x.slug||"")]=x});
+  $("cw-o").innerHTML='<p class="note" style="margin-top:12px">Start typing above. Try Aave, Pendle or Ethena.</p>';
+  pick(P.find(x=>x.name==="Ethena USDe")||P[0]);
 });
-
-// ---- Claude API call ----
-async function callClaude(prompt) {
-  if (!claudeKey || !claudeKey.startsWith('sk-ant-')) {
-    throw new Error('No API key. Paste your Claude key above to activate the demo.');
-  }
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': claudeKey,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
-    },
-    body: JSON.stringify({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 1024,
-      messages: [{ role: 'user', content: prompt }]
-    })
-  });
-  if (!resp.ok) {
-    const err = await resp.json().catch(() => ({}));
-    throw new Error(err.error?.message || `API error ${resp.status}`);
-  }
-  const data = await resp.json();
-  return data.content[0].text;
+$("cw-q").oninput=()=>{const q=$("cw-q").value.trim().toLowerCase();const s=$("cw-s");if(q.length<2){s.style.display="none";return}
+  const r=P.filter(x=>x.name.toLowerCase().includes(q)).sort((a,b)=>(b.tvl||0)-(a.tvl||0)).slice(0,8);
+  s.innerHTML=r.map(x=>`<button data-id="${x.id}">${x.logo?`<img src="${esc(x.logo)}" alt="">`:""}${esc(x.name)} <span class="note">${esc(x.category||"")} · ${usd(x.tvl)}</span></button>`).join("")||'<p class="note" style="padding:12px">No match</p>';s.style.display="block"};
+$("cw-s").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("cw-s").style.display="none";pick(P.find(x=>String(x.id)===b.dataset.id))};
+function oiOf(x){const o=OI[(x.slug||"")]||OI[x.name.toLowerCase()];return o?o.total24h:null}
+function pick(me){
+  if(!me)return;$("cw-q").value=me.name;
+  const peers=P.filter(x=>x.category===me.category&&x.id!==me.id).sort((a,b)=>(b.tvl||0)-(a.tvl||0)).slice(0,9);
+  const rows=[me,...peers].sort((a,b)=>(b.tvl||0)-(a.tvl||0));
+  const tot=rows.reduce((a,x)=>a+(x.tvl||0),0);
+  const rank=rows.indexOf(me)+1;
+  const best=[...rows].sort((a,b)=>(b.change_7d||-999)-(a.change_7d||-999))[0];
+  const ahead=rows[rank-2],behind=rows[rank];
+  const notes=[`<b>${esc(me.name)}</b> is <b>#${rank}</b> of the ${rows.length} biggest ${esc(me.category)} protocols here, with ${usd(me.tvl)} deposited (${pct(me.change_7d)} this week).`,
+    best&&best!==me?`Fastest mover this week: <b>${esc(best.name)}</b> at ${pct(best.change_7d)}. Worth a look at what they shipped or announced.`:`<b>${esc(me.name)}</b> is the fastest growing of the group this week.`,
+    ahead?`To pass <b>${esc(ahead.name)}</b> you'd need about ${usd(ahead.tvl-me.tvl)} more in deposits.`:`You're the leader. The closest chaser, <b>${esc(behind?.name||"")}</b>, has ${behind?Math.round(behind.tvl/me.tvl*100):0}% of your size.`,
+    `${esc(me.name)} holds ${(me.tvl/tot*100).toFixed(0)}% of this group's total deposits.`];
+  const hasOI=rows.some(x=>oiOf(x));
+  $("cw-o").innerHTML=`<div class="notes fade"><h3>What stands out</h3><ul>${notes.map(n=>`<li>${n}</li>`).join("")}</ul></div>
+  <div class="tbl fade"><table><thead><tr><th>Protocol</th><th>Chains</th><th class="r">Deposits (TVL)</th><th class="r">24h</th><th class="r">7d</th>${hasOI?'<th class="r">Open interest</th>':""}<th class="r">Share</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x===me?"me":""}"><td><div class="cw">${x.logo?`<img src="${esc(x.logo)}" alt="" loading="lazy">`:""}${esc(x.name)}</div></td><td class="note">${esc((x.chains||[]).slice(0,3).join(", "))}${(x.chains||[]).length>3?" +"+((x.chains.length)-3):""}</td><td class="r mono">${usd(x.tvl)}</td><td class="r mono ${cls(x.change_1d)}">${pct(x.change_1d)}</td><td class="r mono ${cls(x.change_7d)}">${pct(x.change_7d)}</td>${hasOI?`<td class="r mono">${oiOf(x)?usd(oiOf(x)):"–"}</td>`:""}<td class="r mono">${((x.tvl||0)/tot*100).toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>`;
 }
 
-// ---- Tool definitions ----
-const TOOLS = {
-  "deep-dive":{
-    title:"competitive-deep-dive",
-    meta:"python · claude · defillama · coingecko",
-    presets:["Hyperliquid","Aave v4","EigenLayer","Ethena","Polymarket"],
-    label:"project.name",
-    placeholder:"e.g. Hyperliquid",
-    run: async v => await callClaude(`You are a Web3 competitive-intelligence analyst. For the Web3 project "${v}", produce a short 12-section deep-dive with UPPERCASE headers: 1) CATEGORY, 2) CORE THESIS, 3) TVL / TRACTION, 4) COMPETITIVE SET, 5) NARRATIVE GAPS, 6) WHERE THEY WIN, 7) WHERE THEY ARE WEAK, 8) GO-TO-MARKET PATTERN, 9) TOKEN DESIGN, 10) STRATEGIC RISK, 11) NARRATIVE ANGLE FOR A CHALLENGER, 12) RECOMMENDATION. 1-2 sentences each. Crisp analyst tone, no fluff.`)
-  },
-  "positioning":{
-    title:"protocol-positioning",
-    meta:"python · claude · defillama",
-    presets:["Aave","Morpho","Spark","Curve","Pendle"],
-    label:"defi.protocol",
-    placeholder:"e.g. Morpho",
-    run: async v => await callClaude(`For "${v}", generate a brief positioning report. Use UPPERCASE headers:\n\nPOSITIONING MATRIX: 2 axes, 4 quadrants, where ${v} sits and where 3 main competitors sit.\nNARRATIVE ANGLE: one sentence challenger positioning.\nTHREE MESSAGING PILLARS: listed.\nNEXT TWEET: one crisp tweet-ready example.\n\nPunchy, no fluff.`)
-  },
-  "hijack":{
-    title:"narrative-hijack",
-    meta:"python · groq · rss",
-    presets:["Fed pivot to rate cuts","Stablecoin law passes","L1 outage trending","Major exchange hack","AI + crypto merger"],
-    label:"news.event",
-    placeholder:"e.g. Fed pivot to rate cuts",
-    run: async v => await callClaude(`News event: "${v}". Produce:\n\nSCORE: 1-10 hijackability + 1-line reason.\nURGENCY: high/med/low + time window.\nTWEET: ready to post, under 260 chars.\nTHREAD: 4 numbered beats.\nLINKEDIN: short draft, 5 lines max.\n\nPoster is a Web3 marketer known for data-driven takes. Punchy, no emoji.`)
-  },
-  "monitor":{
-    title:"competitor-monitor",
-    meta:"python · claude haiku · telegram",
-    presets:["GMX ships v3","dYdX launches perps on Solana","Polymarket adds sports","Jupiter acquires a DEX","Aave adds BTC collateral"],
-    label:"competitor.move",
-    placeholder:"e.g. GMX ships v3",
-    run: async v => await callClaude(`Competitor move: "${v}". Alert structure with UPPERCASE headers:\n\nALERT: 1-line summary.\nCATEGORY: product launch / partnership / funding / chain integration / narrative.\nSIGNAL SCORE: 1-10 + half-line reason.\nWHAT THIS MEANS FOR YOU: 3 sentences; reader is a perp-DEX-adjacent marketing lead.\nRECOMMENDED ACTION: 1 crisp next-step.\n\nTerse analyst tone.`)
-  },
-  "ad-machine":{
-    title:"ad-creative-machine",
-    meta:"fastapi · claude opus + sonnet · gemini 2.5 flash · react",
-    launch: true,
-    url: "ad-machine/",
-    repo: "https://github.com/Charubak/ad-creative-machine",
-    description: "Built for teams that need paid creative output without creative chaos. Opus writes the strategic brief, Sonnet generates platform-specific copy variations, and Gemini renders channel-sized visuals you can export or push into workflow.",
-    features:["X / LinkedIn / Meta / Google RSA","Compliance linting + slop scoring","Performance CSV → Round 2 iteration","Asset pairings + export bundle"],
-    note:"// fully deployed · backend on fly.io · no local setup needed",
-  },
-  "content-machine":{
-    title:"ai-content-machine",
-    meta:"claude sonnet · voice calibration · quality gate · react",
-    launch: true,
-    url: "content-machine/",
-    repo: "https://github.com/Charubak/ai-content-machine",
-    description: "A modular AI content system for Web3 and AI-first brands. It calibrates to voice, generates cross-channel drafts from one brief, and runs every output through a 25-pattern quality gate so it sounds like a specific human, not generic AI.",
-    features:["30-45 min voice onboarding into a versioned Voice Document","One brief to LinkedIn long-form, LinkedIn short, X thread, and X single","25-pattern quality gate with rewrite loop on failure","Narrative fast-path, brief queue, review dashboard, Buffer flow"],
-    note:"// fully deployed · no backend required",
-  },
-  "perppulse":{
-    title:"perp-pulse",
-    meta:"python · fastapi · sqlite · claude · apscheduler",
-    launch: true,
-    url: "perppulse/",
-    repo: "",
-    description: "Daily competitive intelligence for the top 20 perpetuals DEXs. Ingests protocol blogs, governance posts, X feeds, and GitHub releases, classifies signals with Claude, and surfaces a ranked brief every morning.",
-    features:["20 protocols tracked: Hyperliquid, GMX, dYdX, Jupiter, and more","LLM classification + importance ranking via Claude Haiku","FastAPI dashboard: Today / Threats / 30-Day Calendar / Coverage","Scheduled daily via launchd, runs at 08:00 IST, open manually"],
-    note:"// live on fly.io · open source · MIT",
-  },
-};
-
-const stageTitle = document.getElementById('stageTitle');
-const stageMeta = document.getElementById('stageMeta');
-const toolUI = document.getElementById('toolUI');
-
-function renderTool(key){
-  const t = TOOLS[key];
-  stageTitle.textContent = t.title;
-  stageMeta.textContent = t.meta;
-  if(t.launch){
-    toolUI.innerHTML = `
-      <div style="padding:8px 0 24px">
-        <p style="color:var(--ink-2);font-family:var(--sans);font-size:14px;line-height:1.7;max-width:600px;margin-bottom:20px">${t.description}</p>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:28px">
-          ${t.features.map(f=>`<li style="font-size:11px;letter-spacing:.1em;color:var(--ink-3)"><span style="color:var(--accent);margin-right:8px">▸</span>${f}</li>`).join('')}
-        </ul>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="${t.url}" style="display:inline-block;padding:12px 24px;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .2s" onmouseover="this.style.background='var(--ink)'" onmouseout="this.style.background='var(--accent)'">./launch → ${t.title}</a>
-          ${t.repo ? `<a href="${t.repo}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 24px;border:1px solid var(--rule-2);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--rule-2)';this.style.color='var(--ink)'">./repo → github</a>` : ''}
-        </div>
-        ${t.note ? `<p style="margin-top:12px;font-size:10px;color:var(--ink-3)">${t.note}</p>` : ''}
-      </div>
-    `;
-    return;
-  }
-  toolUI.innerHTML = `
-    <div class="presets" id="presets"></div>
-    <div class="controls">
-      <div class="field"><label>${t.label}</label><input id="inp" type="text" placeholder="${t.placeholder}" value="${t.presets[0]}"></div>
-      <button class="run" id="run">./run →</button>
-    </div>
-    <div class="output" id="out"><span class="muted">// output appears here · paste your API key above then hit ./run</span><span class="cursor"></span></div>
-  `;
-  const presets = document.getElementById('presets');
-  t.presets.forEach(p => {
-    const b = document.createElement('button');
-    b.className='preset'; b.textContent=p;
-    b.onclick = () => document.getElementById('inp').value = p;
-    presets.appendChild(b);
-  });
-  document.getElementById('run').onclick = async () => {
-    const v = document.getElementById('inp').value.trim();
-    if(!v) return;
-    const btn = document.getElementById('run'); btn.disabled=true; btn.textContent='running…';
-    const out = document.getElementById('out');
-    out.innerHTML = `<span class="p">$</span> ./run ${key} "${v}"\n<span class="muted">▸ calling claude · ${t.meta} · processing…</span><span class="cursor"></span>`;
-    const t0 = Date.now();
-    try{
-      const text = await t.run(v);
-      const elapsed = ((Date.now()-t0)/1000).toFixed(1);
-      const html = text
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-        .replace(/^([A-Z][A-Z0-9 &\/()\-]{2,})\s*$/gm,'<span class="h">$1</span>')
-        .replace(/^([0-9]+[\).])/gm,'<span class="p">$1</span>');
-      out.innerHTML = `<span class="p">$</span> ./run ${key} "${v}"\n<span class="ok">✓ done · ${text.length} chars · ${elapsed}s</span>\n\n`+html+'<span class="cursor"></span>';
-    }catch(e){
-      out.innerHTML = `<span class="p">$</span> ./run ${key} "${v}"\n<span class="warn">! error: ${e.message}</span>\n\n<span class="muted">// Make sure your API key is set above and starts with sk-ant-</span>`;
-    }
-    btn.disabled=false; btn.textContent='./run →';
-  };
+/* Narrative radar */
+let NR=null;
+async function loadNR(){
+  try{const [t,mk]=await Promise.all([fetch("https://api.coingecko.com/api/v3/search/trending").then(r=>r.json()),fetch("https://api.coingecko.com/api/v3/coins/categories").then(r=>r.json()).catch(()=>[])]);NR={t,mk};
+    const cats=(Array.isArray(mk)?mk:[]).filter(c=>c.market_cap>2e8&&c.market_cap_change_24h!=null);
+    const up=[...cats].sort((a,b)=>b.market_cap_change_24h-a.market_cap_change_24h).slice(0,8),dn=[...cats].sort((a,b)=>a.market_cap_change_24h-b.market_cap_change_24h).slice(0,5);
+    const coins=t.coins.slice(0,10).map(c=>c.item);
+    $("nr-o").innerHTML=`<div class="notes fade"><h3>Today in one line each</h3><ul>
+      <li>Most searched coin right now: <b>${esc(coins[0]?.name)}</b>${coins[0]?.data?.price_change_percentage_24h?.usd!=null?`, ${pct(coins[0].data.price_change_percentage_24h.usd)} in 24h`:""}.</li>
+      ${up[0]?`<li>Hottest sector: <b>${esc(up[0].name)}</b>, ${pct(up[0].market_cap_change_24h)} in 24h.</li>`:""}
+      ${dn[0]?`<li>Coldest sector: <b>${esc(dn[0].name)}</b>, ${pct(dn[0].market_cap_change_24h)}.</li>`:""}</ul></div>
+    <div class="trend" style="margin-top:16px"><div class="tc fade"><h3>Most searched coins</h3>${coins.map((c,i)=>`<div class="tr"><img src="${esc(c.small||c.thumb)}" alt=""><span><b>${esc(c.name)}</b> <span class="note">${esc(c.symbol)}</span></span><span class="note">#${c.market_cap_rank||"–"}</span><span class="mono ${cls(c.data?.price_change_percentage_24h?.usd)}">${pct(c.data?.price_change_percentage_24h?.usd)}</span></div>`).join("")}</div>
+    <div class="tc fade"><h3>Sectors moving most (24h)</h3>${up.map(c=>`<div class="tr"><span></span><span><b>${esc(c.name)}</b></span><span class="note">${usd(c.market_cap)}</span><span class="mono ${cls(c.market_cap_change_24h)}">${pct(c.market_cap_change_24h)}</span></div>`).join("")}</div></div>`;
+    $("nr-t").innerHTML=[...up.map(c=>c.name+" (sector)"),...coins.map(c=>c.name+" (coin)")].map(x=>`<option>${esc(x)}</option>`).join("");
+  }catch(e){$("nr-o").innerHTML='<p class="note">Couldn\'t load trends right now. Refresh in a minute.</p>'}
 }
+$("nr-go").onclick=async()=>{const d=$("nr-d");d.style.display="block";if(!W3AI.connected()){d.innerHTML='<p>Connect your AI in the Deep dive tab first. It runs on your own credits.</p>';return}
+  d.innerHTML='<span class="spin"></span> Drafting…';
+  try{d.innerHTML=md(await W3AI.text(`Today's trending crypto narrative: ${$("nr-t").value}. My project: ${$("nr-p").value||"(not given)"}.\n\nIn plain words: 1) one sentence on why this trend is moving today (say if unsure), 2) whether my project should ride it at all, honestly, 3) one X post under 260 characters that connects them without forcing it, 4) one reply I could leave on a big account's post about it. No hype, no em dashes, no hashtags.`,{maxTokens:800}))}catch(e){d.textContent=e.message}};
 
-function setActiveTool(key) {
-  document.querySelectorAll('.tool-btn').forEach(button => {
-    button.classList.toggle('active', button.dataset.tool === key);
-  });
-  renderTool(key);
-  if (window.location.hash !== `#${key}`) {
-    window.history.replaceState(null, '', `#${key}`);
-  }
+/* Deep dive + Positioning */
+const DD_EX=`## Hyperliquid: one-page brief
+**Written 24 Dec 2026. Numbers from DefiLlama that day.**
+
+### The short version
+Hyperliquid is the default perp DEX. It holds about **$5.3B in open positions**, more than the next five onchain venues combined, and its open interest grew about **10% in the last 7 days**. Anyone launching a perp venue is competing with it for the same traders.
+
+### Why it won
+- It runs on its own chain, built for order-book trading, so it feels like a centralised exchange without the custody risk.
+- No gas fees on trades, and fast fills. Traders stopped noticing they were onchain.
+- A points program, then the HYPE airdrop, went to real users instead of VCs. That built a loyal, very online community.
+- HLP, a vault anyone can deposit into, gave the exchange its own liquidity from day one.
+
+### What's happening now
+- Other teams now build markets on top of it. One of them, trade[XYZ], already holds about $2.2B in open positions by itself.
+- The challengers are growing fast from a smaller base: Lighter, Variational and edgeX each grew open interest between 10% and 51% this week.
+
+### What a competitor can take from this
+- Win on one thing traders feel every day: fees, speed or a market Hyperliquid doesn't list.
+- Reward early users with real ownership, and say plainly who gets what.
+- Make the first trade effortless. That's where most new venues lose people.`;
+const PP_EX=`## Positioning map: Lighter vs Hyperliquid vs Aster
+
+| | Lighter | Hyperliquid | Aster |
+|---|---|---|---|
+| Who it's for | Retail traders who hate fees | Active traders who want the deepest markets | Traders already in the BNB Chain world |
+| What it leads with | Zero trading fees for regular users | The most liquidity and markets | Simple, familiar exchange feel |
+| Where it's weaker | Smaller than the leader | Fees add up for small traders | Smaller and newer than the leader |
+
+### The open space
+Hyperliquid owns "deepest liquidity". Fighting it on depth is a losing battle for now. Lighter's clearest lane is **the cheapest place to trade for a normal-sized account**, because fees eat a much bigger share of a small trader's results.
+
+### What Lighter should say
+- **Main line:** "Keep the fees. Trade perps for free."
+- **Proof to show:** a side-by-side of what 100 trades costs on each venue for a $5K account.
+- **Who to target first:** traders who post their PnL on X and complain about fees.
+
+### What to avoid
+- Claiming to beat Hyperliquid on liquidity.
+- Leading with the tech (ZK proofs) before the money saved. Traders care about the result first.`;
+function tableMd(t){return t.replace(/((?:^\|.*\|\s*$\n?)+)/gm,blk=>{const rows=blk.trim().split("\n").filter(r=>!/^\|\s*-/.test(r)).map(r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));return "<table>"+rows.map((r,i)=>"<tr>"+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")+"</tr>").join("")+"</table>\n"})}
+function doc(t){const parts=t.split(/(\n(?:\|.*\|\n?)+)/);return parts.map(p=>/^\n?\|/.test(p)?tableMd(esc(p.trim())+"\n").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"):md(p)).join("")}
+$("dd-d").innerHTML=doc(DD_EX);$("pp-d").innerHTML=doc(PP_EX);
+async function liveFacts(name){
+  const q=name.toLowerCase();const x=P.find(p=>p.name.toLowerCase()===q)||P.filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>(b.tvl||0)-(a.tvl||0))[0];
+  if(!x)return "No DefiLlama match found.";const o=oiOf(x);
+  return `DefiLlama today: ${x.name}, category ${x.category}, chains ${(x.chains||[]).slice(0,5).join(", ")}, TVL ${usd(x.tvl)} (${pct(x.change_7d)} 7d)${o?`, open interest ${usd(o)}`:""}. Description: ${x.description||""}`;
 }
-
-document.querySelectorAll('.tool-btn').forEach(button => {
-  button.onclick = () => setActiveTool(button.dataset.tool);
-});
-
-const initialTool = window.location.hash.replace('#', '');
-setActiveTool(TOOLS[initialTool] ? initialTool : 'content-machine');
-
-window.addEventListener('hashchange', () => {
-  const key = window.location.hash.replace('#', '');
-  if (TOOLS[key]) {
-    setActiveTool(key);
-  }
-});
+$("dd-go").onclick=async()=>{const d=$("dd-d");if(!W3AI.connected()){d.innerHTML="<p>Connect your AI above to write a brief on any protocol. The one below is an example.</p>"+doc(DD_EX);return}
+  $("dd-x").style.display="none";d.innerHTML='<span class="spin"></span> Researching and writing…';
+  try{const facts=await liveFacts($("dd-n").value);d.innerHTML=doc(await W3AI.text(`Write a one-page brief on ${$("dd-n").value} for a crypto growth marketer. ${$("dd-f").value?"Focus: "+$("dd-f").value+".":""}\nLive data you can rely on: ${facts}\n\nSections (markdown ## and ###): The short version, Why it's winning or losing, What's happening now, What a competitor can take from this. Use only the live numbers above for figures, and say when something is your opinion. Plain words, short bullets, no em dashes.`,{maxTokens:1400}))}catch(e){d.textContent=e.message}};
+$("pp-go").onclick=async()=>{const d=$("pp-d");if(!W3AI.connected()){d.innerHTML="<p>Connect your AI in the Deep dive tab to map your own project. The one below is an example.</p>"+doc(PP_EX);return}
+  $("pp-x").style.display="none";d.innerHTML='<span class="spin"></span> Mapping…';
+  try{const comps=$("pp-c").value.split(",").map(s=>s.trim()).filter(Boolean);const facts=(await Promise.all(comps.map(liveFacts))).join("\n");
+    d.innerHTML=doc(await W3AI.text(`My project: ${$("pp-n").value}. Competitors: ${comps.join(", ")}.\nLive data: ${facts}\n\nWrite a positioning map in markdown: a table (rows: Who it's for, What it leads with, Where it's weaker; one column per project), then ### The open space, ### What we should say (main line, proof to show, who to target first), ### What to avoid. Plain words, no em dashes, flag anything you're unsure of.`,{maxTokens:1400}))}catch(e){d.textContent=e.message}};
 </script>
 </body>
 </html>

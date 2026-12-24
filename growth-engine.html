@@ -1,226 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Growth Engine · AI Charubak: the agent that runs the first week | Web3 Growth Lab</title>
-<meta name="description" content="charubak-growth-engine: an AI agent system that runs the entire first week of a Web3 growth engagement the way Charubak Chakrabarti would. Research, recon, creators, narratives, funnel teardown, ads concept. AI does the legwork, Charubak does the judgment.">
-<meta name="author" content="Charubak Chakrabarti">
-<meta property="og:title" content="Growth Engine · the agent that runs the first week">
-<meta property="og:description" content="A full Web3 growth engagement, executed by an agent trained on how I actually work. Built and battle-tested on a live project during the 2026 World Cup.">
+<title>Growth Engine · Your first week of growth, done before day one · Web3 Growth Lab</title>
+<meta name="description" content="Give it a Web3 project. It pulls live competitor data, real KOLs and today's narratives, then writes the first-week growth package: guidelines, recon, creator plan, funnel teardown, ads concept and outreach email.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
 <style>
-:root{
-  --bg:#0a0c10;--panel:#10141b;--panel2:#0d1117;--line:#1f2733;
-  --txt:#c9d4e0;--dim:#6b7888;--green:#3ddc84;--cyan:#56c8ff;--amber:#ffb454;
-  --mono:"SF Mono","JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:15px;line-height:1.65}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;background:rgba(10,12,16,.92);backdrop-filter:blur(8px);z-index:9}
-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.brand{color:var(--txt);font-weight:700}
-nav a{color:var(--dim);margin-left:16px;font-size:13px}
-nav a.hire{color:var(--green)}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:11px;color:var(--dim);margin-right:6px;margin-bottom:6px}
-.tag.green{color:var(--green);border-color:#1f4634}
-.tag.amber{color:var(--amber);border-color:#4d3a1d}
-.hero{padding:72px 0 48px}
-.hero .cmd{color:var(--green);font-size:13px;margin-bottom:18px}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;color:#fff;margin-bottom:18px}
-.hero h1 em{font-style:normal;color:var(--green)}
-.hero p.lead{color:var(--dim);max-width:640px;margin-bottom:26px}
-.btns a{display:inline-block;border:1px solid var(--line);padding:10px 18px;border-radius:6px;margin:0 10px 10px 0;font-size:13px;color:var(--txt)}
-.btns a.primary{background:var(--green);color:#08130c;border-color:var(--green);font-weight:700}
-section{padding:48px 0;border-top:1px solid var(--line)}
-.kicker{color:var(--dim);font-size:12px;letter-spacing:.08em;margin-bottom:6px}
-h2{color:#fff;font-size:24px;margin-bottom:8px}
-h2 .slash{color:var(--green)}
-.sub{color:var(--dim);font-size:13px;margin-bottom:28px}
-.grid{display:grid;gap:16px}
-.grid.c2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.grid.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
-.card .ph{color:var(--green);font-size:12px;margin-bottom:8px}
-.card h3{color:#fff;font-size:16px;margin-bottom:10px}
-.card ul{list-style:none}
-.card li{padding-left:16px;position:relative;color:var(--dim);font-size:13px;margin-bottom:7px}
-.card li:before{content:"–";position:absolute;left:0;color:var(--green)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
-.stat b{display:block;color:var(--green);font-size:26px}
-.stat span{color:var(--dim);font-size:12px}
-.term{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:13px;color:var(--dim);overflow-x:auto}
-.term .g{color:var(--green)} .term .c{color:var(--cyan)} .term .a{color:var(--amber)}
-blockquote{border-left:3px solid var(--green);padding:6px 0 6px 18px;color:var(--txt);margin:24px 0;font-size:15px}
-.tiers .card{border-top:3px solid var(--line)}
-.tiers .card.t1{border-top-color:var(--green)}
-.tiers .card.t2{border-top-color:var(--amber)}
-.tiers .card.t3{border-top-color:var(--cyan)}
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:13px}
-footer a{margin-right:16px}
-.deliv li b{color:var(--txt)}
-@media(max-width:640px){nav a{margin-left:10px}}
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.form .wide{grid-column:span 3}
+.runner{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:22px;align-items:start}
+.steps2{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:16px;position:sticky;top:80px}
+.st{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;font-size:14.5px;transition:background .15s}
+.st:hover{background:#fff}
+.st.on{background:var(--ink);color:var(--bg)}
+.st .ic{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font:600 11px var(--mono);flex:none}
+.st.done .ic{background:var(--good);border-color:var(--good);color:#fff}
+.st.run .ic{border-color:var(--accent);border-right-color:transparent;animation:sp .8s linear infinite}
+.st small{display:block;font-size:11.5px;opacity:.65}
+.doc{background:#fff;border:1px solid var(--line-2);border-radius:20px;padding:28px 32px;font-size:15.5px;line-height:1.65;min-height:300px}
+.doc h2{font-size:26px}.doc h3{font-size:18px;margin-top:20px}.doc p{margin-top:8px;color:var(--ink-2)}.doc ul{margin:8px 0 0 20px;color:var(--ink-2)}.doc li{margin-top:4px}
+.doc table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.doc td,.doc th{border:1px solid var(--line);padding:8px 10px;text-align:left}.doc th{background:var(--bg);font-weight:600}
+.src{font:12px var(--mono);color:var(--ink-3);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.log{background:var(--ink);color:#d9d6cc;border-radius:20px;padding:22px;font:13px/1.7 var(--mono)}
+.log b{color:#9aa6ff;font-weight:500}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kp div{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:16px}
+.kp b{font-family:var(--disp);font-size:30px;display:block}
+.kp span{font-size:13px;color:var(--ink-2)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tiers div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tiers h3{font-size:16px}.tiers p{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.exl{display:inline-flex;font:500 12px var(--mono);color:var(--warn);background:var(--warn-soft);padding:5px 10px;border-radius:999px;margin-bottom:10px}
+@media(max-width:900px){.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.runner{grid-template-columns:1fr}.steps2{position:static}.case{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header><div class="wrap">
-  <a class="brand" href="https://web3growthlab.com/">web3growthlab</a>
-  <nav>
-    <a href="https://web3growthlab.com/#tools">/tools</a>
-    <a href="https://web3growthlab.com/tool-studio.html">/studio</a>
-    <a href="https://github.com/Charubak" target="_blank" rel="noopener">/github</a>
-    <a class="hire" href="#contact">hire-me →</a>
-  </nav>
+<header class="tb"><div class="wrap">
+  <a class="brand" href="/">Web3 Growth Lab <span>/ Growth Engine</span></a>
+  <nav><a href="/#systems">All tools</a><a href="#case">First live run</a><a class="pill" href="https://calendly.com/charubak-chakrabarti/web3-marketing-consultation" target="_blank" rel="noopener">Book a call</a></nav>
 </div></header>
+<main class="wrap">
+  <section class="th">
+    <div class="kick"><i></i> Uses live data from the other tools on this site</div>
+    <h1>Your first week of growth, <em>done before day one.</em></h1>
+    <p class="lead">The first week of any growth job is research: who the competitors are, which creators matter, what the market is talking about, and where new users drop off. This agent does that week for any Web3 project. It pulls live numbers, real KOLs and today's narratives, then writes the package a founder actually reads.</p>
+  </section>
 
-<div class="wrap">
-
-<div class="hero">
-  <div class="cmd">$ ./deploy_growth_engine --project=yours --window=first_week</div>
-  <h1>The agent that runs the <em>first week</em> of a growth engagement.</h1>
-  <p class="lead">I spent five years doing the first week of Web3 growth engagements by hand: the recon, the guidelines, the creator lists, the funnel teardown. So I trained an agent system to do it the way I do it (and only the parts that should not need me), while I keep the judgment, the relationships, and the final word. This is that system.</p>
-  <div class="btns">
-    <a class="primary" href="#contact">./hire-me</a>
-    <a href="#case">./see-the-receipts</a>
-    <a href="https://github.com/Charubak/monorail-growth-engine" target="_blank" rel="noopener">repo ↗</a>
+  <div class="panel">
+    <h2>Run it on a project</h2>
+    <p class="sub">The live research runs for free. Connect your AI to have it write the documents too.</p>
+    <div class="form" style="margin-top:14px">
+      <div><span class="lbl">Project</span><input type="text" id="g-n" value="Monorail"></div>
+      <div><span class="lbl">Main chain</span><input type="text" id="g-c" value="Monad"></div>
+      <div><span class="lbl">Type</span><select id="g-t"><option>Dexs</option><option>DEX Aggregator</option><option>Derivatives</option><option>Lending</option><option>Yield</option><option>Liquid Staking</option><option>RWA</option><option>Prediction Market</option><option>Stablecoin Issuer</option><option>Bridge</option></select></div>
+      <div class="wide"><span class="lbl">What it does</span><input type="text" id="g-w" value="A DEX aggregator on Monad that finds the best price across every pool, including tokenized US stocks"></div>
+      <div><span class="lbl">Monthly budget for creators and ads</span><select id="g-b"><option>Under $5K</option><option selected>$5K to $20K</option><option>$20K to $50K</option><option>$50K+</option></select></div>
+      <div><span class="lbl">Main goal</span><select id="g-g"><option>New traders</option><option>Volume</option><option>Mindshare</option><option>Deposits</option></select></div>
+      <div style="align-self:end"><button class="btn blue" id="go" style="width:100%">Run the first week</button></div>
+    </div>
+    <div data-ai-panel style="margin-top:16px"></div>
   </div>
-  <div>
-    <span class="tag green">● LIVE</span><span class="tag">Claude agents</span><span class="tag">sourced research</span><span class="tag">docx pipeline</span><span class="tag">voice-calibrated</span><span class="tag amber">human-approved output</span>
+
+  <div class="runner">
+    <div class="steps2" id="steps"></div>
+    <div><span class="exl" id="exl" style="display:none"></span><div class="doc" id="doc"><p class="note">Press "Run the first week" to start. The live research takes about ten seconds.</p></div></div>
   </div>
-</div>
 
-<section id="what">
-  <div class="kicker">§ 01 · What it is</div>
-  <h2><span class="slash">//</span> ai.charubak</h2>
-  <p class="sub">an orchestrated agent system encoding a real operator's playbook, not a prompt with my name on it</p>
-  <p style="max-width:720px;color:var(--dim)">Give it a project and it produces the complete first-week work package: per-product content guidelines, a competitive recon of your actual peers (not the category giants everyone name-drops), a budget-tiered creator plan, a live narrative digest, an outside-in onboarding funnel teardown, and a compliant ads concept if (and only if) ads are even warranted for you. Every claim sourced and dated. Every document brief enough that a founder actually reads it. Everything written in one voice, because it learned mine.</p>
-  <blockquote>The goal was never "AI marketing." The goal is an agent that does the 70% that is research and production, so the 30% that is taste, relationships, and judgment gets all of my time.</blockquote>
-</section>
-
-<section id="how">
-  <div class="kicker">§ 02 · How it runs</div>
-  <h2><span class="slash">//</span> the.pipeline</h2>
-  <p class="sub">four phases · same order every engagement · lessons from every run fed back in</p>
-  <div class="grid c2">
-    <div class="card"><div class="ph">phase_00 · intake</div><h3>Understand what the job actually is</h3><ul>
-      <li>Maps multi-product brands (each product gets its own guidelines and competitor lens)</li>
-      <li>Identifies the domain crossover: Web3 x football, gaming, music, the non-crypto side gets researched with equal depth</li>
-      <li>Reads timing: live event window? The 30/60/90 inverts into an event-shaped sprint</li>
-      <li>Asks for the budget envelope before recommending a single dollar of spend</li>
-    </ul></div>
-    <div class="card"><div class="ph">phase_01 · research</div><h3>Sourced, dated, verified</h3><ul>
-      <li>Fetches the real product surfaces (and the domains the name implies, this once found a client's namesake domain parked for sale at $299K)</li>
-      <li>Five nearest-peer competitors per product, plus ecosystem allies for chain-native projects</li>
-      <li>Creator archetypes from both domains, priced against public CPM benchmarks</li>
-      <li>Narrative scan with a hard 24–48h freshness gate; unverifiable timestamp = discarded</li>
-    </ul></div>
-    <div class="card"><div class="ph">phase_02 · package</div><h3>Founder-readable deliverables</h3><ul>
-      <li>700–950 words per document, tables over prose, expiry dates on perishable data</li>
-      <li>Built as polished .docx through a validated document pipeline</li>
-      <li>Estimates labeled as estimates; nothing I could not defend in the meeting</li>
-      <li>Voice rules enforced down to punctuation (yes, including the em-dash ban)</li>
-    </ul></div>
-    <div class="card"><div class="ph">phase_03 · outreach</div><h3>Pitch in my voice, not a template</h3><ul>
-      <li>Cover email drafted through a calibrated writing-voice model of how I actually write</li>
-      <li>Leads with the most surprising research finding, not a thank-you note</li>
-      <li>Names the AI leverage honestly: agents researched, I judged</li>
-      <li>Every run ends with a retro that updates the playbook, the agent gets better per engagement</li>
-    </ul></div>
+  <div class="sh" id="case"><h2>First live run</h2><p class="note">Deployed on a live sports prediction market during the 2026 World Cup.</p></div>
+  <div class="case">
+    <div class="log"><b>intake</b> two products found → two separate guideline docs<br><b>intake</b> tournament already live → 30/60/90 plan turned into group stage, knockouts, post-final<br><b>research</b> found the project's namesake .xyz domain parked for sale at $299,888, flagged to founders<br><b>research</b> 5 fair peers per product, category giants kept as context only<br><b>research</b> 4 narratives from days 1 and 2, each timestamp-checked, with draft posts<br><b>package</b> creator plan fit to a $20K budget: 12 to 15 real partnerships over 2 big names<br><b>package</b> ads: free-entry contest angle, because direct promotion would break gambling ad rules<br><b>done</b> 7 documents · outreach email drafted · human review before sending</div>
+    <div class="kp"><div><b>7</b><span>documents in the package</span></div><div><b>~1 day</b><span>from intake to finished package</span></div><div><b>20</b><span>creator targets, split by budget tier</span></div><div><b>48h</b><span>max age of any narrative it uses</span></div></div>
   </div>
-</section>
 
-<section id="case">
-  <div class="kicker">§ 03 · First live run</div>
-  <h2><span class="slash">//</span> case.study, live sports prediction market, World Cup 2026</h2>
-  <p class="sub">deployed on a real project during the tournament window · june 2026</p>
-  <div class="stats">
-    <div class="stat"><b>7</b><span>deliverable docs produced</span></div>
-    <div class="stat"><b>~1 day</b><span>research to package</span></div>
-    <div class="stat"><b>20</b><span>creator targets, budget-tiered</span></div>
-    <div class="stat"><b>≤48h</b><span>narrative freshness gate</span></div>
+  <div class="sh"><h2>Where the AI stops and I start</h2><p class="note">The agent does the research and the first drafts. The judgment stays human.</p></div>
+  <div class="tiers">
+    <div><h3>The AI delivers</h3><p>Sourced research, competitor numbers, document drafts and volume writing in a set voice.</p></div>
+    <div><h3>A human checks</h3><p>Narratives, creator scores and any number that changes daily get verified before they ship.</p></div>
+    <div><h3>Always human</h3><p>Negotiation, relationships, taste, what actually lands with traders, and the final yes on every post and dollar.</p></div>
   </div>
-  <div class="term">
-$ growth-engine run --project=live_soccer_markets --event=world_cup_2026<br>
-<span class="g">[intake]</span>&nbsp;&nbsp;&nbsp;two products detected → two separate guideline docs (aggregator ≠ live-events vertical)<br>
-<span class="g">[intake]</span>&nbsp;&nbsp;&nbsp;event check: tournament already LIVE → 30/60/90 inverted to group-stage / knockouts / post-final cliff<br>
-<span class="c">[research]</span>&nbsp;found: project's namesake .xyz domain parked for sale ($299,888), flagged to founders<br>
-<span class="c">[research]</span>&nbsp;competitor set: 5 fair peers per product; category giants excluded as benchmarks, kept as context<br>
-<span class="c">[research]</span>&nbsp;narrative digest: 4 hijack-ready stories from days 1–2, each timestamp-verified, with draft posts<br>
-<span class="a">[package]</span>&nbsp;&nbsp;creator plan fit to a $20K envelope: 12–15 real partnerships &gt; 2 rented big names<br>
-<span class="a">[package]</span>&nbsp;&nbsp;ads concept: surrogate strategy (free-entry contest / data brand), direct promotion would trip gambling policy<br>
-<span class="g">[done]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 docs validated · outreach email drafted in-voice · human review → send
-  </div>
-</section>
+</main>
+<footer class="tf"><div class="wrap"><span>Built by Charubak Chakrabarti · <a href="/">web3growthlab.com</a></span><span>Live data from DefiLlama, CoinGecko and the KOL Engine scan.</span></div></footer>
+<script src="kol-engine/data.js"></script>
+<script src="assets/ai.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(1)+"M":n>=1e3?"$"+(n/1e3).toFixed(0)+"K":"$"+Math.round(n||0);
+const pct=n=>n==null||isNaN(n)?"–":(n>0?"+":"")+(+n).toFixed(1)+"%";
+const STEPS=[["recon","Competitor recon","Live · DefiLlama"],["creators","Creator shortlist","Live · KOL scan"],["narr","Narrative scan","Live · CoinGecko"],["guide","Content guidelines","Your AI"],["funnel","Funnel teardown","Your AI"],["ads","Ads concept","Your AI"],["email","Outreach email","Your AI"]];
+const OUT={};let cur="recon";
+function drawSteps(state={}){$("steps").innerHTML=STEPS.map(([k,l,s],i)=>`<div class="st ${k===cur?"on":""} ${state[k]||""}" data-k="${k}"><span class="ic">${state[k]==="done"?"✓":i+1}</span><div>${l}<small>${s}</small></div></div>`).join("")}
+let ST={};drawSteps();
+$("steps").onclick=e=>{const s=e.target.closest(".st");if(!s||!OUT[s.dataset.k])return;cur=s.dataset.k;drawSteps(ST);show()};
+function md(t){const lines=esc(t).split("\n");let h="",inT=false,inL=false;for(let l of lines){l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  if(/^\|/.test(l)){if(/^\|\s*-/.test(l))continue;const c=l.replace(/^\||\|$/g,"").split("|").map(x=>x.trim());if(!inT){h+="<table>";inT=true;h+="<tr>"+c.map(x=>`<th>${x}</th>`).join("")+"</tr>";continue}h+="<tr>"+c.map(x=>`<td>${x}</td>`).join("")+"</tr>";continue}else if(inT){h+="</table>";inT=false}
+  if(/^[-*] /.test(l)){if(!inL){h+="<ul>";inL=true}h+="<li>"+l.slice(2)+"</li>";continue}else if(inL){h+="</ul>";inL=false}
+  if(/^### /.test(l))h+="<h3>"+l.slice(4)+"</h3>";else if(/^## /.test(l))h+="<h2>"+l.slice(3)+"</h2>";else if(l.trim())h+="<p>"+l+"</p>"}
+  if(inT)h+="</table>";if(inL)h+="</ul>";return h}
+function show(){const o=OUT[cur];if(!o)return;$("doc").innerHTML=(o.html||md(o.md))+(o.src?`<div class="src">${esc(o.src)}</div>`:"");$("exl").style.display=o.ex?"":"none";$("exl").textContent=o.ex||""}
+const EX={
+guide:`## Content guidelines: Monorail
+### What we are, in one line
+The best price on Monad, for any token or stock, in one swap.
+### Voice
+- Plain and confident. Talk like a trader, not a brand.
+- Lead with the result (better price, more output), then the reason.
+- Short posts. One idea each.
+### Words to use
+- best price, every pool, one swap, onchain stocks, USDC
+### Words to avoid
+- revolutionary, seamless, unlock, game-changer, any promise about returns
+### Posts that work
+- A real swap on screen with the price saved.
+- A weekly "what traders bought" recap.
+### Posts that don't
+- Price predictions, or anything that sounds like investment advice on stocks.`,
+funnel:`## Funnel teardown: Monorail
+These are the most likely places new traders drop off, ranked by how much fixing them could move first trades. Each one needs checking against real analytics before acting.
 
-<section id="ships">
-  <div class="kicker">§ 04 · What it ships</div>
-  <h2><span class="slash">//</span> the.package</h2>
-  <p class="sub">standard contents · adapted per project · ads and SEO modules only when the diagnostic warrants them</p>
-  <div class="grid c3 deliv">
-    <div class="card"><ul>
-      <li><b>Content guidelines</b> per product, positioning, voice, terms to use/avoid, compliance language, ✓/✗ examples</li>
-      <li><b>Competitive recon</b>, 5 nearest peers + ecosystem allies + what we take from each</li>
-    </ul></div>
-    <div class="card"><ul>
-      <li><b>Creator plan</b>, budget split + 20 named targets in paid and free tiers</li>
-      <li><b>Narrative digest</b>, a real scan of the last 48h, scored, with draft posts and ship windows</li>
-    </ul></div>
-    <div class="card"><ul>
-      <li><b>Funnel teardown</b>, ranked friction hypotheses, each with its validation metric</li>
-      <li><b>Ads concept</b>, copy, creative descriptions, test matrix, kill criteria, compliance gates</li>
-      <li><b>Outreach email</b>, in my voice, ready to send</li>
-    </ul></div>
-  </div>
-</section>
+| Step | Likely problem | How to check | Fix to test |
+|---|---|---|---|
+| Land on site | Stocks offer isn't visible above the fold | Scroll depth, clicks on the stocks tab | Put "Buy NVDA with USDC" in the hero |
+| Connect wallet | Wallet not on Monad yet | Connects vs network-switch errors | One-click "add Monad" prompt |
+| Get funds | No USDC on Monad | Share of wallets with zero balance | Link a bridge inside the swap box |
+| First swap | Fear of a bad price | Quotes shown vs swaps done | Show "you save $X vs the best single pool" |
+| Come back | No reason to return | Week-2 return rate | Weekly recap post plus a stock watchlist |`,
+ads:`## Ads concept: Monorail
+### Should we run ads at all?
+Yes, but small. Organic and creators should carry most of the budget. Ads are for testing which message works.
+### Three angles to test
+- **Show, don't tell:** a real USDC to NVDA swap on screen.
+- **Themes, not tickers:** stock bundles like "Space".
+- **Everyone's already doing it:** last week's most-bought stocks.
+### Rules
+- No return promises, no price targets.
+- Check each platform's rules on crypto and tokenized stocks before launch.
+### Kill rule
+Any angle costing more than 2x the best one per first swap after 3 days gets cut.
+The full copy and visuals for all three are in the Ad Creative Machine.`,
+email:`## Outreach email
+**Subject:** Monorail's first week, already done
 
-<section id="honesty">
-  <div class="kicker">§ 05 · The honest part</div>
-  <h2><span class="slash">//</span> reliability.tiers</h2>
-  <p class="sub">i would rather tell you exactly where the AI ends and i begin, most people selling "AI agents" will not</p>
-  <div class="grid c3 tiers">
-    <div class="card t1"><div class="ph">tier_1 · AI delivers</div><h3>Reliable</h3><ul>
-      <li>Sourced research and synthesis</li>
-      <li>Document production at speed</li>
-      <li>Analytics and dashboard design</li>
-      <li>Volume drafting in a defined voice</li>
-    </ul></div>
-    <div class="card t2"><div class="ph">tier_2 · AI assists</div><h3>Human verifies</h3><ul>
-      <li>Narrative detection (indexes lag raw CT by hours; I layer in live feeds)</li>
-      <li>Creator scoring (engagement authenticity needs a human nose)</li>
-      <li>Any perishable number, verified same-day before it ships</li>
-    </ul></div>
-    <div class="card t3"><div class="ph">tier_3 · human only</div><h3>Permanently mine</h3><ul>
-      <li>Negotiation, closing, relationships</li>
-      <li>Taste, what actually lands with degens</li>
-      <li>Posting, spending, final approval on everything</li>
-    </ul></div>
-  </div>
-</section>
+Hi team,
 
-<section id="contact">
-  <div class="kicker">$ ./open_to_opportunity --status=green</div>
-  <h2><span class="slash">//</span> deploy.this.on.your.project</h2>
-  <p style="max-width:640px;color:var(--dim);margin-bottom:24px">If you are a Web3 founder who wants a growth lead that shows up to the first meeting with the work already done, this is what that looks like. The agent does the first week; I do the part that wins the quarter.</p>
-  <div class="btns">
-    <a class="primary" href="mailto:charubak.chakrabarti@gmail.com">./send_email →</a>
-    <a href="https://x.com/thedeludedbull" target="_blank" rel="noopener">𝕏 @thedeludedbull</a>
-    <a href="https://linkedin.com/in/charubak-chakrabarti-128024ab" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/Charubak/monorail-growth-engine" target="_blank" rel="noopener">repo ↗</a>
-  </div>
-</section>
+I put together the first-week growth package for Monorail before reaching out, so you can judge the work instead of a pitch.
 
-</div>
+The finding that surprised me most: the biggest lever isn't more users at the top. It's the step between connecting a wallet and the first swap, where most new traders on any new chain get stuck without funds.
 
-<footer><div class="wrap">
-  <a href="https://web3growthlab.com/">/home</a>
-  <a href="https://web3growthlab.com/tool-studio.html">/studio</a>
-  <a href="https://web3growthlab.com/resume.html">/cv</a>
-  <span style="float:right">© 2026 web3growthlab.com · built with an agent, judged by a human</span>
-</div></footer>
+The package covers your peers on Monad, a creator shortlist scored on real engagement, today's narratives and a ranked list of funnel fixes.
 
+Happy to walk you through it in 15 minutes.
+
+Charubak`};
+async function run(){
+  $("go").disabled=true;ST={};OUT.length=0;Object.keys(OUT).forEach(k=>delete OUT[k]);
+  const name=$("g-n").value.trim()||"Your project",chain=$("g-c").value.trim(),type=$("g-t").value,what=$("g-w").value.trim(),budget=$("g-b").value,goal=$("g-g").value;
+  const isEx=name.toLowerCase()==="monorail";
+  const step=async(k,fn)=>{ST[k]="run";cur=k;drawSteps(ST);try{OUT[k]=await fn()}catch(e){OUT[k]={md:"## Couldn't finish this step\n"+e.message}}ST[k]="done";drawSteps(ST);show()};
+  await step("recon",async()=>{
+    const p=await fetch("https://api.llama.fi/protocols").then(r=>r.json());
+    const onChain=p.filter(x=>(x.chains||[]).some(c=>c.toLowerCase()===chain.toLowerCase()));
+    const same=onChain.filter(x=>x.category===type).sort((a,b)=>(b.chainTvls?.[chain]||b.tvl||0)-(a.chainTvls?.[chain]||a.tvl||0)).slice(0,8);
+    const big=onChain.sort((a,b)=>(b.chainTvls?.[chain]||0)-(a.chainTvls?.[chain]||0)).slice(0,6);
+    let m=`## Competitor recon: ${name}\n${onChain.length} protocols are live on ${chain} today. ${same.length?`${same.length} of them are in the same category (${type}).`:`None are tagged as ${type}, so the closest competition is the biggest apps on the chain.`}\n`;
+    if(same.length)m+=`### Same category on ${chain}\n| Protocol | Deposits on ${chain} | 7d | Other chains |\n|---|---|---|---|\n`+same.map(x=>`| ${x.name} | ${usd(x.chainTvls?.[chain]||x.tvl)} | ${pct(x.change_7d)} | ${(x.chains||[]).filter(c=>c!==chain).slice(0,3).join(", ")||"none"} |`).join("\n")+"\n";
+    m+=`### Biggest apps on ${chain}, where users already are\n`+big.map(x=>`- **${x.name}** (${x.category}): ${usd(x.chainTvls?.[chain]||0)} deposited on ${chain}. Possible partner or integration.`).join("\n");
+    m+=`\n### So what\n- Partner with the biggest apps above before fighting them. Their users are your first customers.\n- Track the same-category list weekly in the Studio's Competitor watch.`;
+    return {md:m,src:"Live from DefiLlama, "+new Date().toLocaleString()};
+  });
+  await step("creators",async()=>{
+    const map={Dexs:["spot-dex","perps"],"DEX Aggregator":["spot-dex","rwa"],Derivatives:["perps"],Lending:["lending-borrowing","yield-restaking"],Yield:["yield-restaking","lending-borrowing"],"Liquid Staking":["yield-restaking","l1-l2-infra"],RWA:["rwa","stablecoins"],"Prediction Market":["prediction-markets"],"Stablecoin Issuer":["stablecoins"],Bridge:["l1-l2-infra"]}[type]||["l1-l2-infra"];
+    const ok=KOLS.filter(k=>(new Date("2026-12-24")-new Date(k.last))/864e5<=120);
+    const sc=ok.map(k=>{const hits=map.reduce((a,v)=>a+(k.v[v]||0),0);const fit=Math.min(100,hits/k.c*300),eng=Math.max(0,Math.min(100,(Math.log10(k.avg)+4.5)*45)),tr=Math.max(0,100-k.pr/k.c*400);return {k,hits,s:Math.round(.45*fit+.3*eng+.15*tr+.1*80)}}).filter(x=>x.hits>0).sort((a,b)=>b.s-a.s);
+    const tier=f=>f>=5e5?"Large":f>=1e5?"Mid":"Small";
+    const big=budget.includes("Under")?["Small","Mid"]:budget.includes("50K+")?["Small","Mid","Large"]:["Small","Mid","Large"];
+    const list=sc.filter(x=>big.includes(tier(x.k.f))).slice(0,8);
+    let m=`## Creator shortlist: ${name}\nRanked from real X accounts on fit with your space, real engagement and how often they post promos. Budget: ${budget}.\n| Account | Followers | Match | Why |\n|---|---|---|---|\n`+list.map(({k,hits,s})=>`| @${k.h} | ${k.f>=1e6?(k.f/1e6).toFixed(1)+"M":Math.round(k.f/1e3)+"K"} | ${s} | ${hits} of last ${k.c} posts on topic${k.pr?`, ${k.pr} promo-like`:", no promos spotted"} |`).join("\n");
+    m+=`\n### How to spend it\n- ${budget.includes("Under")?"Go for 4 to 6 small and mid accounts that post about your space every week. One big name would eat the whole budget.":"Mix: 2 large accounts for reach in launch week, then 6 to 10 small and mid accounts for steady weekly posts."}\n- Open the full scored list in the KOL Engine to see their posts and DM openers.`;
+    return {md:m,src:"From the KOL Engine scan of real X accounts, "+KOL_SCAN_DATE};
+  });
+  await step("narr",async()=>{
+    const [t,c]=await Promise.all([fetch("https://api.coingecko.com/api/v3/search/trending").then(r=>r.json()),fetch("https://api.coingecko.com/api/v3/coins/categories").then(r=>r.json()).catch(()=>[])]);
+    const cats=(Array.isArray(c)?c:[]).filter(x=>x.market_cap>2e8&&x.market_cap_change_24h!=null).sort((a,b)=>b.market_cap_change_24h-a.market_cap_change_24h).slice(0,5);
+    const coins=t.coins.slice(0,5).map(x=>x.item);
+    let m=`## Narrative scan: today\n### Sectors moving most in 24h\n`+cats.map(x=>`- **${x.name}**: ${pct(x.market_cap_change_24h)}`).join("\n")+`\n### Most searched coins\n`+coins.map(x=>`- **${x.name}** (${x.symbol})${x.data?.price_change_percentage_24h?.usd!=null?`: ${pct(x.data.price_change_percentage_24h.usd)}`:""}`).join("\n")+`\n### Use it\n- Only ride a trend if it connects to what ${name} actually does. Forced takes cost credibility.\n- The Studio's Narrative radar drafts a post for any of these.`;
+    return {md:m,src:"Live from CoinGecko, "+new Date().toLocaleString(),ctx:{cats:cats.map(x=>x.name),coins:coins.map(x=>x.name)}};
+  });
+  const ctx=`Project: ${name}. What it does: ${what}. Chain: ${chain}. Category: ${type}. Budget: ${budget}. Goal: ${goal}.\nLive research summary:\n${(OUT.recon?.md||"").slice(0,1500)}\n${(OUT.creators?.md||"").slice(0,900)}\nTrending today: ${(OUT.narr?.ctx?.cats||[]).join(", ")}.`;
+  const prompts={
+    guide:"Write content guidelines: ## heading, ### What we are in one line, ### Voice (3 bullets), ### Words to use, ### Words to avoid, ### Posts that work (2), ### Posts that don't (2). Plain words, no em dashes.",
+    funnel:"Write a funnel teardown: ## heading, one intro sentence saying these are hypotheses to check, then a markdown table with columns Step | Likely problem | How to check | Fix to test, 5 rows from landing to coming back. Specific to this project.",
+    ads:"Write an ads concept: ## heading, ### Should we run ads at all (honest), ### Three angles to test (bullets), ### Rules (compliance), ### Kill rule. No return promises, no em dashes.",
+    email:"Write a short cold email from a growth marketer named Charubak to this project's founders: ## Outreach email, **Subject:** line, then under 130 words that lead with the most surprising finding from the research above. First person, plain, no em dashes, sign off Charubak."
+  };
+  for(const k of ["guide","funnel","ads","email"]){
+    await step(k,async()=>{
+      if(W3AI.connected())return {md:await W3AI.text(ctx+"\n\n"+prompts[k],{maxTokens:1200}),src:"Written by your AI from the live research above"};
+      if(isEx)return {md:EX[k],ex:"Example document. Connect your AI to write this for any project."};
+      return {md:`## Connect your AI for this part\nThe live research above is done. To have the ${STEPS.find(s=>s[0]===k)[1].toLowerCase()} written for ${name}, connect Claude, ChatGPT or Gemini above and run it again. It uses your own credits.`};
+    });
+  }
+  cur="recon";drawSteps(ST);show();$("go").disabled=false;
+}
+$("go").onclick=run;
+if(window.top!==window.self){["guide","funnel","ads","email"].forEach(k=>{OUT[k]={md:EX[k],ex:"Example document"};ST[k]="done"});cur="funnel";drawSteps(ST);show()}
+</script>
 </body>
 </html>
