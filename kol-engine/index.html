@@ -188,7 +188,7 @@ function run(textOnly){
   if(!st.inact) rows=rows.filter(r=>r.s.d<=120);
   rows.sort((a,b)=>b.s.total-a.s.total);
   last=rows;
-  $("rt").textContent=($("pn").value.trim()?$("pn").value.trim()+": ":"")+"your shortlist";
+  $("rt").textContent=$("pn").value.trim()?$("pn").value.trim()+": your shortlist":"Your shortlist";
   $("rc").textContent=`${rows.length} of ${KOLS.length} accounts`;
   if(!rows.length){$("list").innerHTML=`<div class="k empty">No accounts match. Try a different size or space.</div>`;return}
   $("list").innerHTML=rows.map(({k,s},i)=>`
